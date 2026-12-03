@@ -3,7 +3,7 @@ import {
   closeBrackets,
   closeBracketsKeymap,
   completionKeymap
-} from "./chunk-WZCG6PDI.js";
+} from "./chunk-C4SMQ6EC.js";
 import {
   Annotation,
   ChangeDesc,
@@ -72,7 +72,7 @@ import {
   syntaxHighlighting,
   syntaxTree,
   tags
-} from "./chunk-CLU7NBVW.js";
+} from "./chunk-ZL44EIS7.js";
 import {
   __async,
   __commonJS,
@@ -37274,13 +37274,13 @@ var FetchBackend = class _FetchBackend {
       };
     });
   }
-  doRequest(request, signal4, observer) {
+  doRequest(request, signal5, observer) {
     return __async(this, null, function* () {
       const init = this.createRequestInit(request);
       let response;
       try {
         const fetchPromise = this.ngZone.runOutsideAngular(() => this.fetchImpl(request.urlWithParams, __spreadValues({
-          signal: signal4
+          signal: signal5
         }, init)));
         silenceSuperfluousUnhandledPromiseRejection(fetchPromise);
         observer.next({
@@ -41667,8 +41667,8 @@ function prioritizedGuardValue() {
 function isRedirect(val) {
   return isUrlTree(val) || val instanceof RedirectCommand;
 }
-function abortSignalToObservable(signal4) {
-  if (signal4.aborted) {
+function abortSignalToObservable(signal5) {
+  if (signal5.aborted) {
     return of(void 0).pipe(take(1));
   }
   return new Observable((subscriber) => {
@@ -41676,12 +41676,12 @@ function abortSignalToObservable(signal4) {
       subscriber.next();
       subscriber.complete();
     };
-    signal4.addEventListener("abort", handler);
-    return () => signal4.removeEventListener("abort", handler);
+    signal5.addEventListener("abort", handler);
+    return () => signal5.removeEventListener("abort", handler);
   });
 }
-function takeUntilAbort(signal4) {
-  return takeUntil(abortSignalToObservable(signal4));
+function takeUntilAbort(signal5) {
+  return takeUntil(abortSignalToObservable(signal5));
 }
 function checkGuards(forwardEvent) {
   return mergeMap((t2) => {
@@ -45142,7 +45142,7 @@ var environment = {
   production: true,
   homeUrl: "https://ghanhass.github.io/myfiddle-preprod/",
   fiddleIframeOrigin: "https://hassoon-github.github.io",
-  iframeUrl: "https://hassoon-github.github.io/myfiddlepreview",
+  iframeUrl: "https://hassoon-github.github.io/myfiddlepreview-preprod",
   appName: "myfiddle-preprod",
   apiMode: "firebase",
   apiUrl: "/api/",
@@ -55846,14 +55846,14 @@ function _link(params) {
   });
 }
 var AbstractPopupRedirectOperation = class {
-  constructor(auth, filter3, resolver, user3, bypassAuthState = false) {
+  constructor(auth, filter2, resolver, user3, bypassAuthState = false) {
     this.auth = auth;
     this.resolver = resolver;
     this.user = user3;
     this.bypassAuthState = bypassAuthState;
     this.pendingPromise = null;
     this.eventManager = null;
-    this.filter = Array.isArray(filter3) ? filter3 : [filter3];
+    this.filter = Array.isArray(filter2) ? filter2 : [filter2];
   }
   execute() {
     return new Promise((resolve, reject) => __async(this, null, function* () {
@@ -55973,8 +55973,8 @@ function linkWithPopup(user3, provider, resolver) {
   });
 }
 var PopupOperation = class _PopupOperation extends AbstractPopupRedirectOperation {
-  constructor(auth, filter3, provider, resolver, user3) {
-    super(auth, filter3, resolver, user3);
+  constructor(auth, filter2, provider, resolver, user3) {
+    super(auth, filter2, resolver, user3);
     this.provider = provider;
     this.authWindow = null;
     this.pollId = null;
@@ -87364,9 +87364,6 @@ var PastebinExtensions = [
 var MainService = class _MainService {
   constructor(http) {
     this.http = http;
-    let isGithubOrigin = location.origin == "https://ghanhass.github.io";
-    let isProd = isGithubOrigin && location.pathname.split("/").filter((el) => el)[0] == "myfiddle";
-    let isPreProd = isGithubOrigin && location.pathname.split("/").filter((el) => el)[0] == "myfiddle-preprod";
   }
   http;
   store = inject2(Store);
@@ -87396,15 +87393,14 @@ var MainService = class _MainService {
   htmlCodeSinceSave = "";
   pastebinTextSinceSave = "";
   layout = 1;
-  redirectAfterSaveMode = false;
   codeSavingDate = /* @__PURE__ */ new Date();
+  redirectAfterSaveMode = false;
   scheduledRunFiddle = false;
-  redirectToOtherFiddle = false;
+  isFiddleConsoleThemeSet = false;
   themesList = [
     fiddleThemeLight,
     fiddleThemeDark
   ];
-  appConfig;
   beforeUnloadListener = (event) => {
     event.preventDefault();
     if (this.isCodeChanged()) {
@@ -87432,15 +87428,9 @@ var MainService = class _MainService {
   }
   setCheckBeforeUnloadListener() {
     let self2 = this;
-    window.removeEventListener("beforeunload", self2.beforeUnloadListener, {
-      capture: true
-    });
+    this.removeBeforeUnloadListener();
     if (this.isCodeChanged()) {
       window.addEventListener("beforeunload", self2.beforeUnloadListener, {
-        capture: true
-      });
-    } else {
-      window.removeEventListener("beforeunload", self2.beforeUnloadListener, {
         capture: true
       });
     }
@@ -87451,8 +87441,8 @@ var MainService = class _MainService {
       capture: true
     });
   }
-  getConfig(key) {
-    return this.appConfig[key];
+  isCurrentlyMobileMode() {
+    return window.innerWidth < 768 || window.innerHeight < 581;
   }
   /**
    *
@@ -87738,16 +87728,9 @@ var MainService = class _MainService {
       
     }
 
-    .code-part-title-btn.on{
-      background-color: ${theme.data.colors.selectionBgColor};
-      
-    }
-
-    .console-btn.console-on,
-    .console-btn.console-on:hover
-    {
-      background-color: ${theme.data.colors.selectionBgColor};
-      
+     .console-btn.console-on {
+        background-color: ${theme.data.colors.highlightBgColor};
+        box-shadow: inset 0 0 12px 0px ${theme.data.colors.selectionBgColor}};
     }
 
     .fiddle-link {
@@ -88231,9 +88214,9 @@ var IframePartComponent = class _IframePartComponent {
   router;
   notifService;
   sanitizer;
-  form = new ElementRef(void 0);
-  copyInput = new ElementRef(void 0);
-  iframeElement = new ElementRef(void 0);
+  form;
+  copyInput;
+  iframeElement;
   isConsoleOnUpdate = new EventEmitter();
   mainService = inject2(MainService);
   destroyRef = inject2(DestroyRef);
@@ -88254,27 +88237,36 @@ var IframePartComponent = class _IframePartComponent {
     []
   ));
   onWindowMessageEventListener = (event) => {
-    if (event.data.type == "sub-iframe-loaded") {
-      this.store.dispatch(updateIframeLoadingStatusAction({ loading: false }));
-      if (this.mainService.scheduledRunFiddle && this.isIframeReady()) {
-        this.mainService.scheduledRunFiddle = false;
-        if (this.mainService.arbitraryHtmlIds.includes(this.mainService.currentRouterArbitraryUrlData())) {
-          this.runFiddle(JSON.stringify({ arbitraryHtmlFromUrl: this.mainService.currentRouterArbitraryUrlData() }));
-        } else {
-          this.runFiddle();
+    if (event.origin == environment.fiddleIframeOrigin) {
+      console.log("MyFiddle top window: message event received :", event);
+      if (event.data.type === "sub-iframe-loaded") {
+        this.store.dispatch(updateIframeLoadingStatusAction({ loading: false }));
+        if (this.isIframeReady()) {
+          if (!this.mainService.isFiddleConsoleThemeSet) {
+            this.mainService.isFiddleConsoleThemeSet = true;
+            this.setConsoleTheme();
+          }
+          if (this.mainService.scheduledRunFiddle) {
+            this.mainService.scheduledRunFiddle = false;
+            if (this.mainService.arbitraryHtmlIds.includes(this.mainService.currentRouterArbitraryUrlData())) {
+              this.runFiddle(JSON.stringify({ arbitraryHtmlFromUrl: this.mainService.currentRouterArbitraryUrlData() }));
+            } else {
+              this.runFiddle();
+            }
+          } else {
+          }
         }
-      } else {
+      } else if (event.data.type == "run-message-received") {
+        this.mainService.scheduledRunFiddle = false;
+      } else if (event.data == "detected-error") {
       }
-    } else if (event.data.type == "run-message-received") {
-      this.mainService.scheduledRunFiddle = false;
-    } else if (event.data == "detected-error") {
     }
   };
   runFiddle(arbitraryFiddleData) {
     if (typeof arbitraryFiddleData == "string") {
       let obj = JSON.parse(arbitraryFiddleData);
-      if (this.mainService.arbitraryHtmlIds.includes(obj.arbitraryHtmlFromUrl)) {
-        this.postMessageToIframe("run-arbitrary-html", obj.arbitraryHtmlFromUrl);
+      if (this.mainService.arbitraryHtmlIds.includes(obj.arbitraryHtmlId)) {
+        this.postMessageToIframe("run-arbitrary-html", { data: obj.arbitraryHtmlId });
       }
     } else {
       let fiddleData = arbitraryFiddleData || this.fiddleData();
@@ -88290,14 +88282,15 @@ var IframePartComponent = class _IframePartComponent {
           html: data.html,
           css: data.css,
           js: data.js,
-          currentTheme: this.runtimeLayoutData().fiddleTheme?.data
+          isConsoleOn: this.mainService.isConsoleOn,
+          currentTheme: this.runtimeLayoutData().fiddleTheme
         };
-        this.postMessageToIframe("run", JSON.stringify(obj));
+        this.postMessageToIframe("run", obj);
       }
     }
   }
   printFiddle() {
-    this.postMessageToIframe("print", "");
+    this.postMessageToIframe("print", { data: "" });
   }
   ngOnInit() {
     window.addEventListener("message", this.onWindowMessageEventListener);
@@ -88310,19 +88303,48 @@ var IframePartComponent = class _IframePartComponent {
   onIframeLoad(event) {
   }
   showConsole() {
+    let iframeElement = this.iframeElement.nativeElement;
+    if (iframeElement.contentWindow) {
+      let obj = {
+        currentTheme: this.runtimeLayoutData().fiddleTheme
+      };
+      this.postMessageToIframe("console-show", obj);
+    }
   }
   switchConsoleMobileMode() {
+    let iframeElement = this.iframeElement.nativeElement;
+    if (iframeElement.contentWindow) {
+      let obj = {
+        type: "console-mobile-update",
+        isFiddleMobileMode: this.mainService.isCurrentlyMobileMode()
+      };
+      iframeElement.contentWindow.postMessage(JSON.stringify(obj), this.iframeOrigin);
+    }
   }
-  changeConsoleTheme() {
+  setConsoleTheme() {
+    let iframeElement = this.iframeElement.nativeElement;
+    if (iframeElement.contentWindow) {
+      let obj = {
+        currentTheme: this.runtimeLayoutData().fiddleTheme
+      };
+      this.postMessageToIframe("change-console-theme", obj);
+    }
   }
   hideConsole() {
+    let iframeElement = this.iframeElement.nativeElement;
+    if (iframeElement.contentWindow) {
+      let obj = {
+        type: "console-hide"
+      };
+      this.postMessageToIframe("console-hide", obj);
+    }
   }
   postMessageToIframe(messageType, data) {
     if (this.isIframeReady()) {
       let iframeElement = this.iframeElement.nativeElement;
       iframeElement.contentWindow?.postMessage({
         type: messageType,
-        data
+        data: JSON.stringify(data)
       }, environment.fiddleIframeOrigin);
     }
   }
@@ -88375,7 +88397,7 @@ var IframePartComponent = class _IframePartComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(IframePartComponent, { className: "IframePartComponent", filePath: "src/app/iframe-part/iframe-part.component.ts", lineNumber: 35 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(IframePartComponent, { className: "IframePartComponent", filePath: "src/app/iframe-part/iframe-part.component.ts", lineNumber: 34 });
 })();
 
 // node_modules/@angular/forms/fesm2022/forms.mjs
@@ -93030,7 +93052,7 @@ var ModalComponent = class _ModalComponent {
   static \u0275fac = function ModalComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _ModalComponent)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ModalComponent, selectors: [["app-modal"]], inputs: { hasValidationBtn: "hasValidationBtn", title: "title", description: "description" }, outputs: { closeModal: "closeModal", validateEvent: "validateEvent" }, ngContentSelectors: _c02, decls: 12, vars: 2, consts: [["dialogElement", ""], ["closedby", "any", 3, "close"], [1, "modal-header"], [1, "modal-title"], [1, "modal-body"], [1, "modal-footer"], [1, "modal-header-btn", "modal-header-btn-validate", "btn", 3, "click", "disabled"], ["aria-hidden", "true", 1, "fa", "fa-check"], [1, "modal-header-btn", "modal-header-btn-close", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-times"]], template: function ModalComponent_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _ModalComponent, selectors: [["app-modal"]], inputs: { hasValidationBtn: "hasValidationBtn", title: "title", description: "description" }, outputs: { closeModal: "closeModal", validateEvent: "validateEvent" }, ngContentSelectors: _c02, decls: 12, vars: 2, consts: [["dialogElement", ""], ["closedby", "any", 3, "close"], [1, "modal-header"], [1, "modal-title"], [1, "modal-body"], [1, "modal-footer"], ["aria-label", "Validate", 1, "modal-header-btn", "modal-header-btn-validate", "btn", 3, "click", "disabled"], ["aria-hidden", "true", 1, "fa", "fa-check"], ["aria-label", "Close dialog", 1, "modal-header-btn", "modal-header-btn-close", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-times"]], template: function ModalComponent_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275projectionDef();
       \u0275\u0275domElementStart(0, "dialog", 1, 0);
@@ -93067,7 +93089,7 @@ var ModalComponent = class _ModalComponent {
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(ModalComponent, [{
     type: Component,
-    args: [{ standalone: true, selector: "app-modal", imports: [FormsModule, CommonModule], template: '<dialog #dialogElement closedby="any" (close)="onDialogClose()">\n  <div class="modal-header">\n    <h3 class="modal-title">{{title}}</h3>\n  </div>\n\n  <div class="modal-body">\n    <ng-content></ng-content>\n  </div>\n\n  <div class="modal-footer">\n    <button [disabled]="!hasValidationBtn" class="modal-header-btn modal-header-btn-validate btn"\n      (click)="onValidate()">\n      <i class="fa fa-check" aria-hidden="true"></i>\n    </button>\n\n    <button class="modal-header-btn modal-header-btn-close btn" (click)="hide()">\n      <i class="fa fa-times" aria-hidden="true"></i>\n    </button>\n  </div>\n</dialog>', styles: [".modal-container .modal-header{text-align:center;position:relative;display:flex;justify-content:space-between;padding:2px 4px}.modal-container .modal-header h3{margin:0}.modal-body{padding:0 2px;overflow:auto;flex-grow:1;border-radius:5px}.modal-header-btn{font-size:16px;cursor:pointer;display:block;text-align:center;border-width:1px;border-style:solid;-webkit-user-select:none;user-select:none;outline:none;padding:4px 12px;height:33px}.modal-header-btn-validate.btn{left:2px}.modal-header-btn-close.btn{right:2px}.modal-title{margin-top:5px;margin-bottom:5px;text-align:center}dialog[open]{top:5px;transform:translateY(0) translate(-50%);left:50%;width:50%;min-width:750px;border-radius:5px;display:flex;flex-direction:column;transition:.2s all;height:calc(100% - 10px);overflow:auto;padding:2px;margin:0;max-height:none;box-sizing:border-box;box-shadow:0 0 4px 2px #8b8b8b;border:none}dialog[open]::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background-color:#0000004f}dialog .modal-footer{display:flex;justify-content:center;gap:20px;padding:2px 0 0}@media screen and (max-width:767px){dialog[open]{min-width:auto;width:calc(100% - 2px);max-width:none}}\n"] }]
+    args: [{ standalone: true, selector: "app-modal", imports: [FormsModule, CommonModule], template: '<dialog #dialogElement closedby="any" (close)="onDialogClose()">\n  <div class="modal-header">\n    <h3 class="modal-title">{{title}}</h3>\n  </div>\n\n  <div class="modal-body">\n    <ng-content></ng-content>\n  </div>\n\n  <div class="modal-footer">\n    <button [disabled]="!hasValidationBtn" class="modal-header-btn modal-header-btn-validate btn"\n      (click)="onValidate()" aria-label="Validate">\n      <i class="fa fa-check" aria-hidden="true"></i>\n    </button>\n\n    <button class="modal-header-btn modal-header-btn-close btn" (click)="hide()" aria-label="Close dialog">\n      <i class="fa fa-times" aria-hidden="true"></i>\n    </button>\n  </div>\n</dialog>', styles: [".modal-container .modal-header{text-align:center;position:relative;display:flex;justify-content:space-between;padding:2px 4px}.modal-container .modal-header h3{margin:0}.modal-body{padding:0 2px;overflow:auto;flex-grow:1;border-radius:5px}.modal-header-btn{font-size:16px;cursor:pointer;display:block;text-align:center;border-width:1px;border-style:solid;-webkit-user-select:none;user-select:none;outline:none;padding:4px 12px;height:33px}.modal-header-btn-validate.btn{left:2px}.modal-header-btn-close.btn{right:2px}.modal-title{margin-top:5px;margin-bottom:5px;text-align:center}dialog[open]{top:5px;transform:translateY(0) translate(-50%);left:50%;width:50%;min-width:750px;border-radius:5px;display:flex;flex-direction:column;transition:.2s all;height:calc(100% - 10px);overflow:auto;padding:2px;margin:0;max-height:none;box-sizing:border-box;box-shadow:0 0 4px 2px #8b8b8b;border:none}dialog[open]::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background-color:#0000004f}dialog .modal-footer{display:flex;justify-content:center;gap:20px;padding:2px 0 0}@media screen and (max-width:767px){dialog[open]{min-width:auto;width:calc(100% - 2px);max-width:none}}\n"] }]
   }], () => [], { closeModal: [{
     type: Output
   }], validateEvent: [{
@@ -93124,8 +93146,6 @@ var LoaderComponent = class _LoaderComponent {
   ));
   constructor() {
   }
-  ngOnInit() {
-  }
   static \u0275fac = function LoaderComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _LoaderComponent)();
   };
@@ -93179,17 +93199,8 @@ var LoaderComponent = class _LoaderComponent {
 var RessourcesService = class _RessourcesService {
   constructor(http) {
     this.http = http;
-    setInterval(() => {
-      this.cacheTimedOut = true;
-      this.cachedRessourcesData = { results: [] };
-      this.cachedCdnjsMetaData = [];
-    }, 36e5 * 6);
   }
   http;
-  isDataCached = false;
-  cachedRessourcesData = { results: [] };
-  cacheTimedOut = false;
-  cachedCdnjsMetaData = [];
   searchForString(srcStr, searchStr) {
     if (srcStr.toUpperCase() == searchStr.toUpperCase()) {
       return true;
@@ -93217,65 +93228,19 @@ var RessourcesService = class _RessourcesService {
         return this.searchForString(libraryData.name, searchString);
       });
       res2.results.sort((a, b2) => {
-        if (a.name.length > b2.name.length) {
+        if (a.name.toUpperCase() > b2.name.toUpperCase()) {
           return 1;
-        } else if (a.name.length < b2.name.length) {
-          return -1;
         } else {
-          if (a.name.toUpperCase() > b2.name.toUpperCase()) {
-            return 1;
-          } else {
-            return -1;
-          }
-        }
-      });
-      res2.results.forEach((libraryData) => {
-        let ind = this.cachedRessourcesData.results.findIndex((cachedLibraryData) => {
-          return cachedLibraryData.name?.toUpperCase() == libraryData.name?.toUpperCase();
-        });
-        if (ind === -1) {
-          this.cachedRessourcesData.results.push(libraryData);
+          return -1;
         }
       });
       return res2;
     }));
     return newRessources;
   }
-  getRessources() {
-    let newRessources = this.http.get("https://api.cdnjs.com/libraries?fields=name,description,version").pipe(tap((res) => {
-      if (!this.isDataCached) {
-        this.isDataCached = true;
-        this.cacheTimedOut = false;
-        this.cachedRessourcesData = res;
-      }
-      return res;
-    }));
-    if (this.cacheTimedOut) {
-      return newRessources;
-    } else {
-      if (this.isDataCached) {
-        return of(this.cachedRessourcesData).pipe(tap((res) => {
-          this.cacheTimedOut = false;
-          return res;
-        }));
-      } else {
-        return newRessources;
-      }
-    }
-  }
   getRessourceMetaData(ressourceName) {
-    let newRessourceMetaData = this.http.get("https://api.cdnjs.com/libraries/" + ressourceName + "?fields=assets,description,latest,name,versions").pipe(tap((res) => {
-      let ind = this.cachedCdnjsMetaData.findIndex((cachedLibraryMetaData) => {
-        return cachedLibraryMetaData.name?.toUpperCase() == res.name?.toUpperCase();
-      });
-      if (ind === -1) {
-        this.cachedCdnjsMetaData.push({
-          name: ressourceName,
-          cachedMetaData: res
-        });
-      }
-    }));
-    return newRessourceMetaData;
+    let newRessourceMetaDataObs = this.http.get("https://api.cdnjs.com/libraries/" + ressourceName + "?fields=assets,description,latest,name,versions");
+    return newRessourceMetaDataObs;
   }
   getRessourceAssets(ressourceName, ressourceVersion) {
     let libraryAssets = this.http.get("https://api.cdnjs.com/libraries/" + ressourceName + "/" + ressourceVersion);
@@ -93310,7 +93275,7 @@ function RessourcesComponent_label_5_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "label", 18);
-    \u0275\u0275text(1, "Select ");
+    \u0275\u0275text(1, " Select ");
     \u0275\u0275elementStart(2, "input", 19);
     \u0275\u0275twoWayListener("ngModelChange", function RessourcesComponent_label_5_Template_input_ngModelChange_2_listener($event) {
       \u0275\u0275restoreView(_r2);
@@ -93629,8 +93594,7 @@ var RessourcesComponent = class _RessourcesComponent {
   }
   selectedRessourceAssets = [];
   hidemodal = new EventEmitter();
-  validate = new EventEmitter();
-  loader = new LoaderComponent();
+  loader;
   isLoading;
   assetIndexDragstart = 0;
   ressoucesMobileTab = "browse";
@@ -93826,7 +93790,7 @@ var RessourcesComponent = class _RessourcesComponent {
     }), tap(() => {
       this.store.dispatch(updateRessourcesLoadingStatusAction({ loading: true }));
     }), switchMap((searchString) => {
-      return this.ressourcesService.getRessourcesBySearch(searchString);
+      return this.ressourcesService.getRessourcesBySearch(searchString).pipe(takeUntilDestroyed(this.destroyRef));
     }), takeUntilDestroyed(this.destroyRef));
     this.ressourceSearchOperation.subscribe({
       next: (res) => {
@@ -93855,11 +93819,11 @@ var RessourcesComponent = class _RessourcesComponent {
         return ctx.onComponentKeyup($event);
       }, \u0275\u0275resolveWindow);
     }
-  }, outputs: { hidemodal: "hidemodal", validate: "validate" }, decls: 21, vars: 21, consts: [["loader", ""], [1, "ressources-container"], [1, "resources-tabs-mobile", 3, "ngClass"], ["for", "ressources-mobile-tab-browse", 3, "ngClass"], ["type", "radio", "name", "ressources-mobile-tab", "value", "browse", "id", "ressources-mobile-tab-browse", 3, "ngModelChange", "ngModel"], ["for", "ressources-mobile-tab-select", 3, "ngClass", 4, "ngIf"], [1, "ressources-choices-container", 3, "ngClass"], [1, "ressources-choices-search"], [1, "ressources-query-parent", 3, "ngStyle"], ["for", "ressources-query-input"], ["type", "text", "id", "ressources-query-input", 1, "form-control", "ressources-query-input", 3, "ngModelChange", "ngModel"], ["class", "ressources-query-version-parent", "style", "margin-right:15px", 4, "ngIf"], [3, "isLoaderShow"], [1, "ressources-choices-list-wrapper"], ["class", "ressources-choices-list", 4, "ngIf"], ["class", "ressources-choice-files-container", 3, "ngClass", 4, "ngIf"], [4, "ngIf"], ["class", "ressources-choice-selected-files-container", 3, "ngClass", 4, "ngIf"], ["for", "ressources-mobile-tab-select", 3, "ngClass"], ["type", "radio", "name", "ressources-mobile-tab", "value", "select", "id", "ressources-mobile-tab-select", 3, "ngModelChange", "ngModel"], [1, "ressources-query-version-parent", 2, "margin-right", "15px"], [1, "form-control", 3, "ngModelChange", "ngModel"], [3, "value", 4, "ngFor", "ngForOf"], [3, "value"], [1, "ressources-choices-list"], ["class", "ressources-choices-item", 3, "ngClass", "click", 4, "ngFor", "ngForOf"], [1, "ressources-choices-item", 3, "click", "ngClass"], [1, "ressource-choice-name"], [1, "ressource-choice-version"], [1, "ressource-version-btn"], [1, "ressource-version-number"], [1, "ressource-choice-description"], [1, "ressources-choice-files-container", 3, "ngClass"], [1, "ressources-choice-files-search"], [1, "title", 2, "border-bottom", "none", 3, "ngClass"], ["type", "button", 1, "btn", "btn-all-off"], ["type", "button", 1, "btn", "btn-all-on", 3, "click"], ["for", "ressources-choice-files-search-input"], ["type", "text", "id", "ressources-choice-files-search-input", 1, "form-control", "ressources-choice-files-search-input", 3, "ngModelChange", "ngModel"], [1, "ressources-choice-files-list-wrapper"], [1, "ressources-choice-files-list"], ["class", "ressources-choice-files-item", 3, "ngClass", "title", "click", 4, "ngFor", "ngForOf"], ["type", "button", 1, "btn", "btn-all-off", 3, "click"], [1, "ressources-choice-files-item", 3, "click", "ngClass", "title"], [1, "ressource-choice-file-item"], [1, "ressources-choice-selected-files-container", 3, "ngClass"], ["class", "title", 3, "ngClass", 4, "ngIf"], [1, "ressources-choice-selected-files-list-wrapper"], [1, "ressources-choice-selected-files-list"], ["class", "ressources-choice-selected-files-item", 3, "title", "ngClass", 4, "ngFor", "ngForOf"], [1, "title", 3, "ngClass"], [1, "ressources-choice-selected-files-item", 3, "title", "ngClass"], ["draggable", "true", 1, "ressources-choice-selected-file", 3, "drop", "dragover", "dragstart", "dragenter", "dragleave", "ngClass"], [1, "btn-remove-selected-ressource-wrapper"], [1, "btn", "btn-remove-selected-ressource", 3, "click", "title"]], template: function RessourcesComponent_Template(rf, ctx) {
+  }, outputs: { hidemodal: "hidemodal" }, decls: 21, vars: 21, consts: [["loader", ""], [1, "ressources-container"], [1, "resources-tabs-mobile", 3, "ngClass"], ["for", "ressources-mobile-tab-browse", 3, "ngClass"], ["type", "radio", "name", "ressources-mobile-tab", "value", "browse", "id", "ressources-mobile-tab-browse", 3, "ngModelChange", "ngModel"], ["for", "ressources-mobile-tab-select", 3, "ngClass", 4, "ngIf"], [1, "ressources-choices-container", 3, "ngClass"], [1, "ressources-choices-search"], [1, "ressources-query-parent", 3, "ngStyle"], ["for", "ressources-query-input"], ["type", "text", "id", "ressources-query-input", 1, "form-control", "ressources-query-input", 3, "ngModelChange", "ngModel"], ["class", "ressources-query-version-parent", "style", "margin-right:15px", 4, "ngIf"], [3, "isLoaderShow"], [1, "ressources-choices-list-wrapper"], ["class", "ressources-choices-list", 4, "ngIf"], ["class", "ressources-choice-files-container", 3, "ngClass", 4, "ngIf"], [4, "ngIf"], ["class", "ressources-choice-selected-files-container", 3, "ngClass", 4, "ngIf"], ["for", "ressources-mobile-tab-select", 3, "ngClass"], ["type", "radio", "name", "ressources-mobile-tab", "value", "select", "id", "ressources-mobile-tab-select", 3, "ngModelChange", "ngModel"], [1, "ressources-query-version-parent", 2, "margin-right", "15px"], [1, "form-control", 3, "ngModelChange", "ngModel"], [3, "value", 4, "ngFor", "ngForOf"], [3, "value"], [1, "ressources-choices-list"], ["class", "ressources-choices-item", 3, "ngClass", "click", 4, "ngFor", "ngForOf"], [1, "ressources-choices-item", 3, "click", "ngClass"], [1, "ressource-choice-name"], [1, "ressource-choice-version"], [1, "ressource-version-btn"], [1, "ressource-version-number"], [1, "ressource-choice-description"], [1, "ressources-choice-files-container", 3, "ngClass"], [1, "ressources-choice-files-search"], [1, "title", 2, "border-bottom", "none", 3, "ngClass"], ["type", "button", 1, "btn", "btn-all-off"], ["type", "button", 1, "btn", "btn-all-on", 3, "click"], ["for", "ressources-choice-files-search-input"], ["type", "text", "id", "ressources-choice-files-search-input", 1, "form-control", "ressources-choice-files-search-input", 3, "ngModelChange", "ngModel"], [1, "ressources-choice-files-list-wrapper"], [1, "ressources-choice-files-list"], ["class", "ressources-choice-files-item", 3, "ngClass", "title", "click", 4, "ngFor", "ngForOf"], ["type", "button", 1, "btn", "btn-all-off", 3, "click"], [1, "ressources-choice-files-item", 3, "click", "ngClass", "title"], [1, "ressource-choice-file-item"], [1, "ressources-choice-selected-files-container", 3, "ngClass"], ["class", "title", 3, "ngClass", 4, "ngIf"], [1, "ressources-choice-selected-files-list-wrapper"], [1, "ressources-choice-selected-files-list"], ["class", "ressources-choice-selected-files-item", 3, "title", "ngClass", 4, "ngFor", "ngForOf"], [1, "title", 3, "ngClass"], [1, "ressources-choice-selected-files-item", 3, "title", "ngClass"], ["draggable", "true", 1, "ressources-choice-selected-file", 3, "drop", "dragover", "dragstart", "dragenter", "dragleave", "ngClass"], [1, "btn-remove-selected-ressource-wrapper"], [1, "btn", "btn-remove-selected-ressource", 3, "click", "title"]], template: function RessourcesComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275elementStart(0, "div", 1)(1, "div", 2)(2, "label", 3);
-      \u0275\u0275text(3, "Browse");
+      \u0275\u0275text(3, " Browse ");
       \u0275\u0275elementStart(4, "input", 4);
       \u0275\u0275twoWayListener("ngModelChange", function RessourcesComponent_Template_input_ngModelChange_4_listener($event) {
         \u0275\u0275restoreView(_r1);
@@ -93928,12 +93892,16 @@ var RessourcesComponent = class _RessourcesComponent {
     args: [{ standalone: true, selector: "app-ressources", imports: [FormsModule, CommonModule, LoaderComponent], template: `<div class="ressources-container">
     <div class="resources-tabs-mobile"
         [ngClass]="{'browse-mode' : (ressoucesMobileTab == 'browse'), 'select-mode' : (ressoucesMobileTab == 'select')}">
-        <label for="ressources-mobile-tab-browse"
-            [ngClass]="{'selected' : (ressoucesMobileTab == 'browse')}">Browse<input [(ngModel)]="ressoucesMobileTab"
-                type="radio" name="ressources-mobile-tab" value="browse" id="ressources-mobile-tab-browse"></label>
+        <label for="ressources-mobile-tab-browse" [ngClass]="{'selected' : (ressoucesMobileTab == 'browse')}">
+            Browse
+            <input [(ngModel)]="ressoucesMobileTab" type="radio" name="ressources-mobile-tab" value="browse" id="ressources-mobile-tab-browse">
+        </label>
+        
         <label *ngIf="currentRessourceVersion && currentRessourceAssetsByVersion" for="ressources-mobile-tab-select"
-            [ngClass]="{'selected' : (ressoucesMobileTab == 'select')}">Select <input [(ngModel)]="ressoucesMobileTab"
-                type="radio" name="ressources-mobile-tab" value="select" id="ressources-mobile-tab-select"></label>
+            [ngClass]="{'selected' : (ressoucesMobileTab == 'select')}">
+            Select
+            <input [(ngModel)]="ressoucesMobileTab" type="radio" name="ressources-mobile-tab" value="select" id="ressources-mobile-tab-select">
+        </label>
     </div>
 
     <div class="ressources-choices-container" [ngClass]="{'is-reduced': (selectedRessourceAssets.length > 0)}">
@@ -94040,8 +94008,6 @@ var RessourcesComponent = class _RessourcesComponent {
     </div>
 </div>`, styles: ['.ressources-container{display:flex;flex-direction:column;align-items:center;height:100%}.ressources-container>hr{width:100%;margin:0 auto}.ressources-choices-search{width:100%;position:relative;display:flex;align-items:center;padding:3px}.ressources-choices-search label{font-size:14px}.ressources-choices-container{width:100%;height:50%;min-height:36%;margin:4px auto 0;border-radius:2px;overflow:hidden;display:flex;flex-direction:column}.ressources-choices-container.is-reduced{height:32%;min-height:32%}.ressources-choices-item{padding:4px 0 4px 5px;-webkit-user-select:none;user-select:none;cursor:pointer}.ressources-choices-item:first-child~.ressources-choices-item{border-top:1px solid #bbb}.ressources-choices-item:last-child{border-bottom:1px solid #bbb}.ressources-choices-item .ressource-choice-name,.ressources-choices-item .ressource-choice-version{margin-bottom:4px}.ressources-choices-item .ressource-choice-version,.ressources-choices-item .ressource-choice-description{font-size:14px}.ressource-choice-name{font-weight:600;font-size:15px}.ressources-choice-files-container{overflow:hidden;width:100%;margin:auto;min-height:31%;height:31%;display:flex;flex-direction:column}.ressources-choice-files-item{padding:7px 5px;-webkit-user-select:none;user-select:none;cursor:pointer;font-size:14px}.ressources-choice-files-container.is-stretched{min-height:auto;flex-grow:1;height:50%}.ressources-choice-selected-files-container{margin:auto;overflow:hidden;display:flex;flex-direction:column;width:100%}.ressources-choice-selected-files-container.is-stretched{flex-grow:1}.ressources-choice-files-item span{pointer-events:none;word-break:break-word}.ressources-choice-files-search{margin:1px auto;text-align:center;width:100%}.ressources-choice-files-search>div{display:flex;align-items:center;padding:3px}.ressources-choice-files-search>div>label{white-space:nowrap;margin-right:3px;font-size:14px}.ressources-choice-selected-file{padding:5px;-webkit-user-select:none;user-select:none;cursor:grab;display:flex;align-items:center;justify-content:space-between;flex-grow:1;font-size:14px}.ressources-choice-selected-file span{pointer-events:none;word-break:break-word}input[type]{text-align:left}.ressources-choice-selected-files-item{display:flex;justify-content:space-between;padding:2px 0}.btn-remove-selected-ressource-wrapper{padding:4px 2px 4px 0;display:flex;align-items:center}.btn.btn-remove-selected-ressource{padding-right:10px;padding-left:10px}.resources-tabs-mobile{display:flex;width:100%;margin-bottom:4px}.resources-tabs-mobile label{position:relative;display:block;padding:5px;cursor:pointer;border-bottom:none;min-width:70px;text-align:center}.resources-tabs-mobile input{position:absolute;opacity:0;width:100%;height:100%}.title{text-align:center;margin:1px 0;position:relative;padding-bottom:3px}h3.title{padding-left:95px;text-align:center;padding-right:95px}button.btn.btn-all-off,button.btn.btn-all-on{position:absolute;height:23px;width:88px;top:1px}button.btn.btn-all-off{left:1px}button.btn.btn-all-on{right:1px}.ressources-choice-files-container.loading{opacity:.3;pointer-events:none}.ressources-choice-files-item:hover,.ressources-choices-item:hover,.ressources-choice-selected-files-item:hover{background-color:#afafaf29}.ressources-choices-list,.ressources-choice-files-list,.ressources-choice-selected-files-list{overflow:auto;height:100%}.ressources-choices-list-wrapper,.ressources-choice-files-list-wrapper,.ressources-choice-selected-files-list-wrapper{position:relative;overflow:hidden;flex-grow:1}.ressources-choices-list-wrapper:before,.ressources-choice-files-list-wrapper:before,.ressources-choice-selected-files-list-wrapper:before{position:absolute;content:"";left:0;top:0;height:0px;width:100%;box-shadow:0 0 9px 1px #ababab;display:block}.ressources-choices-list-wrapper:after,.ressources-choice-files-list-wrapper:after,.ressources-choice-selected-files-list-wrapper:after{position:absolute;content:"";left:0;bottom:0;height:0px;width:100%;box-shadow:0 0 9px 1px #ababab;display:block}@media(min-height:701px)and (min-width:768px){.resources-tabs-mobile{display:none}}@media(max-height:700px),(max-width:767px){.resources-tabs-mobile~hr{display:none}.resources-tabs-mobile.browse-mode~.ressources-choice-files-search,.resources-tabs-mobile.browse-mode~.ressources-choice-files-container,.resources-tabs-mobile.browse-mode~.ressources-choice-selected-files-container,.resources-tabs-mobile.browse-mode~h3{display:none}.resources-tabs-mobile.browse-mode~.ressources-choices-container{height:100%}.resources-tabs-mobile.select-mode~.ressources-choices-container,.resources-tabs-mobile.select-mode~.ressources-choices-search{display:none}.ressources-choice-files-container[class],.ressources-choice-selected-files-container{height:50%;min-height:auto}}\n'] }]
   }], () => [{ type: RessourcesService }, { type: Store }], { hidemodal: [{
-    type: Output
-  }], validate: [{
     type: Output
   }], loader: [{
     type: ViewChild,
@@ -95533,9 +95499,11 @@ var MultilineRegExpCursor = class {
       }
       if (match2) {
         let from2 = this.flat.from + match2.index, to = from2 + match2[0].length;
-        if ((this.flat.to >= this.to || match2.index + match2[0].length <= this.flat.text.length - 10) && (!this.test || this.test(from2, to, match2))) {
-          this.value = { from: from2, to, precise: true, match: match2 };
+        if (this.flat.to >= this.to || match2.index + match2[0].length <= this.flat.text.length - 10) {
           this.matchPos = toCharEnd(this.text, to + (from2 == to ? 1 : 0));
+          if (this.test && !this.test(from2, to, match2))
+            continue;
+          this.value = { from: from2, to, precise: true, match: match2 };
           return this;
         }
       }
@@ -95828,7 +95796,7 @@ function stringCursor(spec, state, from2, to) {
 }
 function stringWordTest(doc4, categorizer) {
   return (from2, to, buf, bufPos) => {
-    if (bufPos > from2 || bufPos + buf.length < to) {
+    if (bufPos >= from2 || bufPos + buf.length <= to) {
       bufPos = Math.max(0, from2 - 2);
       buf = doc4.sliceString(bufPos, Math.min(doc4.length, to + 2));
     }
@@ -97749,6 +97717,11 @@ function updateSpacers(a, b2, chunks) {
   let buildA = new RangeSetBuilder(), buildB = new RangeSetBuilder();
   let spacersA = a.state.field(Spacers).iter(), spacersB = b2.state.field(Spacers).iter();
   let posA = 0, posB = 0, offA = 0, offB = 0, vpA = a.viewport, vpB = b2.viewport;
+  let diffTop = b2.documentTop - a.documentTop;
+  if (diffTop > 0.5)
+    buildA.add(0, 0, Decoration.widget({ widget: new Spacer(diffTop), block: true, side: -1 }));
+  else if (diffTop < -0.5)
+    buildB.add(0, 0, Decoration.widget({ widget: new Spacer(-diffTop), block: true, side: -1 }));
   for (let chunkI = 0; ; chunkI++) {
     let chunk = chunkI < chunks.length ? chunks[chunkI] : null;
     let endA = chunk ? chunk.fromA : a.state.doc.length, endB = chunk ? chunk.fromB : b2.state.doc.length;
@@ -97833,6 +97806,7 @@ var CollapseWidget = class extends WidgetType {
   }
   toDOM(view) {
     let outer = document.createElement("div");
+    outer.role = "button";
     outer.className = "cm-collapsedLines";
     outer.textContent = view.state.phrase("$ unchanged lines", this.lines);
     outer.addEventListener("click", (e2) => {
@@ -97922,7 +97896,8 @@ var externalTheme = /* @__PURE__ */ EditorView.styleModule.of(/* @__PURE__ */ ne
   ".cm-mergeViewEditor": {
     flexGrow: 1,
     flexBasis: 0,
-    overflow: "hidden"
+    minWidth: 0,
+    overflow: "clip"
   },
   ".cm-merge-revert": {
     width: "1.6em",
@@ -98025,6 +98000,9 @@ var MergeView = class {
     this.revertToA = false;
     this.revertToLeft = false;
     this.measuring = -1;
+    this.mustMeasure = true;
+    this.topA = 0;
+    this.topB = 0;
     this.diffConf = config2.diffConfig || defaultDiffConfig;
     let sharedExtensions = [
       Prec.low(decorateChunks),
@@ -98105,18 +98083,19 @@ var MergeView = class {
     this.setupRevertControls(!!config2.revertControls, config2.revertControls == "b-to-a", config2.renderRevertControl);
     if (config2.parent)
       config2.parent.appendChild(this.dom);
-    this.scheduleMeasure();
+    this.scheduleMeasure(true);
   }
   dispatch(trs, target) {
     if (trs.some((tr2) => tr2.docChanged)) {
+      this.scheduleMeasure(true);
       let last3 = trs[trs.length - 1];
       let changes = trs.reduce((chs, tr2) => chs.compose(tr2.changes), ChangeSet.empty(trs[0].startState.doc.length));
       this.chunks = target == this.a ? Chunk.updateA(this.chunks, last3.newDoc, this.b.state.doc, changes, this.diffConf) : Chunk.updateB(this.chunks, this.a.state.doc, last3.newDoc, changes, this.diffConf);
       target.update([...trs, last3.state.update({ effects: setChunks.of(this.chunks) })]);
       let other = target == this.a ? this.b : this.a;
       other.update([other.state.update({ effects: setChunks.of(this.chunks) })]);
-      this.scheduleMeasure();
     } else {
+      this.scheduleMeasure(false);
       target.update(trs);
     }
   }
@@ -98174,7 +98153,7 @@ var MergeView = class {
       this.a.dispatch({ effects: effectsA });
       this.b.dispatch({ effects: effectsB });
     }
-    this.scheduleMeasure();
+    this.scheduleMeasure(true);
   }
   setupRevertControls(controls, toA, render) {
     this.revertToA = toA;
@@ -98191,16 +98170,22 @@ var MergeView = class {
       this.revertDOM.textContent = "";
     }
   }
-  scheduleMeasure() {
+  scheduleMeasure(must) {
+    if (must)
+      this.mustMeasure = true;
     if (this.measuring < 0) {
       let win = this.dom.ownerDocument.defaultView || window;
       this.measuring = win.requestAnimationFrame(() => {
         this.measuring = -1;
-        this.measure();
+        if (this.mustMeasure || this.topA != this.a.scrollDOM.offsetTop || this.topB != this.b.scrollDOM.offsetTop)
+          this.measure();
       });
     }
   }
   measure() {
+    this.topA = this.a.scrollDOM.offsetTop;
+    this.topB = this.b.scrollDOM.offsetTop;
+    this.mustMeasure = false;
     updateSpacers(this.a, this.b, this.chunks);
     if (this.revertDOM)
       this.updateRevertButtons();
@@ -98964,7 +98949,7 @@ function legacy(parser) {
   return new LanguageSupport(StreamLanguage.define(parser));
 }
 function sql(dialectName) {
-  return import("./chunk-GFABLULM.js").then((m2) => m2.sql({ dialect: m2[dialectName] }));
+  return import("./chunk-2FZDOA4Z.js").then((m2) => m2.sql({ dialect: m2[dialectName] }));
 }
 var languages = [
   // New-style language modes
@@ -98972,7 +98957,7 @@ var languages = [
     name: "C",
     extensions: ["c", "h", "ino"],
     load() {
-      return import("./chunk-XRRB3NUF.js").then((m2) => m2.cpp());
+      return import("./chunk-TTQU3JSF.js").then((m2) => m2.cpp());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -98980,7 +98965,7 @@ var languages = [
     alias: ["cpp"],
     extensions: ["cpp", "c++", "cc", "cxx", "hpp", "h++", "hh", "hxx"],
     load() {
-      return import("./chunk-XRRB3NUF.js").then((m2) => m2.cpp());
+      return import("./chunk-TTQU3JSF.js").then((m2) => m2.cpp());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -98995,14 +98980,14 @@ var languages = [
     name: "CSS",
     extensions: ["css"],
     load() {
-      return import("./chunk-IROISSGJ.js").then((m2) => m2.css());
+      return import("./chunk-SU2O56QJ.js").then((m2) => m2.css());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Go",
     extensions: ["go"],
     load() {
-      return import("./chunk-2GIPBVBW.js").then((m2) => m2.go());
+      return import("./chunk-JC224XAR.js").then((m2) => m2.go());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99010,14 +98995,14 @@ var languages = [
     alias: ["xhtml"],
     extensions: ["html", "htm", "handlebars", "hbs"],
     load() {
-      return import("./chunk-67U2QQLP.js").then((m2) => m2.html());
+      return import("./chunk-6MRQNYMH.js").then((m2) => m2.html());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Java",
     extensions: ["java"],
     load() {
-      return import("./chunk-GQ3ZXVKE.js").then((m2) => m2.java());
+      return import("./chunk-6QJUI6VN.js").then((m2) => m2.java());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99025,14 +99010,14 @@ var languages = [
     alias: ["ecmascript", "js", "node"],
     extensions: ["js", "mjs", "cjs"],
     load() {
-      return import("./chunk-AUN64D3R.js").then((m2) => m2.javascript());
+      return import("./chunk-O2G67UGR.js").then((m2) => m2.javascript());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Jinja",
     extensions: ["j2", "jinja", "jinja2"],
     load() {
-      return import("./chunk-E33HO4H7.js").then((m2) => m2.jinja());
+      return import("./chunk-UE7UWJZT.js").then((m2) => m2.jinja());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99040,28 +99025,28 @@ var languages = [
     alias: ["json5"],
     extensions: ["json", "map"],
     load() {
-      return import("./chunk-T2RLCXYL.js").then((m2) => m2.json());
+      return import("./chunk-BTIRERAB.js").then((m2) => m2.json());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "JSX",
     extensions: ["jsx"],
     load() {
-      return import("./chunk-AUN64D3R.js").then((m2) => m2.javascript({ jsx: true }));
+      return import("./chunk-O2G67UGR.js").then((m2) => m2.javascript({ jsx: true }));
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "LESS",
     extensions: ["less"],
     load() {
-      return import("./chunk-6YPLTY46.js").then((m2) => m2.less());
+      return import("./chunk-K7TH3A5Q.js").then((m2) => m2.less());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Liquid",
     extensions: ["liquid"],
     load() {
-      return import("./chunk-A5PNZQNV.js").then((m2) => m2.liquid());
+      return import("./chunk-XI5AKFAS.js").then((m2) => m2.liquid());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99074,7 +99059,7 @@ var languages = [
     name: "Markdown",
     extensions: ["md", "markdown", "mkd"],
     load() {
-      return import("./chunk-6BCENLWU.js").then((m2) => m2.markdown());
+      return import("./chunk-CUYFOUVC.js").then((m2) => m2.markdown());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99093,7 +99078,7 @@ var languages = [
     name: "PHP",
     extensions: ["php", "php3", "php4", "php5", "php7", "phtml"],
     load() {
-      return import("./chunk-ZWNH7EH3.js").then((m2) => m2.php());
+      return import("./chunk-NLOBUPH5.js").then((m2) => m2.php());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99114,28 +99099,28 @@ var languages = [
     extensions: ["BUILD", "bzl", "py", "pyw"],
     filename: /^(BUCK|BUILD)$/,
     load() {
-      return import("./chunk-FOI2MJKX.js").then((m2) => m2.python());
+      return import("./chunk-CUIXHAIZ.js").then((m2) => m2.python());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Rust",
     extensions: ["rs"],
     load() {
-      return import("./chunk-UP7AURKE.js").then((m2) => m2.rust());
+      return import("./chunk-75ZNUTR2.js").then((m2) => m2.rust());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Sass",
     extensions: ["sass"],
     load() {
-      return import("./chunk-J4UUKPTD.js").then((m2) => m2.sass({ indented: true }));
+      return import("./chunk-TQFCVMTY.js").then((m2) => m2.sass({ indented: true }));
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "SCSS",
     extensions: ["scss"],
     load() {
-      return import("./chunk-J4UUKPTD.js").then((m2) => m2.sass());
+      return import("./chunk-TQFCVMTY.js").then((m2) => m2.sass());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99155,7 +99140,7 @@ var languages = [
     name: "TSX",
     extensions: ["tsx"],
     load() {
-      return import("./chunk-AUN64D3R.js").then((m2) => m2.javascript({ jsx: true, typescript: true }));
+      return import("./chunk-O2G67UGR.js").then((m2) => m2.javascript({ jsx: true, typescript: true }));
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99163,14 +99148,14 @@ var languages = [
     alias: ["ts"],
     extensions: ["ts", "mts", "cts"],
     load() {
-      return import("./chunk-AUN64D3R.js").then((m2) => m2.javascript({ typescript: true }));
+      return import("./chunk-O2G67UGR.js").then((m2) => m2.javascript({ typescript: true }));
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "WebAssembly",
     extensions: ["wat", "wast"],
     load() {
-      return import("./chunk-236XP2AH.js").then((m2) => m2.wast());
+      return import("./chunk-KQRQEO2H.js").then((m2) => m2.wast());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99178,7 +99163,7 @@ var languages = [
     alias: ["rss", "wsdl", "xsd"],
     extensions: ["xml", "xsl", "xsd", "svg"],
     load() {
-      return import("./chunk-H27SZCWH.js").then((m2) => m2.xml());
+      return import("./chunk-QLSGUVQT.js").then((m2) => m2.xml());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
@@ -99186,7 +99171,7 @@ var languages = [
     alias: ["yml"],
     extensions: ["yaml", "yml"],
     load() {
-      return import("./chunk-NQNC5D3F.js").then((m2) => m2.yaml());
+      return import("./chunk-3B5PNBEV.js").then((m2) => m2.yaml());
     }
   }),
   // Legacy modes ported from CodeMirror 5
@@ -99975,13 +99960,13 @@ var languages = [
     name: "Vue",
     extensions: ["vue"],
     load() {
-      return import("./chunk-ZPJTTDMS.js").then((m2) => m2.vue());
+      return import("./chunk-PRZVE5C3.js").then((m2) => m2.vue());
     }
   }),
   /* @__PURE__ */ LanguageDescription.of({
     name: "Angular Template",
     load() {
-      return import("./chunk-SDE3DIPV.js").then((m2) => m2.angular());
+      return import("./chunk-HBAXH5IO.js").then((m2) => m2.angular());
     }
   })
 ];
@@ -99996,13 +99981,11 @@ var HtmlPartComponent = class _HtmlPartComponent {
   destroyRef = inject2(DestroyRef);
   isFullScreenMode = false;
   toggleFullScreen = new EventEmitter();
-  codeMirrorEditor = new CodeEditor();
+  codeMirrorEditor;
   ngOnInit() {
     this.store.select(selectPersistedFiddleData).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (res) => {
-        console.log("(html) selectPersistedFiddleData new value = ", res);
         if (this.mainService.isFiddleWithId(res)) {
-          console.log("(html) isFiddleWithId!");
           this.htmlCode.setValue(res?.html, { emitEvent: false });
         } else {
           this.htmlCode.setValue(this.mainService.fiddleData().html, { emitEvent: false });
@@ -100062,7 +100045,7 @@ var CssPartComponent = class _CssPartComponent {
   destroyRef = inject2(DestroyRef);
   isFullScreenMode = false;
   toggleFullScreen = new EventEmitter();
-  codeMirrorEditor = new CodeEditor();
+  codeMirrorEditor;
   ngOnInit() {
     this.store.select(selectPersistedFiddleData).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (res) => {
@@ -100125,7 +100108,7 @@ var JsPartComponent = class _JsPartComponent {
   languages = languages;
   isFullScreenMode = false;
   toggleFullScreen = new EventEmitter();
-  codeMirrorEditor = new CodeEditor();
+  codeMirrorEditor;
   ngOnInit() {
     this.store.select(selectPersistedFiddleData).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (res) => {
@@ -100175,7 +100158,7 @@ var JsPartComponent = class _JsPartComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(JsPartComponent, { className: "JsPartComponent", filePath: "src/app/js-part/js-part.component.ts", lineNumber: 29 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(JsPartComponent, { className: "JsPartComponent", filePath: "src/app/js-part/js-part.component.ts", lineNumber: 30 });
 })();
 
 // src/app/fiddles-history/fiddles-history.component.ts
@@ -100212,7 +100195,7 @@ function FiddlesHistoryComponent_For_20_Template(rf, ctx) {
     \u0275\u0275advance(2);
     \u0275\u0275textInterpolate(fiddle_r3.title);
     \u0275\u0275advance(2);
-    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 4, ctx_r3.getFiddleDate(fiddle_r3)));
+    \u0275\u0275textInterpolate(\u0275\u0275pipeBind1(5, 4, fiddle_r3.createdAt));
     \u0275\u0275advance(3);
     \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(6, _c32, ctx_r3.isLoading()));
     \u0275\u0275advance(4);
@@ -100226,7 +100209,17 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
     this.store = store2;
     this.fiddlesHistoryList = this.store.selectSignal(selectFiddlesHistoryList);
     this.filteredFiddlesHistoryList = computed(() => {
-      return this.generateFilteredFiddlesList(this.fiddlesHistoryList());
+      let totalElements = this.fiddlesHistoryList().filter((el) => {
+        let arr = new Date(el.createdAt).toDateString().split(" ");
+        arr.splice(0, 1);
+        arr[1] += ",";
+        let str = arr.join(" ");
+        if (this.searchText) {
+          return el.title.toUpperCase().includes(this.searchText().toUpperCase()) || str.toUpperCase().includes(this.searchText().toUpperCase());
+        }
+        return el;
+      });
+      return totalElements;
     }, ...ngDevMode ? [{ debugName: "filteredFiddlesHistoryList" }] : (
       /* istanbul ignore next */
       []
@@ -100239,20 +100232,16 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
   router;
   store;
   isLoading;
-  searchText = signal("", ...ngDevMode ? [{ debugName: "searchText" }] : (
+  searchText = model("", ...ngDevMode ? [{ debugName: "searchText" }] : (
     /* istanbul ignore next */
     []
   ));
-  fiddlesListSize = 0;
   fiddlesHistoryList;
   filteredFiddlesHistoryList;
   fiddlesHistoryListPage;
   fiddlesHistoryListTotalPages;
-  historyLoader = new LoaderComponent();
+  historyLoader;
   hideModal = output();
-  getFiddleDate(fiddle) {
-    return environment.apiMode == "gitlab-snippet" ? fiddle.created_at : fiddle.createdAt;
-  }
   goToFiddle(fiddle) {
     let id = fiddle.id;
     if (id) {
@@ -100286,28 +100275,8 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
       this.generateFiddlesList();
     }
   }
-  generateFilteredFiddlesList(res) {
-    let totalElements = res.filter((el) => {
-      let arr = new Date(el.createdAt).toDateString().split(" ");
-      arr.splice(0, 1);
-      arr[1] += ",";
-      let str = arr.join(" ");
-      if (this.searchText) {
-        return el.title.toUpperCase().includes(this.searchText().toUpperCase()) || str.toUpperCase().includes(this.searchText().toUpperCase());
-      }
-      return el;
-    });
-    this.fiddlesListSize = totalElements.length;
-    return totalElements;
-  }
   getFiddleType(fiddle) {
-    let str;
-    if (environment.apiMode == "gitlab-snippet") {
-      str = fiddle.file_name.indexOf("_") > -1 ? fiddle.file_name.split("_")[0] : "fiddle";
-    } else {
-      str = fiddle.appMode || "fiddle";
-    }
-    return str;
+    return fiddle.appMode || "fiddle";
   }
   firstPage() {
     this.store.dispatch(updateFiddlesHistoryListPageAction({
@@ -100319,6 +100288,7 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
     this.store.dispatch(updateFiddlesHistoryListPageAction({
       page: this.fiddlesHistoryListTotalPages()
     }));
+    this.generateFiddlesList();
   }
   static \u0275fac = function FiddlesHistoryComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _FiddlesHistoryComponent)(\u0275\u0275directiveInject(MainService), \u0275\u0275directiveInject(Router), \u0275\u0275directiveInject(Store));
@@ -100331,7 +100301,7 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
       let _t2;
       \u0275\u0275queryRefresh(_t2 = \u0275\u0275loadQuery()) && (ctx.historyLoader = _t2.first);
     }
-  }, outputs: { hideModal: "hideModal" }, decls: 36, vars: 25, consts: [["historyLoader", ""], [1, "history-container", 3, "ngClass"], [1, "search-table"], ["type", "text", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "table-container"], [3, "width", "height", "isLoaderShow"], [1, "table-wrapper"], [3, "ngStyle"], [1, "pagination", 3, "ngStyle"], [1, "prev-page-container"], [1, "btn", "first-page-btn", 3, "click", "disabled", "title"], ["aria-hidden", "true", 1, "fa", "fa-chevron-left"], [1, "btn", 3, "click", "disabled", "title"], [1, "next-page-container"], ["aria-hidden", "true", 1, "fa", "fa-chevron-right"], [1, "btn", "last-page-btn", 3, "click", "disabled", "title"], [1, "fiddle-link", "btn", 3, "click", "ngClass"]], template: function FiddlesHistoryComponent_Template(rf, ctx) {
+  }, inputs: { searchText: [1, "searchText"] }, outputs: { searchText: "searchTextChange", hideModal: "hideModal" }, decls: 36, vars: 25, consts: [["historyLoader", ""], [1, "history-container", 3, "ngClass"], [1, "search-table"], ["type", "text", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "table-container"], [3, "width", "height", "isLoaderShow"], [1, "table-wrapper"], [3, "ngStyle"], [1, "pagination", 3, "ngStyle"], [1, "prev-page-container"], [1, "btn", "first-page-btn", 3, "click", "disabled", "title"], ["aria-hidden", "true", 1, "fa", "fa-chevron-left"], [1, "btn", 3, "click", "disabled", "title"], [1, "next-page-container"], ["aria-hidden", "true", 1, "fa", "fa-chevron-right"], [1, "btn", "last-page-btn", 3, "click", "disabled", "title"], [1, "fiddle-link", "btn", 3, "click", "ngClass"]], template: function FiddlesHistoryComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275elementStart(0, "div", 1)(1, "div", 2)(2, "input", 3);
@@ -100439,7 +100409,7 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
           @for (fiddle of filteredFiddlesHistoryList(); track $index) {
           <tr>
             <td>{{ fiddle.title }}</td>
-            <td>{{ getFiddleDate(fiddle) | date }}</td>
+            <td>{{ fiddle.createdAt | date }}</td>
             <td>
               <a class="fiddle-link btn" (click)="goToFiddle(fiddle)"
                 [ngClass]="{ disabled: isLoading() }"><span>Go</span></a>
@@ -100487,13 +100457,13 @@ var FiddlesHistoryComponent = class _FiddlesHistoryComponent {
     </div>
   </div>
 </div>`, styles: ['table{border-collapse:collapse;position:relative}table td,table th{text-align:center;width:33.3%;padding:5px}table tr:hover td{background-color:#afafaf29}.table-container{overflow:hidden;border-radius:5px;box-sizing:border-box;height:calc(100% - 70px);width:100%}.table-wrapper{height:100%;width:100%;overflow:auto;position:relative}.search-table{height:35px;text-align:center}.pagination{height:35px;display:flex;justify-content:space-between;align-items:center}.history-container{display:flex;flex-direction:column;position:relative;padding-top:3px;height:calc(100% - 3px);overflow:hidden}thead{position:sticky;top:1px}.pagination button{padding:6px 10px;-webkit-user-select:none;user-select:none}.search-table input{padding:0 2px;height:calc(100% - 4px);width:236px;border-width:1px}.fiddle-link{display:inline-flex;align-items:center;justify-content:center}.history-container .search-table input:focus-visible{outline:none}.history-wrapper table td{border-bottom:none}app-loader{display:block;position:absolute;z-index:9;top:50%;left:50%;transform:translate(-50%,-50%)}.history-container.loading:after{content:"";display:block;width:calc(100% + 8px);height:100%;top:1px;position:absolute;left:0;background:#ffffff0a;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.prev-page-container,.next-page-container{display:flex;gap:5px}.prev-page-container .first-page-btn i:last-child,.next-page-container .last-page-btn i:last-child{margin-left:-4px}table :where(td,th):first-child{border-left:none}table thead th{border-top:none}table :where(td,th):last-child{border-right:none}\n'] }]
-  }], () => [{ type: MainService }, { type: Router }, { type: Store }], { historyLoader: [{
+  }], () => [{ type: MainService }, { type: Router }, { type: Store }], { searchText: [{ type: Input, args: [{ isSignal: true, alias: "searchText", required: false }] }, { type: Output, args: ["searchTextChange"] }], historyLoader: [{
     type: ViewChild,
     args: ["historyLoader"]
   }], hideModal: [{ type: Output, args: ["hideModal"] }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(FiddlesHistoryComponent, { className: "FiddlesHistoryComponent", filePath: "src/app/fiddles-history/fiddles-history.component.ts", lineNumber: 32 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(FiddlesHistoryComponent, { className: "FiddlesHistoryComponent", filePath: "src/app/fiddles-history/fiddles-history.component.ts", lineNumber: 30 });
 })();
 
 // src/app/pastebin/pastebin.component.ts
@@ -100501,7 +100471,7 @@ var _c09 = ["codeMirrorEditor"];
 var PastebinComponent = class _PastebinComponent {
   text = "";
   languages = languages;
-  codeMirrorEditor = new CodeEditor();
+  codeMirrorEditor;
   pastebinText = new FormControl("");
   mainService = inject2(MainService);
   store = inject2(Store);
@@ -100516,9 +100486,7 @@ var PastebinComponent = class _PastebinComponent {
   ngOnInit() {
     this.store.select(selectPersistedFiddleData).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (res) => {
-        console.log("(pastebin) selectPersistedFiddleData new value: ", res);
         if (this.mainService.isFiddleWithId(res)) {
-          console.log("(pastebin) isFiddleWithId!");
           this.pastebinText.setValue(res?.pastebintext, { emitEvent: false });
         } else {
           this.pastebinText.setValue(this.mainService.fiddleData().pastebintext, { emitEvent: false });
@@ -100609,10 +100577,11 @@ var _c38 = (a0, a1, a2, a3, a4) => ({ "hide-mobile": a0, "layout-type-1": a1, "l
 var _c39 = (a0, a1) => ({ "mobile-mode": a0, "desktop-mode": a1 });
 var _c40 = (a0) => ({ "hide": a0 });
 var _c41 = (a0) => ({ "selected": a0 });
+var _c422 = (a0) => ({ "console-on": a0 });
 function MainComponent_ng_template_0_Conditional_0_For_9_Template(rf, ctx) {
   if (rf & 1) {
     const _r5 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li", 53);
+    \u0275\u0275elementStart(0, "li", 52);
     \u0275\u0275listener("click", function MainComponent_ng_template_0_Conditional_0_For_9_Template_li_click_0_listener() {
       const item_r6 = \u0275\u0275restoreView(_r5).$implicit;
       const ctx_r3 = \u0275\u0275nextContext(3);
@@ -100631,7 +100600,7 @@ function MainComponent_ng_template_0_Conditional_0_For_9_Template(rf, ctx) {
 }
 function MainComponent_ng_template_0_Conditional_0_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 101);
+    \u0275\u0275elementStart(0, "span", 100);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -100644,7 +100613,7 @@ function MainComponent_ng_template_0_Conditional_0_Conditional_10_Template(rf, c
 function MainComponent_ng_template_0_Conditional_0_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 95, 23)(2, "button", 96);
+    \u0275\u0275elementStart(0, "div", 94, 23)(2, "button", 95);
     \u0275\u0275listener("click", function MainComponent_ng_template_0_Conditional_0_Template_button_click_2_listener() {
       \u0275\u0275restoreView(_r2);
       const filterInput_r3 = \u0275\u0275reference(6);
@@ -100653,7 +100622,7 @@ function MainComponent_ng_template_0_Conditional_0_Template(rf, ctx) {
     });
     \u0275\u0275text(3, "Syntax");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "div", 97)(5, "input", 98, 24);
+    \u0275\u0275elementStart(4, "div", 96)(5, "input", 97, 24);
     \u0275\u0275twoWayListener("ngModelChange", function MainComponent_ng_template_0_Conditional_0_Template_input_ngModelChange_5_listener($event) {
       \u0275\u0275restoreView(_r2);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -100661,10 +100630,10 @@ function MainComponent_ng_template_0_Conditional_0_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(7, "ul", 99);
-    \u0275\u0275repeaterCreate(8, MainComponent_ng_template_0_Conditional_0_For_9_Template, 2, 4, "li", 100, \u0275\u0275repeaterTrackByIndex);
+    \u0275\u0275elementStart(7, "ul", 98);
+    \u0275\u0275repeaterCreate(8, MainComponent_ng_template_0_Conditional_0_For_9_Template, 2, 4, "li", 99, \u0275\u0275repeaterTrackByIndex);
     \u0275\u0275elementEnd()();
-    \u0275\u0275conditionalCreate(10, MainComponent_ng_template_0_Conditional_0_Conditional_10_Template, 2, 1, "span", 101);
+    \u0275\u0275conditionalCreate(10, MainComponent_ng_template_0_Conditional_0_Conditional_10_Template, 2, 1, "span", 100);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -100684,7 +100653,7 @@ function MainComponent_ng_template_0_Conditional_0_Template(rf, ctx) {
 }
 function MainComponent_ng_template_0_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275conditionalCreate(0, MainComponent_ng_template_0_Conditional_0_Template, 11, 10, "div", 95);
+    \u0275\u0275conditionalCreate(0, MainComponent_ng_template_0_Conditional_0_Template, 11, 10, "div", 94);
   }
   if (rf & 2) {
     const ctx_r3 = \u0275\u0275nextContext();
@@ -100693,46 +100662,46 @@ function MainComponent_ng_template_0_Template(rf, ctx) {
 }
 function MainComponent_ng_template_2_Conditional_2_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 106);
+    \u0275\u0275element(0, "i", 105);
     \u0275\u0275text(1, "Pastebin mode ");
   }
 }
 function MainComponent_ng_template_2_Conditional_2_Conditional_3_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 107);
+    \u0275\u0275element(0, "i", 106);
     \u0275\u0275text(1, "Fiddle mode ");
   }
 }
 function MainComponent_ng_template_2_Conditional_2_Conditional_4_Template(rf, ctx) {
   if (rf & 1) {
     const _r10 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li", 105);
+    \u0275\u0275elementStart(0, "li", 104);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_4_Template_li_click_0_listener() {
       \u0275\u0275restoreView(_r10);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.printFiddle());
     });
-    \u0275\u0275element(1, "i", 108);
+    \u0275\u0275element(1, "i", 107);
     \u0275\u0275text(2, "Print Fiddle ");
     \u0275\u0275elementEnd();
   }
 }
 function MainComponent_ng_template_2_Conditional_2_Conditional_6_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 109);
+    \u0275\u0275element(0, "i", 108);
     \u0275\u0275text(1, "Download Fiddle (zip) ");
   }
 }
 function MainComponent_ng_template_2_Conditional_2_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 109);
+    \u0275\u0275element(0, "i", 108);
     \u0275\u0275text(1, "Download Pastebin ");
   }
 }
 function MainComponent_ng_template_2_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r9 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "ul", 104)(1, "li", 105);
+    \u0275\u0275elementStart(0, "ul", 103)(1, "li", 104);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Template_li_click_1_listener() {
       \u0275\u0275restoreView(_r9);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -100742,7 +100711,7 @@ function MainComponent_ng_template_2_Conditional_2_Template(rf, ctx) {
     \u0275\u0275conditionalCreate(3, MainComponent_ng_template_2_Conditional_2_Conditional_3_Template, 2, 0);
     \u0275\u0275elementEnd();
     \u0275\u0275conditionalCreate(4, MainComponent_ng_template_2_Conditional_2_Conditional_4_Template, 3, 0, "li");
-    \u0275\u0275elementStart(5, "li", 105);
+    \u0275\u0275elementStart(5, "li", 104);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Template_li_click_5_listener() {
       \u0275\u0275restoreView(_r9);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -100766,14 +100735,14 @@ function MainComponent_ng_template_2_Conditional_2_Template(rf, ctx) {
 function MainComponent_ng_template_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r8 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 102);
+    \u0275\u0275elementStart(0, "button", 101);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r8);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.toggleToolsList());
     });
-    \u0275\u0275element(1, "i", 103);
-    \u0275\u0275conditionalCreate(2, MainComponent_ng_template_2_Conditional_2_Template, 8, 4, "ul", 104);
+    \u0275\u0275element(1, "i", 102);
+    \u0275\u0275conditionalCreate(2, MainComponent_ng_template_2_Conditional_2_Template, 8, 4, "ul", 103);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -100787,7 +100756,7 @@ function MainComponent_ng_template_2_Template(rf, ctx) {
 function MainComponent_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
     const _r12 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 110)(1, "input", 111);
+    \u0275\u0275elementStart(0, "div", 109)(1, "input", 110);
     \u0275\u0275listener("ngModelChange", function MainComponent_Conditional_10_Template_input_ngModelChange_1_listener($event) {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -100800,10 +100769,10 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "span", 112);
+    \u0275\u0275elementStart(2, "span", 111);
     \u0275\u0275text(3, "x");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "input", 113);
+    \u0275\u0275elementStart(4, "input", 112);
     \u0275\u0275listener("ngModelChange", function MainComponent_Conditional_10_Template_input_ngModelChange_4_listener($event) {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -100816,32 +100785,32 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(5, "button", 114);
+    \u0275\u0275elementStart(5, "button", 113);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_5_listener() {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.toggleIframeFullscreen());
     });
     \u0275\u0275elementStart(6, "span");
-    \u0275\u0275element(7, "i", 69);
+    \u0275\u0275element(7, "i", 68);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(8, "button", 115);
+    \u0275\u0275elementStart(8, "button", 114);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_8_listener() {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.stretchVertically());
     });
     \u0275\u0275elementStart(9, "span");
-    \u0275\u0275element(10, "i", 64);
+    \u0275\u0275element(10, "i", 63);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(11, "button", 116);
+    \u0275\u0275elementStart(11, "button", 115);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_11_listener() {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.stretchHorizontally());
     });
     \u0275\u0275elementStart(12, "span");
-    \u0275\u0275element(13, "i", 65);
+    \u0275\u0275element(13, "i", 64);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -100865,15 +100834,28 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
 function MainComponent_Conditional_17_Template(rf, ctx) {
   if (rf & 1) {
     const _r13 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 117);
+    \u0275\u0275elementStart(0, "button", 116);
     \u0275\u0275listener("click", function MainComponent_Conditional_17_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r13);
+      const ctx_r3 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r3.consoleBtnClick());
+    });
+    \u0275\u0275elementStart(1, "span");
+    \u0275\u0275text(2, "Console");
+    \u0275\u0275elementEnd()();
+    \u0275\u0275elementStart(3, "button", 117);
+    \u0275\u0275listener("click", function MainComponent_Conditional_17_Template_button_click_3_listener() {
       \u0275\u0275restoreView(_r13);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.prettifyMobileCode());
     });
-    \u0275\u0275elementStart(1, "span");
-    \u0275\u0275element(2, "i", 60);
+    \u0275\u0275elementStart(4, "span");
+    \u0275\u0275element(5, "i", 59);
     \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r3 = \u0275\u0275nextContext();
+    \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(1, _c422, ctx_r3.isConsoleOn()));
   }
 }
 function MainComponent_Conditional_18_Template(rf, ctx) {
@@ -100891,12 +100873,12 @@ function MainComponent_Conditional_18_Template(rf, ctx) {
 }
 function MainComponent_Conditional_20_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 38);
+    \u0275\u0275element(0, "i", 37);
   }
 }
 function MainComponent_Conditional_21_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 39);
+    \u0275\u0275element(0, "i", 38);
   }
 }
 function MainComponent_Conditional_28_Conditional_7_Template(rf, ctx) {
@@ -100998,7 +100980,7 @@ function MainComponent_Conditional_28_Template(rf, ctx) {
 function MainComponent_Conditional_32_Template(rf, ctx) {
   if (rf & 1) {
     const _r17 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 46);
+    \u0275\u0275elementStart(0, "button", 45);
     \u0275\u0275listener("click", function MainComponent_Conditional_32_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101011,21 +100993,21 @@ function MainComponent_Conditional_32_Template(rf, ctx) {
 }
 function MainComponent_Conditional_69_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 64)(1, "span");
+    \u0275\u0275elementStart(0, "i", 63)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_70_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 65)(1, "span");
+    \u0275\u0275elementStart(0, "i", 64)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_71_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 66);
+    \u0275\u0275elementStart(0, "span", 65);
     \u0275\u0275element(1, "span");
     \u0275\u0275elementStart(2, "span");
     \u0275\u0275text(3, "2");
@@ -101034,31 +101016,31 @@ function MainComponent_Conditional_71_Template(rf, ctx) {
 }
 function MainComponent_Conditional_73_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 64);
+    \u0275\u0275element(0, "i", 63);
   }
 }
 function MainComponent_Conditional_74_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 65);
+    \u0275\u0275element(0, "i", 64);
   }
 }
 function MainComponent_Conditional_93_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 64)(1, "span");
+    \u0275\u0275elementStart(0, "i", 63)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_94_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 65)(1, "span");
+    \u0275\u0275elementStart(0, "i", 64)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_95_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 66);
+    \u0275\u0275elementStart(0, "span", 65);
     \u0275\u0275element(1, "span");
     \u0275\u0275elementStart(2, "span");
     \u0275\u0275text(3, "2");
@@ -101067,31 +101049,31 @@ function MainComponent_Conditional_95_Template(rf, ctx) {
 }
 function MainComponent_Conditional_97_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 64);
+    \u0275\u0275element(0, "i", 63);
   }
 }
 function MainComponent_Conditional_98_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 65);
+    \u0275\u0275element(0, "i", 64);
   }
 }
 function MainComponent_Conditional_116_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 64)(1, "span");
+    \u0275\u0275elementStart(0, "i", 63)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_117_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "i", 65)(1, "span");
+    \u0275\u0275elementStart(0, "i", 64)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_118_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 66);
+    \u0275\u0275elementStart(0, "span", 65);
     \u0275\u0275element(1, "span");
     \u0275\u0275elementStart(2, "span");
     \u0275\u0275text(3, "2");
@@ -101100,20 +101082,20 @@ function MainComponent_Conditional_118_Template(rf, ctx) {
 }
 function MainComponent_Conditional_120_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 64);
+    \u0275\u0275element(0, "i", 63);
   }
 }
 function MainComponent_Conditional_121_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 65);
+    \u0275\u0275element(0, "i", 64);
   }
 }
 function MainComponent_Conditional_134_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 85)(1, "span", 130);
+    \u0275\u0275elementStart(0, "div", 84)(1, "span", 130);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "span", 112);
+    \u0275\u0275elementStart(3, "span", 111);
     \u0275\u0275text(4, "x");
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(5, "span", 131);
@@ -101130,7 +101112,7 @@ function MainComponent_Conditional_134_Template(rf, ctx) {
 }
 function MainComponent_Conditional_140_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "div", 89);
+    \u0275\u0275element(0, "div", 88);
   }
   if (rf & 2) {
     let tmp_24_0;
@@ -101232,7 +101214,6 @@ var MainComponent = class _MainComponent {
   isFiddleWidthInputDisabled = false;
   isFiddleHeightInputDisabled = false;
   codePartHalfStretchFirstIndex = void 0;
-  isConsoleOn = false;
   appFiddlesHistory;
   fiddleData;
   runtimeLayoutData;
@@ -101342,7 +101323,7 @@ var MainComponent = class _MainComponent {
       this.store.dispatch(updateFiddleDataAction({
         mainContainerWidth: mainContainerEl.offsetWidth,
         mainContainerHeight: mainContainerEl.offsetHeight,
-        isMobileMode: this.isMobileMode()
+        isMobileMode: this.mainService.isCurrentlyMobileMode()
       }));
     }
     this.activatedRoute.paramMap.subscribe((params) => {
@@ -101388,27 +101369,13 @@ var MainComponent = class _MainComponent {
       }
       this.mainService.resumeFiddleTheme(this.htmlPart, this.cssPart, this.jsPart, this.pastebinPart);
     });
-    window.addEventListener("keydown", (event) => {
-      if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      let evDate = /* @__PURE__ */ new Date();
-      if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && (event.code == "Enter" || event.code == "NumpadEnter")) {
-        event.preventDefault();
-        event.stopPropagation();
-        this.runCode();
-      } else if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
-        event.preventDefault();
-        if (this.mainService.codeSavingDate === void 0 || evDate.getTime() - this.mainService.codeSavingDate.getTime() >= 1500) {
-          this.runCode("save");
-          this.mainService.codeSavingDate = evDate;
-        }
-      }
-    });
+    window.addEventListener("keydown", this.keyDownEventHandler);
+  }
+  isConsoleOn() {
+    return this.mainService.isConsoleOn;
   }
   isConsoleOnUpdate(newValue) {
-    this.isConsoleOn = newValue;
+    this.mainService.isConsoleOn = newValue;
   }
   /**
    * Checks if the current theme is dark
@@ -101465,73 +101432,71 @@ var MainComponent = class _MainComponent {
     return iframeHeaderStyleObject;
   }
   changeLayout(newLayout, fiddleDataParam) {
-    setTimeout(() => {
-      let mainContainerEl = this.mainContainer.nativeElement;
-      if (mainContainerEl) {
-        if (fiddleDataParam) {
-          this.getAndAdaptSavedCodesPartSizes(fiddleDataParam);
-          this.fiddleTitle.set(fiddleDataParam.title);
-        } else {
-          this.store.dispatch(updateFiddleDataAction({
-            mainContainerHeight: mainContainerEl.offsetHeight,
-            mainContainerWidth: mainContainerEl.offsetWidth,
-            mainContainerSize: [1, 3].includes(newLayout) ? mainContainerEl.offsetHeight : mainContainerEl.offsetWidth
-          }));
-          this.store.dispatch(updateRuntimeLayoutDataAction({
-            partsSizesData: {
-              emptyArea_1_Size: 0,
-              emptyArea_2_Size: 0
-            }
-          }));
-          switch (newLayout) {
-            case 1:
-              this.store.dispatch(updateFiddleDataAction({
-                htmlPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                cssPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                jsPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                codesPartSize: 350,
-                layout: newLayout,
-                mainContainerSize: mainContainerEl.offsetHeight
-              }));
-              break;
-            case 2:
-              this.store.dispatch(updateFiddleDataAction({
-                htmlPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                cssPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                jsPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                codesPartSize: 350,
-                layout: newLayout,
-                mainContainerSize: mainContainerEl.offsetWidth
-              }));
-              break;
-            case 3:
-              this.store.dispatch(updateFiddleDataAction({
-                htmlPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                cssPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                jsPartSize: (mainContainerEl.offsetHeight - 10) / 3,
-                codesPartSize: 350,
-                layout: newLayout,
-                mainContainerSize: mainContainerEl.offsetHeight
-              }));
-              break;
-            case 4:
-              this.store.dispatch(updateFiddleDataAction({
-                htmlPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                cssPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                jsPartSize: (mainContainerEl.offsetWidth - 10) / 3,
-                codesPartSize: 350,
-                layout: newLayout,
-                mainContainerSize: mainContainerEl.offsetWidth
-              }));
-              break;
+    let mainContainerEl = this.mainContainer.nativeElement;
+    if (mainContainerEl) {
+      if (fiddleDataParam) {
+        this.getAndAdaptSavedCodesPartSizes(fiddleDataParam);
+        this.fiddleTitle.set(fiddleDataParam.title);
+      } else {
+        this.store.dispatch(updateFiddleDataAction({
+          mainContainerHeight: mainContainerEl.offsetHeight,
+          mainContainerWidth: mainContainerEl.offsetWidth,
+          mainContainerSize: [1, 3].includes(newLayout) ? mainContainerEl.offsetHeight : mainContainerEl.offsetWidth
+        }));
+        this.store.dispatch(updateRuntimeLayoutDataAction({
+          partsSizesData: {
+            emptyArea_1_Size: 0,
+            emptyArea_2_Size: 0
           }
-          this.store.dispatch(updateFiddleDataAction({
-            iframeResizeValue: this.fiddleData().mainContainerSize - 5 - 5
-          }));
+        }));
+        switch (newLayout) {
+          case 1:
+            this.store.dispatch(updateFiddleDataAction({
+              htmlPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              cssPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              jsPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              codesPartSize: 350,
+              layout: newLayout,
+              mainContainerSize: mainContainerEl.offsetHeight
+            }));
+            break;
+          case 2:
+            this.store.dispatch(updateFiddleDataAction({
+              htmlPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              cssPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              jsPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              codesPartSize: 350,
+              layout: newLayout,
+              mainContainerSize: mainContainerEl.offsetWidth
+            }));
+            break;
+          case 3:
+            this.store.dispatch(updateFiddleDataAction({
+              htmlPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              cssPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              jsPartSize: (mainContainerEl.offsetHeight - 10) / 3,
+              codesPartSize: 350,
+              layout: newLayout,
+              mainContainerSize: mainContainerEl.offsetHeight
+            }));
+            break;
+          case 4:
+            this.store.dispatch(updateFiddleDataAction({
+              htmlPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              cssPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              jsPartSize: (mainContainerEl.offsetWidth - 10) / 3,
+              codesPartSize: 350,
+              layout: newLayout,
+              mainContainerSize: mainContainerEl.offsetWidth
+            }));
+            break;
         }
-        this.setIframeHeightAndWidth();
+        this.store.dispatch(updateFiddleDataAction({
+          iframeResizeValue: this.fiddleData().mainContainerSize - 5 - 5
+        }));
       }
-    }, 1);
+      this.setIframeHeightAndWidth();
+    }
   }
   onLayoutIconClick(event, layout) {
     this.changeLayout(layout);
@@ -101618,7 +101583,7 @@ var MainComponent = class _MainComponent {
       this.pastebinPart.codeMirrorEditor.setTheme("dark");
       this.selectTheme(this.mainService.themesList[1]);
     }
-    this.iframePart.changeConsoleTheme();
+    this.iframePart.setConsoleTheme();
   }
   openFullPreviewPage() {
     let aEl = document.createElement("a");
@@ -101813,8 +101778,6 @@ var MainComponent = class _MainComponent {
       }
     }
   }
-  onWindowKeydown(event) {
-  }
   onMouseup(event) {
     if (this.fiddleData().appMode == "fiddle") {
       let evTarget = event.target;
@@ -101870,6 +101833,13 @@ var MainComponent = class _MainComponent {
     let mainContainerEl = this.mainContainer.nativeElement;
     let newWindowWidth = window.innerWidth;
     let newWindowHeight = window.innerHeight;
+    let isCurrentlyMobileMode = this.mainService.isCurrentlyMobileMode();
+    if (this.fiddleData().isMobileMode != isCurrentlyMobileMode) {
+      this.store.dispatch(updateFiddleDataAction({
+        isMobileMode: isCurrentlyMobileMode
+      }));
+      this.iframePart.switchConsoleMobileMode();
+    }
     if (this.fiddleData().appMode == "fiddle" && mainContainerEl && (newWindowHeight !== this.windowHeight || newWindowWidth !== this.windowWidth)) {
       this.windowWidth = newWindowWidth;
       this.windowHeight = newWindowHeight;
@@ -101895,7 +101865,7 @@ var MainComponent = class _MainComponent {
         mainContainerHeight: newMainContainerHeight,
         mainContainerWidth: newMainContainerWidth,
         mainContainerSize: newMainContainerWidthOrHeight,
-        isMobileMode: this.isMobileMode()
+        isMobileMode: this.mainService.isCurrentlyMobileMode()
       }));
       let outerSizes = [this.fiddleData().codesPartSize];
       this.reAdaptCodesPartSizes(outerSizes, oldMainContainerWidthOrHeight2, newMainContainerWidthOrHeight2, "outer");
@@ -101985,9 +101955,6 @@ var MainComponent = class _MainComponent {
       this.mainService.requestRunCode.next(void 0);
     }
   }
-  isMobileMode() {
-    return window.innerWidth < 768 || window.innerHeight < 581;
-  }
   toggleCodePart(codeType) {
     let showHtmlForMobile = this.runtimeLayoutData().mobileLayoutData?.showHtmlForMobile;
     let showCssForMobile = this.runtimeLayoutData().mobileLayoutData?.showCssForMobile;
@@ -102038,6 +102005,12 @@ var MainComponent = class _MainComponent {
     }
   }
   consoleBtnClick() {
+    this.mainService.isConsoleOn = !this.mainService.isConsoleOn;
+    if (this.mainService.isConsoleOn) {
+      this.iframePart.showConsole();
+    } else {
+      this.iframePart.hideConsole();
+    }
   }
   getEmptyAreaSize(areaNum) {
     if (areaNum == 1) {
@@ -102544,11 +102517,30 @@ var MainComponent = class _MainComponent {
   }
   onRessourcesModalClose() {
   }
+  keyDownEventHandler(event) {
+    if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    let evDate = /* @__PURE__ */ new Date();
+    if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && (event.code == "Enter" || event.code == "NumpadEnter")) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.runCode();
+    } else if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
+      event.preventDefault();
+      if (this.mainService.codeSavingDate === void 0 || evDate.getTime() - this.mainService.codeSavingDate.getTime() >= 1500) {
+        this.runCode("save");
+        this.mainService.codeSavingDate = evDate;
+      }
+    }
+  }
   onHistoryModalClose() {
     this.store.dispatch(closeFiddlesHistoryModal());
   }
   ngOnDestroy() {
     console.log("calling ngOnDestroy !");
+    window.removeEventListener("keydown", this.keyDownEventHandler);
   }
   static \u0275fac = function MainComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _MainComponent)(\u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(ElementRef), \u0275\u0275directiveInject(DestroyRef));
@@ -102579,9 +102571,7 @@ var MainComponent = class _MainComponent {
     }
   }, hostBindings: function MainComponent_HostBindings(rf, ctx) {
     if (rf & 1) {
-      \u0275\u0275listener("keydown", function MainComponent_keydown_HostBindingHandler($event) {
-        return ctx.onWindowKeydown($event);
-      }, \u0275\u0275resolveWindow)("mouseup", function MainComponent_mouseup_HostBindingHandler($event) {
+      \u0275\u0275listener("mouseup", function MainComponent_mouseup_HostBindingHandler($event) {
         return ctx.onMouseup($event);
       }, \u0275\u0275resolveDocument)("touchend", function MainComponent_touchend_HostBindingHandler($event) {
         return ctx.onDocumentTouchend($event);
@@ -102593,7 +102583,7 @@ var MainComponent = class _MainComponent {
         return ctx.onWindowResize($event);
       }, \u0275\u0275resolveWindow);
     }
-  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 156, vars: 254, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "tools-btn-container"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], [1, "prettify-mobile-code", "btn"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "history-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "isConsoleOnUpdate", "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [3, "ngClass"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-list"], [3, "click"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], [1, "prettify-mobile-code", "btn", 3, "click"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "ressources-code-btn", "btn", 3, "click"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
+  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 156, vars: 254, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "tools-btn-container"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "history-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "isConsoleOnUpdate", "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [3, "ngClass"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-list"], [3, "click"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], [1, "console-btn", "btn", 3, "click", "ngClass"], [1, "prettify-mobile-code", "btn", 3, "click"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "ressources-code-btn", "btn", 3, "click"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275template(0, MainComponent_ng_template_0_Template, 1, 1, "ng-template", null, 0, \u0275\u0275templateRefExtractor)(2, MainComponent_ng_template_2_Template, 3, 6, "ng-template", null, 1, \u0275\u0275templateRefExtractor);
@@ -102621,241 +102611,241 @@ var MainComponent = class _MainComponent {
       \u0275\u0275elementContainer(15, 31);
       \u0275\u0275elementEnd()();
       \u0275\u0275elementStart(16, "div", 34);
-      \u0275\u0275conditionalCreate(17, MainComponent_Conditional_17_Template, 3, 0, "button", 35);
-      \u0275\u0275conditionalCreate(18, MainComponent_Conditional_18_Template, 2, 0, "button", 36);
-      \u0275\u0275elementStart(19, "button", 37);
+      \u0275\u0275conditionalCreate(17, MainComponent_Conditional_17_Template, 6, 3);
+      \u0275\u0275conditionalCreate(18, MainComponent_Conditional_18_Template, 2, 0, "button", 35);
+      \u0275\u0275elementStart(19, "button", 36);
       \u0275\u0275listener("click", function MainComponent_Template_button_click_19_listener() {
         return ctx.changeTheme();
       });
-      \u0275\u0275conditionalCreate(20, MainComponent_Conditional_20_Template, 1, 0, "i", 38);
-      \u0275\u0275conditionalCreate(21, MainComponent_Conditional_21_Template, 1, 0, "i", 39);
+      \u0275\u0275conditionalCreate(20, MainComponent_Conditional_20_Template, 1, 0, "i", 37);
+      \u0275\u0275conditionalCreate(21, MainComponent_Conditional_21_Template, 1, 0, "i", 38);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(22, "button", 40);
+      \u0275\u0275elementStart(22, "button", 39);
       \u0275\u0275listener("click", function MainComponent_Template_button_click_22_listener() {
         return ctx.showHistoryModal();
       });
-      \u0275\u0275element(23, "i", 41);
+      \u0275\u0275element(23, "i", 40);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(24, "button", 42)(25, "div", 43)(26, "div", 44);
-      \u0275\u0275element(27, "i", 45);
+      \u0275\u0275elementStart(24, "button", 41)(25, "div", 42)(26, "div", 43);
+      \u0275\u0275element(27, "i", 44);
       \u0275\u0275elementEnd()()();
       \u0275\u0275conditionalCreate(28, MainComponent_Conditional_28_Template, 9, 1);
-      \u0275\u0275elementStart(29, "button", 46);
+      \u0275\u0275elementStart(29, "button", 45);
       \u0275\u0275listener("click", function MainComponent_Template_button_click_29_listener() {
         return ctx.runCode("save");
       });
       \u0275\u0275elementStart(30, "span");
       \u0275\u0275text(31, "Share");
       \u0275\u0275elementEnd()();
-      \u0275\u0275conditionalCreate(32, MainComponent_Conditional_32_Template, 3, 0, "button", 47);
+      \u0275\u0275conditionalCreate(32, MainComponent_Conditional_32_Template, 3, 0, "button", 46);
       \u0275\u0275elementContainer(33, 31)(34, 31);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(35, "div", 48)(36, "div", 49);
-      \u0275\u0275element(37, "app-pastebin", 50, 3);
+      \u0275\u0275elementStart(35, "div", 47)(36, "div", 48);
+      \u0275\u0275element(37, "app-pastebin", 49, 3);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(39, "div", 51, 4)(41, "div", 52)(42, "a", 53, 5);
+      \u0275\u0275elementStart(39, "div", 50, 4)(41, "div", 51)(42, "a", 52, 5);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_42_listener() {
         return ctx.toggleCodePart("html");
       });
       \u0275\u0275text(44, "HTML");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(45, "a", 53, 6);
+      \u0275\u0275elementStart(45, "a", 52, 6);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_45_listener() {
         return ctx.toggleCodePart("css");
       });
       \u0275\u0275text(47, "CSS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(48, "a", 53, 7);
+      \u0275\u0275elementStart(48, "a", 52, 7);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_48_listener() {
         return ctx.toggleCodePart("js");
       });
       \u0275\u0275text(50, "JS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(51, "a", 53, 8);
+      \u0275\u0275elementStart(51, "a", 52, 8);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_51_listener() {
         return ctx.toggleCodePart("result");
       });
       \u0275\u0275text(53, "Result");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(54, "div", 54)(55, "div", 55, 9)(57, "div", 56)(58, "div", 57)(59, "span");
+      \u0275\u0275elementStart(54, "div", 53)(55, "div", 54, 9)(57, "div", 55)(58, "div", 56)(59, "span");
       \u0275\u0275text(60, "HTML");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(61, "div", 58)(62, "a", 59);
+      \u0275\u0275elementStart(61, "div", 57)(62, "a", 58);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_62_listener() {
         return ctx.prettifyCode("html");
       });
       \u0275\u0275elementStart(63, "span");
-      \u0275\u0275element(64, "i", 60);
+      \u0275\u0275element(64, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(65, "a", 61);
+      \u0275\u0275elementStart(65, "a", 60);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_65_listener() {
         return ctx.resetCodesPartSize();
       });
       \u0275\u0275elementStart(66, "span");
-      \u0275\u0275element(67, "i", 62);
+      \u0275\u0275element(67, "i", 61);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(68, "a", 63);
+      \u0275\u0275elementStart(68, "a", 62);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_68_listener($event) {
         return ctx.halfStretchCodePart(0, $event);
       });
-      \u0275\u0275conditionalCreate(69, MainComponent_Conditional_69_Template, 3, 0, "i", 64);
-      \u0275\u0275conditionalCreate(70, MainComponent_Conditional_70_Template, 3, 0, "i", 65);
-      \u0275\u0275conditionalCreate(71, MainComponent_Conditional_71_Template, 4, 0, "span", 66);
+      \u0275\u0275conditionalCreate(69, MainComponent_Conditional_69_Template, 3, 0, "i", 63);
+      \u0275\u0275conditionalCreate(70, MainComponent_Conditional_70_Template, 3, 0, "i", 64);
+      \u0275\u0275conditionalCreate(71, MainComponent_Conditional_71_Template, 4, 0, "span", 65);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(72, "a", 67);
+      \u0275\u0275elementStart(72, "a", 66);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_72_listener() {
         return ctx.stretchCodePart("html", 0);
       });
-      \u0275\u0275conditionalCreate(73, MainComponent_Conditional_73_Template, 1, 0, "i", 64);
-      \u0275\u0275conditionalCreate(74, MainComponent_Conditional_74_Template, 1, 0, "i", 65);
+      \u0275\u0275conditionalCreate(73, MainComponent_Conditional_73_Template, 1, 0, "i", 63);
+      \u0275\u0275conditionalCreate(74, MainComponent_Conditional_74_Template, 1, 0, "i", 64);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(75, "a", 68);
+      \u0275\u0275elementStart(75, "a", 67);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_75_listener() {
         return ctx.toggleFullScreenMode("html");
       });
-      \u0275\u0275element(76, "i", 69);
+      \u0275\u0275element(76, "i", 68);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(77, "app-html-part", 50, 10);
+      \u0275\u0275element(77, "app-html-part", 49, 10);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(79, "div", 70, 11);
+      \u0275\u0275elementStart(79, "div", 69, 11);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_79_listener($event) {
         return ctx.onGutterMousedown($event, 1);
       })("touchstart", function MainComponent_Template_div_touchstart_79_listener($event) {
         return ctx.onGutterMousedown($event, 1);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(81, "div", 71)(82, "div", 57)(83, "span");
+      \u0275\u0275elementStart(81, "div", 70)(82, "div", 56)(83, "span");
       \u0275\u0275text(84, "CSS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(85, "div", 58)(86, "a", 59);
+      \u0275\u0275elementStart(85, "div", 57)(86, "a", 58);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_86_listener() {
         return ctx.prettifyCode("css");
       });
       \u0275\u0275elementStart(87, "span");
-      \u0275\u0275element(88, "i", 60);
+      \u0275\u0275element(88, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(89, "a", 61);
+      \u0275\u0275elementStart(89, "a", 60);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_89_listener() {
         return ctx.resetCodesPartSize();
       });
       \u0275\u0275elementStart(90, "span");
-      \u0275\u0275element(91, "i", 62);
+      \u0275\u0275element(91, "i", 61);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(92, "a", 72);
+      \u0275\u0275elementStart(92, "a", 71);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_92_listener($event) {
         return ctx.halfStretchCodePart(1, $event);
       });
-      \u0275\u0275conditionalCreate(93, MainComponent_Conditional_93_Template, 3, 0, "i", 64);
-      \u0275\u0275conditionalCreate(94, MainComponent_Conditional_94_Template, 3, 0, "i", 65);
-      \u0275\u0275conditionalCreate(95, MainComponent_Conditional_95_Template, 4, 0, "span", 66);
+      \u0275\u0275conditionalCreate(93, MainComponent_Conditional_93_Template, 3, 0, "i", 63);
+      \u0275\u0275conditionalCreate(94, MainComponent_Conditional_94_Template, 3, 0, "i", 64);
+      \u0275\u0275conditionalCreate(95, MainComponent_Conditional_95_Template, 4, 0, "span", 65);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(96, "a", 73);
+      \u0275\u0275elementStart(96, "a", 72);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_96_listener() {
         return ctx.stretchCodePart("css", 1);
       });
-      \u0275\u0275conditionalCreate(97, MainComponent_Conditional_97_Template, 1, 0, "i", 64);
-      \u0275\u0275conditionalCreate(98, MainComponent_Conditional_98_Template, 1, 0, "i", 65);
+      \u0275\u0275conditionalCreate(97, MainComponent_Conditional_97_Template, 1, 0, "i", 63);
+      \u0275\u0275conditionalCreate(98, MainComponent_Conditional_98_Template, 1, 0, "i", 64);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(99, "a", 74);
+      \u0275\u0275elementStart(99, "a", 73);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_99_listener() {
         return ctx.toggleFullScreenMode("css");
       });
-      \u0275\u0275element(100, "i", 69);
+      \u0275\u0275element(100, "i", 68);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(101, "app-css-part", 50, 12);
+      \u0275\u0275element(101, "app-css-part", 49, 12);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(103, "div", 70);
+      \u0275\u0275elementStart(103, "div", 69);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_103_listener($event) {
         return ctx.onGutterMousedown($event, 2);
       })("touchstart", function MainComponent_Template_div_touchstart_103_listener($event) {
         return ctx.onGutterMousedown($event, 2);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(104, "div", 75)(105, "div", 57)(106, "span");
+      \u0275\u0275elementStart(104, "div", 74)(105, "div", 56)(106, "span");
       \u0275\u0275text(107, "JAVASCRIPT");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(108, "div", 58)(109, "a", 59);
+      \u0275\u0275elementStart(108, "div", 57)(109, "a", 58);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_109_listener() {
         return ctx.prettifyCode("js");
       });
       \u0275\u0275elementStart(110, "span");
-      \u0275\u0275element(111, "i", 60);
+      \u0275\u0275element(111, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(112, "a", 61);
+      \u0275\u0275elementStart(112, "a", 60);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_112_listener() {
         return ctx.resetCodesPartSize();
       });
       \u0275\u0275elementStart(113, "span");
-      \u0275\u0275element(114, "i", 62);
+      \u0275\u0275element(114, "i", 61);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(115, "a", 76);
+      \u0275\u0275elementStart(115, "a", 75);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_115_listener($event) {
         return ctx.halfStretchCodePart(2, $event);
       });
-      \u0275\u0275conditionalCreate(116, MainComponent_Conditional_116_Template, 3, 0, "i", 64);
-      \u0275\u0275conditionalCreate(117, MainComponent_Conditional_117_Template, 3, 0, "i", 65);
-      \u0275\u0275conditionalCreate(118, MainComponent_Conditional_118_Template, 4, 0, "span", 66);
+      \u0275\u0275conditionalCreate(116, MainComponent_Conditional_116_Template, 3, 0, "i", 63);
+      \u0275\u0275conditionalCreate(117, MainComponent_Conditional_117_Template, 3, 0, "i", 64);
+      \u0275\u0275conditionalCreate(118, MainComponent_Conditional_118_Template, 4, 0, "span", 65);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(119, "a", 77);
+      \u0275\u0275elementStart(119, "a", 76);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_119_listener() {
         return ctx.stretchCodePart("js", 2);
       });
-      \u0275\u0275conditionalCreate(120, MainComponent_Conditional_120_Template, 1, 0, "i", 64);
-      \u0275\u0275conditionalCreate(121, MainComponent_Conditional_121_Template, 1, 0, "i", 65);
+      \u0275\u0275conditionalCreate(120, MainComponent_Conditional_120_Template, 1, 0, "i", 63);
+      \u0275\u0275conditionalCreate(121, MainComponent_Conditional_121_Template, 1, 0, "i", 64);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(122, "a", 78);
+      \u0275\u0275elementStart(122, "a", 77);
       \u0275\u0275listener("click", function MainComponent_Template_a_click_122_listener() {
         return ctx.toggleFullScreenMode("js");
       });
-      \u0275\u0275element(123, "i", 69);
+      \u0275\u0275element(123, "i", 68);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(124, "app-js-part", 50, 13);
+      \u0275\u0275element(124, "app-js-part", 49, 13);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(126, "div", 79);
+      \u0275\u0275elementStart(126, "div", 78);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_126_listener($event) {
         return ctx.onGutterMousedown($event, 3);
       })("touchstart", function MainComponent_Template_div_touchstart_126_listener($event) {
         return ctx.onGutterMousedown($event, 3);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(127, "div", 80);
-      \u0275\u0275element(128, "div", 81, 14);
-      \u0275\u0275elementStart(130, "div", 82, 15);
+      \u0275\u0275elementStart(127, "div", 79);
+      \u0275\u0275element(128, "div", 80, 14);
+      \u0275\u0275elementStart(130, "div", 81, 15);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_130_listener($event) {
         return ctx.onGutterMousedown($event, 4);
       })("touchstart", function MainComponent_Template_div_touchstart_130_listener($event) {
         return ctx.onGutterMousedown($event, 4);
       });
-      \u0275\u0275element(132, "div", 83);
+      \u0275\u0275element(132, "div", 82);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(133, "div", 84);
-      \u0275\u0275conditionalCreate(134, MainComponent_Conditional_134_Template, 7, 2, "div", 85);
+      \u0275\u0275elementStart(133, "div", 83);
+      \u0275\u0275conditionalCreate(134, MainComponent_Conditional_134_Template, 7, 2, "div", 84);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(135, "div", 86)(136, "button", 87);
+      \u0275\u0275elementStart(135, "div", 85)(136, "button", 86);
       \u0275\u0275listener("click", function MainComponent_Template_button_click_136_listener() {
         return ctx.toggleIframeFullscreen();
       });
       \u0275\u0275elementStart(137, "span");
-      \u0275\u0275element(138, "i", 69);
+      \u0275\u0275element(138, "i", 68);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(139, "div", 88);
-      \u0275\u0275conditionalCreate(140, MainComponent_Conditional_140_Template, 1, 3, "div", 89);
-      \u0275\u0275elementStart(141, "app-iframe-part", 90, 16);
+      \u0275\u0275elementStart(139, "div", 87);
+      \u0275\u0275conditionalCreate(140, MainComponent_Conditional_140_Template, 1, 3, "div", 88);
+      \u0275\u0275elementStart(141, "app-iframe-part", 89, 16);
       \u0275\u0275listener("isConsoleOnUpdate", function MainComponent_Template_app_iframe_part_isConsoleOnUpdate_141_listener($event) {
         return ctx.isConsoleOnUpdate($event);
       });
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(143, "div", 82, 17);
+      \u0275\u0275elementStart(143, "div", 81, 17);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_143_listener($event) {
         return ctx.onGutterMousedown($event, 5);
       })("touchstart", function MainComponent_Template_div_touchstart_143_listener($event) {
         return ctx.onGutterMousedown($event, 5);
       });
-      \u0275\u0275element(145, "div", 83);
+      \u0275\u0275element(145, "div", 82);
       \u0275\u0275elementEnd();
-      \u0275\u0275element(146, "div", 91, 18);
+      \u0275\u0275element(146, "div", 90, 18);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(148, "app-modal", 92, 19);
+      \u0275\u0275elementStart(148, "app-modal", 91, 19);
       \u0275\u0275listener("validateEvent", function MainComponent_Template_app_modal_validateEvent_148_listener() {
         return ctx.validateFiddleRessources();
       })("closeModal", function MainComponent_Template_app_modal_closeModal_148_listener() {
@@ -102863,11 +102853,11 @@ var MainComponent = class _MainComponent {
       });
       \u0275\u0275element(150, "app-ressources", null, 20);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(152, "app-modal", 93, 21);
+      \u0275\u0275elementStart(152, "app-modal", 92, 21);
       \u0275\u0275listener("closeModal", function MainComponent_Template_app_modal_closeModal_152_listener() {
         return ctx.onHistoryModalClose();
       });
-      \u0275\u0275elementStart(154, "app-fiddles-history", 94, 22);
+      \u0275\u0275elementStart(154, "app-fiddles-history", 93, 22);
       \u0275\u0275listener("hideModal", function MainComponent_Template_app_fiddles_history_hideModal_154_listener() {
         \u0275\u0275restoreView(_r1);
         const modalHistory_r18 = \u0275\u0275reference(153);
@@ -103171,18 +103161,20 @@ var MainComponent = class _MainComponent {
   </div>
 
   <div class="header-btns-container">
-    <!--<button class="console-btn btn" [ngClass]="{'console-on': isConsoleOn}" (click)="consoleBtnClick()">
-        <span>Console</span>
-      </button>-->
 
     @if (fiddleData().appMode == 'fiddle') {
+    <button class="console-btn btn" [ngClass]="{'console-on': isConsoleOn()}" (click)="consoleBtnClick()">
+      <span>Console</span>
+    </button>
+
     <button class="prettify-mobile-code btn" (click)="prettifyMobileCode()">
       <span><i class="fa fa-indent" aria-hidden="true"></i></span>
     </button>
     }
 
     @if (fiddleData().appMode == "fiddle" && fiddleData().id) {
-    <button class="btn full-preview-btn" type="button" (click)="openFullPreviewPage()" title="Open Fiddle preview in new tab">
+    <button class="btn full-preview-btn" type="button" (click)="openFullPreviewPage()"
+      title="Open Fiddle preview in new tab">
       <i class="fa fa-external-link" aria-hidden="true"></i>
     </button>
     }
@@ -103297,7 +103289,8 @@ var MainComponent = class _MainComponent {
 <div class="main-container main-container-fiddle" [attr.data-layout]="fiddleData().layout" #mainContainer
   [ngClass]="{'full-screen-iframe': isIframeFullScreen, 'portfolio-mode': isPortfolioMode(), 'hide': fiddleData().appMode == 'pastebin', 'full-preview-mode': isFullPreviewMode()}">
 
-  <div id="code-parts-title-mobile" [ngClass]="{'portfolio-mode': isPortfolioMode(), 'full-preview-mode': isFullPreviewMode()}">
+  <div id="code-parts-title-mobile"
+    [ngClass]="{'portfolio-mode': isPortfolioMode(), 'full-preview-mode': isFullPreviewMode()}">
     <a #htmlMobileToggle (click)="toggleCodePart('html')"
       [ngClass]="{ active: this.runtimeLayoutData().mobileLayoutData?.showHtmlForMobile }">HTML</a>
     <a #cssMobileToggle (click)="toggleCodePart('css')"
@@ -103642,9 +103635,6 @@ var MainComponent = class _MainComponent {
   }], appFiddlesHistory: [{
     type: ViewChild,
     args: ["appFiddlesHistory"]
-  }], onWindowKeydown: [{
-    type: HostListener,
-    args: ["window:keydown", ["$event"]]
   }], onMouseup: [{
     type: HostListener,
     args: ["document:mouseup", ["$event"]]
@@ -103710,14 +103700,6 @@ var initialFiddleState = {
       isFiddleWidthInputDisabled: false,
       isFiddleHeightInputDisabled: false
     },
-    windowSizesData: {
-      windowHeight: 0,
-      windowWidth: 0
-    },
-    domElementsData: {
-      mainContainer: void 0,
-      codesPartArea: void 0
-    },
     codesPartStretchData: {
       previousCodesPartSizes: {
         layout: 1,
@@ -103730,13 +103712,6 @@ var initialFiddleState = {
         state: false,
         index: -1
       }
-    },
-    componentsData: {
-      htmlPartComponent: void 0,
-      cssPartComponent: void 0,
-      jsPartComponent: void 0,
-      pastebinPartComponent: void 0,
-      iframePartComponent: void 0
     },
     partsSizesData: {
       iframeWidth: 0,
@@ -104491,7 +104466,6 @@ var FiddleEffects = class _FiddleEffects {
   });
   closeFiddlesHistoryModal$ = createEffect(() => {
     return this.actions$.pipe(ofType(closeFiddlesHistoryModal), exhaustMap((action) => {
-      console.log("closeFiddlesHistoryModal call from effects !");
       return EMPTY;
     }));
   }, { dispatch: false });
@@ -104499,7 +104473,6 @@ var FiddleEffects = class _FiddleEffects {
     return this.actions$.pipe(ofType(requestFiddlesHistoryListFromApiAction), exhaustMap((action) => {
       return this.mainService.getFiddlesList().pipe(map((res) => {
         if (res.message == "ok") {
-          console.log("getFiddlesList map res from effects: ", res);
           return updateFiddlesHistoryListAction({ data: res.result, page: res.page?.page || void 0, totalPages: res.page?.totalPages || void 0 });
         } else {
           return requestFiddleApiErrorAction({ message: res.message });
@@ -104547,7 +104520,6 @@ var FiddleEffects = class _FiddleEffects {
         tempInput.remove();
         this.mainService.removeBeforeUnloadListener();
         this.mainService.resetCodeSinceSave();
-        console.log("gonna navigate now !");
         this.mainService.redirectAfterSaveMode = true;
         this.mainService.scheduledRunFiddle = true;
         if (res.result[0].appMode == "fiddle") {
@@ -106010,7 +105982,7 @@ function streamAtURL(functionsInstance, url, data, options) {
     };
   });
 }
-function createResponseStream(reader, resultResolver, resultRejecter, signal4, url) {
+function createResponseStream(reader, resultResolver, resultRejecter, signal5, url) {
   const processLine = (line, controller) => {
     const match2 = line.match(responseLineRE);
     if (!match2) {
@@ -106048,7 +106020,7 @@ function createResponseStream(reader, resultResolver, resultRejecter, signal4, u
       return pump();
       function pump() {
         return __async(this, null, function* () {
-          if (signal4?.aborted) {
+          if (signal5?.aborted) {
             const error = new FunctionsError("cancelled", "Request was cancelled");
             controller.error(error);
             resultRejecter(error);
@@ -106063,7 +106035,7 @@ function createResponseStream(reader, resultResolver, resultRejecter, signal4, u
               controller.close();
               return;
             }
-            if (signal4?.aborted) {
+            if (signal5?.aborted) {
               const error = new FunctionsError("cancelled", "Request was cancelled");
               controller.error(error);
               resultRejecter(error);
