@@ -46576,7 +46576,7 @@ var fiddleThemeDark = {
     colors: {
       paypalBtn: {
         normal: {
-          color: "#ffffff",
+          color: "#c5c5c5",
           background: "#142c8e",
           borderColor: "#0f2270",
           boxShadow: "0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
