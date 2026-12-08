@@ -88323,7 +88323,6 @@ var IframePartComponent = class _IframePartComponent {
   ));
   onWindowMessageEventListener = (event) => {
     if (event.origin == environment.fiddleIframeOrigin) {
-      console.log("MyFiddle top window: message event received :", event);
       if (event.data.type === "sub-iframe-loaded") {
         this.store.dispatch(updateIframeLoadingStatusAction({ loading: false }));
         if (this.isIframeReady()) {
