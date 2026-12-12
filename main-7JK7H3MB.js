@@ -1,4 +1,4 @@
 // src/main.ts
-import("./chunk-ZXBEFARK.js").catch(
+import("./chunk-IZIGRFRI.js").catch(
   (err) => console.error(err)
 );
