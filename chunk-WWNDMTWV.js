@@ -27616,8 +27616,8 @@ function \u0275setClassDebugInfo(type, debugInfo) {
     def.debugInfo = debugInfo;
   }
 }
-function \u0275\u0275getReplaceMetadataURL(id, timestamp2, base) {
-  const url = `./@ng/component?c=${id}&t=${encodeURIComponent(timestamp2)}`;
+function \u0275\u0275getReplaceMetadataURL(id, timestamp, base) {
+  const url = `./@ng/component?c=${id}&t=${encodeURIComponent(timestamp)}`;
   return new URL(url, base).href;
 }
 function \u0275\u0275replaceMetadata(type, applyMetadata, namespaces, locals, importMeta = null, id = null) {
@@ -46525,93 +46525,6 @@ var selectFiddlesHistoryLoadingStatus = createSelector(selectFiddleState, (state
 var selectIframeLoadingStatus = createSelector(selectFiddleState, (state) => state.iframeLoading);
 var selectPersistedFiddleData = createSelector(selectFiddleApiResponseState, (state) => state.persistedFiddleData);
 var selectFiddlesHistoryFireBaseLastVisible = createSelector(selectFiddleState, (state) => state.fiddlesHistoryList.fireBaseLastVisible);
-
-// src/app/consts/fiddle-theme-light.ts
-var fiddleThemeLight = {
-  id: "light-theme",
-  data: {
-    colors: {
-      paypalBtn: {
-        normal: {
-          color: "#003087",
-          background: "linear-gradient(180deg, #ffe066 0%, #ffc439 50%, #f5b800 100%)",
-          borderColor: "#d9a600",
-          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6)",
-          icon: {
-            color: "#003087"
-          }
-        },
-        hover: {
-          background: "linear-gradient(180deg, #fff0a0 0%, #ffd24d 50%, #ffc439 100%)",
-          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7)"
-        },
-        active: {
-          background: "linear-gradient(180deg, #f5b800 0%, #e6a800 50%, #d9a600 100%)",
-          boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.2)"
-        },
-        focus: {
-          outline: "2px solid #0070ba",
-          outlineOffset: "2px"
-        }
-      },
-      activeBtnBgColor: "#959595",
-      activeBtnColor: "#FFFFFF",
-      textColor: "#393939",
-      tableBorderColor: "#ababab",
-      textInputBorderColor: "#7f7f7f",
-      fgColor: "#333333",
-      bgColor: "#FFFFFF",
-      selectionBgColor: "#d2d2d2",
-      highlightBgColor: "#FFFFFF",
-      ressourcesCurrentChoiceBgColor: "#79c5632b",
-      modalBgColor: "#1e1e1e9c"
-    }
-  }
-};
-
-// src/app/consts/fiddle-theme-dark.ts
-var fiddleThemeDark = {
-  id: "dark-theme",
-  data: {
-    colors: {
-      paypalBtn: {
-        normal: {
-          color: "#c5c5c5",
-          background: "#142c8e",
-          borderColor: "#0f2270",
-          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
-          icon: {
-            color: "#ffc439"
-          }
-        },
-        hover: {
-          background: "#1a3aa8",
-          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
-          borderColor: "#142c8e"
-        },
-        active: {
-          background: "#0f2270",
-          boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.4)"
-        },
-        focus: {
-          outline: "2px solid #ffc439",
-          outlineOffset: "2px"
-        }
-      },
-      activeBtnBgColor: "#dadada",
-      activeBtnColor: "#000000",
-      textColor: "#c5c5c5",
-      tableBorderColor: "#8f8f8f",
-      textInputBorderColor: "#808080",
-      fgColor: "#d4d4d4",
-      bgColor: "#1e1e1e",
-      selectionBgColor: "#414141",
-      highlightBgColor: "#1e1e1e",
-      ressourcesCurrentChoiceBgColor: "#39ff002b",
-      modalBgColor: "#1e1e1e9c"
-    }
-  }
-};
 
 // node_modules/@firebase/util/dist/postinstall.mjs
 var getDefaultsFromPostinstall = () => void 0;
@@ -87439,479 +87352,11 @@ var MainService = class _MainService {
   ));
   isConsoleOn = false;
   appMode = "fiddle";
-  jsCodeSinceSave = "";
-  cssCodeSinceSave = "";
-  htmlCodeSinceSave = "";
-  pastebinTextSinceSave = "";
   layout = 1;
   codeSavingDate = /* @__PURE__ */ new Date();
   redirectAfterSaveMode = false;
   scheduledRunFiddle = false;
   isFiddleConsoleThemeSet = false;
-  themesList = [
-    fiddleThemeLight,
-    fiddleThemeDark
-  ];
-  beforeUnloadListener = (event) => {
-    event.preventDefault();
-    if (this.isCodeChanged()) {
-      return event.returnValue = "Are you sure you want to exit?";
-    }
-  };
-  ctrlEnterMode = false;
-  environmentInjector = inject2(EnvironmentInjector);
-  /**
-   *
-   * @param res FiddleData object
-   * @returns Boolean of whether fiddleData is from real backend or json-server || or whether response comes from gitllab-snippet api and an id is existant in the router url
-   */
-  isFiddleWithId(res) {
-    return !!res.id || (environment.apiMode == "gitlab-snippet" || environment.apiMode === "firebase") && !!this.currentFiddleId();
-  }
-  copyTextToClipBoard(text) {
-    return __async(this, null, function* () {
-      try {
-        yield navigator.clipboard.writeText(text);
-      } catch (error) {
-        console.error(error.message);
-      }
-    });
-  }
-  setCheckBeforeUnloadListener() {
-    let self2 = this;
-    this.removeBeforeUnloadListener();
-    if (this.isCodeChanged()) {
-      window.addEventListener("beforeunload", self2.beforeUnloadListener, {
-        capture: true
-      });
-    }
-  }
-  removeBeforeUnloadListener() {
-    let self2 = this;
-    window.removeEventListener("beforeunload", self2.beforeUnloadListener, {
-      capture: true
-    });
-  }
-  isCurrentlyMobileMode() {
-    return window.innerWidth < 768 || window.innerHeight < 581;
-  }
-  /**
-   *
-   * @returns boolean: Returns whether the code is changed or not since last save
-   */
-  isCodeChanged() {
-    return this.fiddleData().js !== this.jsCodeSinceSave || this.fiddleData().css !== this.cssCodeSinceSave || this.fiddleData().html !== this.htmlCodeSinceSave || this.fiddleData().pastebintext !== this.pastebinTextSinceSave;
-  }
-  /**
-   * Reset code marked since last save to the current code
-   */
-  resetCodeSinceSave() {
-    this.jsCodeSinceSave = this.fiddleData().js;
-    this.cssCodeSinceSave = this.fiddleData().css;
-    this.htmlCodeSinceSave = this.fiddleData().html;
-    this.pastebinTextSinceSave = this.fiddleData().pastebintext;
-  }
-  resumeFiddleTheme(htmlPartComp, cssPartComp, jsPartComp, pastebinPart) {
-    let savedThemeId = localStorage.getItem("myfiddle-theme");
-    let defaultTheme2 = this.themesList[0];
-    let selectedTheme = defaultTheme2;
-    if (savedThemeId) {
-      selectedTheme = this.themesList.find((el) => {
-        return el.id == savedThemeId;
-      }) || defaultTheme2;
-      this.store.dispatch(selectThemeAction({
-        theme: selectedTheme
-      }));
-    }
-    this.addThemeStylesheet(selectedTheme);
-    if (htmlPartComp) {
-      htmlPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
-    }
-    if (cssPartComp) {
-      cssPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
-    }
-    if (jsPartComp) {
-      jsPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
-    }
-    if (pastebinPart) {
-      pastebinPart.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
-    }
-  }
-  prepareThemeStyleSheet(theme) {
-    let str = `
-    html, body, table :where(th, td), dialog{
-      background-color: ${theme.data.colors.bgColor};
-      color: ${theme.data.colors.textColor};
-    }
-    
-    table :where(th, td){
-      border: 1px solid  ${theme.data.colors.tableBorderColor};
-    }
-
-    .code-part-title {
-        background:${theme.data.colors.bgColor};
-    }
-    
-    .gutter[class]
-    {
-        background-color: ${theme.data.colors.selectionBgColor};
-    }
-    
-    .fiddle-size.fiddle-size-overlay{
-        
-        background: ${theme.data.colors.bgColor};
-        box-shadow: 0 0 15px 4px ${theme.data.colors.fgColor};
-    }
-    
-    .iframe-overlay {
-        background: ${theme.data.colors.bgColor};
-    }
-    
-    .form-control {
-        color: ${theme.data.colors.textColor};
-        background: ${theme.data.colors.bgColor};
-        border: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-    
-    .layout {
-        background-color: ${theme.data.colors.bgColor};
-        box-shadow: 0 0 0px 2px ${theme.data.colors.fgColor};
-    }
-    
-    .layout.active {
-        background-color: ${theme.data.colors.selectionBgColor};
-        box-shadow: 0 0 0px 2px ${theme.data.colors.fgColor}, 0 0 6px 2px ${theme.data.colors.fgColor};
-    }
-
-    .layout div {
-      box-shadow: 0 0 0px 1px ${theme.data.colors.fgColor};
-    }
-    
-    .layouts-list,.tools-list {
-        background-color: ${theme.data.colors.bgColor} !important;
-        box-shadow: 0px 0px 4px 2px ${theme.data.colors.fgColor} !important;
-    }
-
-    .tools-list li a{
-      color: ${theme.data.colors.textColor} !important;
-    }
-    
-    ul.donations-menu.shown{
-        box-shadow: 0px 0px 4px 2px ${theme.data.colors.fgColor} !important;
-        background-color: ${theme.data.colors.bgColor} !important;
-    }
-    
-    .modal {
-        background: ${theme.data.colors.bgColor};
-        border: 1px solid ${theme.data.colors.fgColor};    
-    }
-    
-
-    .btn{
-        background-color: ${theme.data.colors.bgColor};
-        color: ${theme.data.colors.textColor};
-    }
-    
-    button.btn.btn-remove-selected-ressource {
-        background-color: ${theme.data.colors.bgColor};
-        
-    }
-    
-    /*START paypal button style*/
-    /* Light mode \u2014 PayPal navy palette (default) */
-    .paypal-btn.btn[class] {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        background: ${theme.data.colors.paypalBtn.normal?.background};
-        color: ${theme.data.colors.paypalBtn.normal?.color};
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        user-select: none;
-        outline: none;
-        box-shadow: ${theme.data.colors.paypalBtn.normal?.boxShadow};
-        transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
-    }
-
-    /* PayPal gold "P" accent */
-    .paypal-btn.btn .fa-paypal {
-        color: ${theme.data.colors.paypalBtn.normal?.icon?.color};
-        font-size: 16px;
-        margin-right: 2px;
-    }
-
-    /* Hover state \u2014 slightly brighter navy */
-    .paypal-btn.btn:hover {
-        background: ${theme.data.colors.paypalBtn.hover?.background};
-        box-shadow: ${theme.data.colors.paypalBtn.hover?.boxShadow};
-    }
-
-    /* Active/pressed state */
-    .paypal-btn.btn:active:not([disabled]) {
-        background: ${theme.data.colors.paypalBtn.active?.background};
-        box-shadow: ${theme.data.colors.paypalBtn.active?.boxShadow};
-    }
-
-    /* Focus ring \u2014 PayPal gold, visible on white */
-    .paypal-btn.btn:focus-visible {
-        outline: ${theme.data.colors.paypalBtn.focus?.outline};
-        outline-offset: ${theme.data.colors.paypalBtn.focus?.outlineOffset};
-    }
-
-    /* Disabled state */
-    .paypal-btn.btn[disabled] {
-        opacity: 0.5;
-        cursor: not-allowed;
-        box-shadow: none;
-        transform: none;
-    }
-    /*END paypal button style*/
-
-    .header-btns-container .btn,
-    .logo-title-container .btn {
-        
-        background: ${theme.data.colors.bgColor};
-        font-family:Arial, sans-serif;
-    }
-    
-    #code-parts-title-mobile a.active {
-        background-color: ${theme.data.colors.selectionBgColor};
-        
-    }
-
-    .ressources-container > hr{
-      border: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-    
-    .ressources-choices-search{
-      border-bottom: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-    
-    .ressources-choices-container{
-      background-color: ${theme.data.colors.bgColor};
-    }
-    
-    .ressources-choices-item:first-child ~ .ressources-choices-item{
-      border-top:1px solid ${theme.data.colors.fgColor};
-    }
-    
-    .ressources-choices-item:last-child{
-      border-bottom:1px solid ${theme.data.colors.fgColor};
-    }
-    
-    /*.ressources-choices-item:hover {
-      background-color: ${theme.data.colors.highlightBgColor};
-    }*/
-    
-    .ressources-choice.current-choice[class] {
-      background-color: ${theme.data.colors.ressourcesCurrentChoiceBgColor};
-    }
-    
-    .ressources-choice-files:hover {
-      background-color: ${theme.data.colors.highlightBgColor};
-    }
-    
-    .ressources-choice-files-item.selected[class] {
-      background-color: ${theme.data.colors.ressourcesCurrentChoiceBgColor};
-    }
-    
-    .ressources-choice-files-item:first-child ~ .ressources-choice-files-item{
-      border-top:1px solid ${theme.data.colors.tableBorderColor};
-    }
-    
-    .ressources-choice-files:last-child {
-      border-bottom:1px solid ${theme.data.colors.fgColor};
-    }
-    
-    .ressources-choice-files-search{
-      border-bottom:1px solid ${theme.data.colors.textInputBorderColor};
-    }
-  
-    .ressources-choice-files-search-input{
-      border :1px solid ${theme.data.colors.textInputBorderColor};
-    }
-    .ressources-choice-selected-file.placeholder {
-      
-      background-color: ${theme.data.colors.highlightBgColor};
-    }
-    
-    .ressources-choice-selected-files-item.placeholder {
-      background-color: ${theme.data.colors.highlightBgColor};
-      border: 2px dashed ${theme.data.colors.fgColor};
-      border-top: 2px dashed ${theme.data.colors.fgColor};
-      border-bottom: 2px dashed ${theme.data.colors.fgColor};
-    }
-    
-    .ressources-choice-selected-files-item {
-      border-bottom: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-    
-    .resources-tabs-mobile {
-      border-bottom: 1px solid ${theme.data.colors.fgColor};
-    }
-    
-    .resources-tabs-mobile label {
-      border:1px solid ${theme.data.colors.fgColor};
-    }
-    
-    .resources-tabs-mobile label.selected{
-      background-color:${theme.data.colors.selectionBgColor};
-    }
-    
-
-    .modal{
-        background-color: ${theme.data.colors.bgColor};
-        box-shadow: 0 0px 8px 1px ${theme.data.colors.fgColor};
-        border: 1px solid ${theme.data.colors.fgColor};
-    }
-
-    .modal-body {
-      border: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-
-
-    .modal-container.shown{
-        background-color: ${theme.data.colors.modalBgColor};
-    }
-
-    .layouts-list-container {
-        background-color: ${theme.data.colors.bgColor};
-        
-    }
-    
-    .layouts-list-container:active{
-        
-        background-color: ${theme.data.colors.selectionBgColor};
-    }
-    
-    .layouts-list-container:hover{
-        
-        background-color: ${theme.data.colors.highlightBgColor};
-    }
-
-    .code-part-title.half-stretch-mark{
-      box-shadow: 0 0 10000px 10000px ${theme.data.colors.selectionBgColor};
-      z-index: 1;
-      background: ${theme.data.colors.selectionBgColor};
-      position: relative;
-      opacity:0.5;
-    }
-    
-    .code-part-title.marking-half-stretched-code-part{
-        z-index: 1;
-        position: relative;
-        animation-name: animated-marked-code-part;
-        animation-duration:0.5s;
-    }
-
-    .code-part-title-btn .fa-arrows-h-vertical > span:first-child {
-      width: 100%;
-      border-top: 1px solid ${theme.data.colors.fgColor};
-    }
-
-    .code-part-title-btn{
-      background-color: ${theme.data.colors.bgColor};
-      
-    }
-
-    .console-btn.console-on {
-      background-color: ${theme.data.colors.activeBtnBgColor};
-      color: ${theme.data.colors.activeBtnColor};
-    }
-
-    .fiddle-link {
-      border: 1px solid ${theme.data.colors.fgColor};
-      color:  ${theme.data.colors.textColor};
-    }
-
-    .history-container .table-container {
-      border: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-
-    .history-container table thead{
-      box-shadow: 0px 2px 3px 0px ${theme.data.colors.tableBorderColor};
-      background-color: ${theme.data.colors.bgColor};
-    }
-
-    .history-container .pagination button{
-      border: 1px solid ${theme.data.colors.tableBorderColor};
-    }
-
-    input.form-control:focus-visible {
-      box-shadow: 0px 0px 3px 1px ${theme.data.colors.tableBorderColor};
-    }
-
-    .loader-wrapper{
-      background-color: ${theme.data.colors.bgColor}
-    }
-
-    .code-component-container{
-      background-color: ${theme.data.colors.bgColor}
-    }
-
-    .pastebin-languages-select{
-      background-color: ${theme.data.colors.bgColor};
-    }
-
-    @keyframes blink{
-      0%{
-        box-shadow: none;
-      }
-  
-      50%{
-        box-shadow: inset 0px 0px 6px 3px ${theme.data.colors.tableBorderColor};
-      }
-  
-      100%{
-        box-shadow: none;
-      }
-    }
-    
-    @keyframes animated-marked-code-part{
-        
-        0%{
-            background:${theme.data.colors.selectionBgColor};
-            box-shadow: 0 0 10000px 10000px ${theme.data.colors.selectionBgColor};
-            opacity:0.5;
-        }
-      
-        100%{
-            background:${theme.data.colors.bgColor};
-            box-shadow:none;
-            opacity:1;
-        }
-      
-    }
-
-    @keyframes cling{
-      0%{
-          box-shadow: 0 0 0px 0px ${theme.data.colors.fgColor};
-      }
-  
-      50%{
-          box-shadow: 0 0 4px 4px ${theme.data.colors.fgColor};
-      }
-  
-      100%{
-          box-shadow: 0 0 0px 0px ${theme.data.colors.fgColor};
-      }
-  }
-    `;
-    return str;
-  }
-  addThemeStylesheet(theme) {
-    let themeStylesheet = document.querySelector("style#theme-stylesheet");
-    if (themeStylesheet) {
-      themeStylesheet.remove();
-    }
-    themeStylesheet = document.createElement("style");
-    themeStylesheet.id = "theme-stylesheet";
-    document.head.appendChild(themeStylesheet);
-    themeStylesheet.textContent = this.prepareThemeStyleSheet(theme);
-  }
   getFiddlesList(page) {
     let getAllFromFirebase = () => __async(this, null, function* () {
       try {
@@ -88127,23 +87572,43 @@ var MainService = class _MainService {
   }
   downloadZip() {
     return __async(this, null, function* () {
-      const zip2 = new import_jszip.default();
+      const zip = new import_jszip.default();
       let fileName = "Myfiddle-file";
       if (this.fiddleData().appMode == "fiddle") {
         fileName = "Myfiddle-" + (this.fiddleData().title || "fiddle");
-        zip2.file("file.html", this.fiddleData().html);
-        zip2.file("file.css", this.fiddleData().css);
-        zip2.file("file.js", this.fiddleData().js);
+        zip.file("file.html", this.fiddleData().html);
+        zip.file("file.css", this.fiddleData().css);
+        zip.file("file.js", this.fiddleData().js);
       } else if (this.fiddleData().appMode == "pastebin") {
         fileName = "Myfiddle-" + (this.fiddleData().title || "pastebin");
         let fileExtension = PastebinExtensions.find((obj) => {
           return obj.progLangName == this.fiddleData().pastebintextSyntax;
         })?.fileExtension || "";
-        zip2.file("text" + fileExtension, this.fiddleData().pastebintext);
+        zip.file("text" + fileExtension, this.fiddleData().pastebintext);
       }
-      const content = yield zip2.generateAsync({ type: "blob" });
+      const content = yield zip.generateAsync({ type: "blob" });
       this.downloadBlob(fileName + ".zip", content);
     });
+  }
+  /**
+   *
+   * @param res FiddleData object
+   * @returns Boolean of whether fiddleData is from real backend or json-server || or whether response comes from gitllab-snippet api and an id is existant in the router url
+   */
+  isFiddleWithId(res) {
+    return !!res.id || (environment.apiMode == "gitlab-snippet" || environment.apiMode === "firebase") && !!this.currentFiddleId();
+  }
+  copyTextToClipBoard(text) {
+    return __async(this, null, function* () {
+      try {
+        yield navigator.clipboard.writeText(text);
+      } catch (error) {
+        console.error(error.message);
+      }
+    });
+  }
+  isCurrentlyMobileMode() {
+    return window.innerWidth < 768 || window.innerHeight < 581;
   }
   static \u0275fac = function MainService_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _MainService)(\u0275\u0275inject(HttpClient));
@@ -100059,12 +99524,72 @@ var languages = [
   })
 ];
 
+// src/app/services/code-change-service.ts
+var CodeChangeService = class _CodeChangeService {
+  jsCodeSinceSave = "";
+  cssCodeSinceSave = "";
+  htmlCodeSinceSave = "";
+  pastebinTextSinceSave = "";
+  store = inject2(Store);
+  fiddleData = this.store.selectSignal(selectFiddleData);
+  beforeUnloadListener = (event) => {
+    event.preventDefault();
+    if (this.isCodeChanged()) {
+      return event.returnValue = "Are you sure you want to exit?";
+    }
+  };
+  setCheckBeforeUnloadListener() {
+    let self2 = this;
+    this.removeBeforeUnloadListener();
+    if (this.isCodeChanged()) {
+      window.addEventListener("beforeunload", self2.beforeUnloadListener, {
+        capture: true
+      });
+    }
+  }
+  removeBeforeUnloadListener() {
+    let self2 = this;
+    window.removeEventListener("beforeunload", self2.beforeUnloadListener, {
+      capture: true
+    });
+  }
+  /**
+   *
+   * @returns boolean: Returns whether the code is changed or not since last save
+   */
+  isCodeChanged() {
+    return this.fiddleData().js !== this.jsCodeSinceSave || this.fiddleData().css !== this.cssCodeSinceSave || this.fiddleData().html !== this.htmlCodeSinceSave || this.fiddleData().pastebintext !== this.pastebinTextSinceSave;
+  }
+  /**
+  * Reset code marked since last save to the current code
+  */
+  resetCodeSinceSave() {
+    this.jsCodeSinceSave = this.fiddleData().js;
+    this.cssCodeSinceSave = this.fiddleData().css;
+    this.htmlCodeSinceSave = this.fiddleData().html;
+    this.pastebinTextSinceSave = this.fiddleData().pastebintext;
+  }
+  static \u0275fac = function CodeChangeService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CodeChangeService)();
+  };
+  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _CodeChangeService, factory: _CodeChangeService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(CodeChangeService, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], null, null);
+})();
+
 // src/app/html-part/html-part.component.ts
 var _c05 = ["codeMirrorEditor"];
 var HtmlPartComponent = class _HtmlPartComponent {
   languages = languages;
   htmlCode = new FormControl("");
   mainService = inject2(MainService);
+  codeChangeService = inject2(CodeChangeService);
   store = inject2(Store);
   destroyRef = inject2(DestroyRef);
   isFullScreenMode = false;
@@ -100083,7 +99608,7 @@ var HtmlPartComponent = class _HtmlPartComponent {
     this.htmlCode.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (value) => {
         this.store.dispatch(updateFiddleDataAction({ html: value }));
-        this.mainService.setCheckBeforeUnloadListener();
+        this.codeChangeService.setCheckBeforeUnloadListener();
       }
     });
   }
@@ -100119,7 +99644,7 @@ var HtmlPartComponent = class _HtmlPartComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(HtmlPartComponent, { className: "HtmlPartComponent", filePath: "src/app/html-part/html-part.component.ts", lineNumber: 26 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(HtmlPartComponent, { className: "HtmlPartComponent", filePath: "src/app/html-part/html-part.component.ts", lineNumber: 27 });
 })();
 
 // src/app/css-part/css-part.component.ts
@@ -100129,6 +99654,7 @@ var CssPartComponent = class _CssPartComponent {
   languages = languages;
   cssCode = new FormControl("");
   mainService = inject2(MainService);
+  codeChangeService = inject2(CodeChangeService);
   store = inject2(Store);
   destroyRef = inject2(DestroyRef);
   isFullScreenMode = false;
@@ -100147,7 +99673,7 @@ var CssPartComponent = class _CssPartComponent {
     this.cssCode.valueChanges.subscribe({
       next: (value) => {
         this.store.dispatch(updateFiddleDataAction({ css: value }));
-        this.mainService.setCheckBeforeUnloadListener();
+        this.codeChangeService.setCheckBeforeUnloadListener();
       }
     });
   }
@@ -100183,13 +99709,14 @@ var CssPartComponent = class _CssPartComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(CssPartComponent, { className: "CssPartComponent", filePath: "src/app/css-part/css-part.component.ts", lineNumber: 30 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(CssPartComponent, { className: "CssPartComponent", filePath: "src/app/css-part/css-part.component.ts", lineNumber: 31 });
 })();
 
 // src/app/js-part/js-part.component.ts
 var _c07 = ["codeMirrorEditor"];
 var JsPartComponent = class _JsPartComponent {
   mainService = inject2(MainService);
+  codeChangeService = inject2(CodeChangeService);
   store = inject2(Store);
   destroyRef = inject2(DestroyRef);
   jsCode = new FormControl("");
@@ -100210,7 +99737,7 @@ var JsPartComponent = class _JsPartComponent {
     this.jsCode.valueChanges.subscribe({
       next: (value) => {
         this.store.dispatch(updateFiddleDataAction({ js: value }));
-        this.mainService.setCheckBeforeUnloadListener();
+        this.codeChangeService.setCheckBeforeUnloadListener();
       }
     });
   }
@@ -100246,7 +99773,7 @@ var JsPartComponent = class _JsPartComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(JsPartComponent, { className: "JsPartComponent", filePath: "src/app/js-part/js-part.component.ts", lineNumber: 30 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(JsPartComponent, { className: "JsPartComponent", filePath: "src/app/js-part/js-part.component.ts", lineNumber: 31 });
 })();
 
 // src/app/fiddles-history/fiddles-history.component.ts
@@ -100562,6 +100089,7 @@ var PastebinComponent = class _PastebinComponent {
   codeMirrorEditor;
   pastebinText = new FormControl("");
   mainService = inject2(MainService);
+  codeChangeService = inject2(CodeChangeService);
   store = inject2(Store);
   pastebinSyntax = computed(() => {
     let pastebintextSyntax = this.mainService.fiddleData().pastebintextSyntax;
@@ -100584,7 +100112,7 @@ var PastebinComponent = class _PastebinComponent {
     this.pastebinText.valueChanges.subscribe({
       next: (value) => {
         this.store.dispatch(updateFiddleDataAction({ pastebintext: value }));
-        this.mainService.setCheckBeforeUnloadListener();
+        this.codeChangeService.setCheckBeforeUnloadListener();
       }
     });
   }
@@ -100618,11 +100146,521 @@ var PastebinComponent = class _PastebinComponent {
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(PastebinComponent, { className: "PastebinComponent", filePath: "src/app/pastebin/pastebin.component.ts", lineNumber: 19 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(PastebinComponent, { className: "PastebinComponent", filePath: "src/app/pastebin/pastebin.component.ts", lineNumber: 20 });
 })();
 
 // src/app/main/main.component.ts
 var import_js_beautify = __toESM(require_js());
+
+// src/app/consts/fiddle-theme-light.ts
+var fiddleThemeLight = {
+  id: "light-theme",
+  data: {
+    colors: {
+      paypalBtn: {
+        normal: {
+          color: "#003087",
+          background: "linear-gradient(180deg, #ffe066 0%, #ffc439 50%, #f5b800 100%)",
+          borderColor: "#d9a600",
+          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+          icon: {
+            color: "#003087"
+          }
+        },
+        hover: {
+          background: "linear-gradient(180deg, #fff0a0 0%, #ffd24d 50%, #ffc439 100%)",
+          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7)"
+        },
+        active: {
+          background: "linear-gradient(180deg, #f5b800 0%, #e6a800 50%, #d9a600 100%)",
+          boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.2)"
+        },
+        focus: {
+          outline: "2px solid #0070ba",
+          outlineOffset: "2px"
+        }
+      },
+      activeBtnBgColor: "#959595",
+      activeBtnColor: "#FFFFFF",
+      textColor: "#393939",
+      tableBorderColor: "#ababab",
+      textInputBorderColor: "#7f7f7f",
+      fgColor: "#333333",
+      bgColor: "#FFFFFF",
+      selectionBgColor: "#d2d2d2",
+      highlightBgColor: "#FFFFFF",
+      ressourcesCurrentChoiceBgColor: "#79c5632b",
+      modalBgColor: "#1e1e1e9c"
+    }
+  }
+};
+
+// src/app/consts/fiddle-theme-dark.ts
+var fiddleThemeDark = {
+  id: "dark-theme",
+  data: {
+    colors: {
+      paypalBtn: {
+        normal: {
+          color: "#c5c5c5",
+          background: "#142c8e",
+          borderColor: "#0f2270",
+          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+          icon: {
+            color: "#ffc439"
+          }
+        },
+        hover: {
+          background: "#1a3aa8",
+          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+          borderColor: "#142c8e"
+        },
+        active: {
+          background: "#0f2270",
+          boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.4)"
+        },
+        focus: {
+          outline: "2px solid #ffc439",
+          outlineOffset: "2px"
+        }
+      },
+      activeBtnBgColor: "#dadada",
+      activeBtnColor: "#000000",
+      textColor: "#c5c5c5",
+      tableBorderColor: "#8f8f8f",
+      textInputBorderColor: "#808080",
+      fgColor: "#d4d4d4",
+      bgColor: "#1e1e1e",
+      selectionBgColor: "#414141",
+      highlightBgColor: "#1e1e1e",
+      ressourcesCurrentChoiceBgColor: "#39ff002b",
+      modalBgColor: "#1e1e1e9c"
+    }
+  }
+};
+
+// src/app/services/theme-service.ts
+var ThemeService = class _ThemeService {
+  themesList = [
+    fiddleThemeLight,
+    fiddleThemeDark
+  ];
+  store = inject2(Store);
+  prepareThemeStyleSheet(theme) {
+    let str = `
+    html, body, table :where(th, td), dialog{
+      background-color: ${theme.data.colors.bgColor};
+      color: ${theme.data.colors.textColor};
+    }
+    
+    table :where(th, td){
+      border: 1px solid  ${theme.data.colors.tableBorderColor};
+    }
+
+    .code-part-title {
+        background:${theme.data.colors.bgColor};
+    }
+    
+    .gutter[class]
+    {
+        background-color: ${theme.data.colors.selectionBgColor};
+    }
+    
+    .fiddle-size.fiddle-size-overlay{
+        
+        background: ${theme.data.colors.bgColor};
+        box-shadow: 0 0 15px 4px ${theme.data.colors.fgColor};
+    }
+    
+    .iframe-overlay {
+        background: ${theme.data.colors.bgColor};
+    }
+    
+    .form-control {
+        color: ${theme.data.colors.textColor};
+        background: ${theme.data.colors.bgColor};
+        border: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+    
+    .layout {
+        background-color: ${theme.data.colors.bgColor};
+        box-shadow: 0 0 0px 2px ${theme.data.colors.fgColor};
+    }
+    
+    .layout.active {
+        background-color: ${theme.data.colors.selectionBgColor};
+        box-shadow: 0 0 0px 2px ${theme.data.colors.fgColor}, 0 0 6px 2px ${theme.data.colors.fgColor};
+    }
+
+    .layout div {
+      box-shadow: 0 0 0px 1px ${theme.data.colors.fgColor};
+    }
+    
+    .layouts-list,.tools-list {
+        background-color: ${theme.data.colors.bgColor} !important;
+        box-shadow: 0px 0px 4px 2px ${theme.data.colors.fgColor} !important;
+    }
+
+    .tools-list li button{
+      color: ${theme.data.colors.textColor} !important;
+    }
+    
+    ul.donations-menu.shown{
+        box-shadow: 0px 0px 4px 2px ${theme.data.colors.fgColor} !important;
+        background-color: ${theme.data.colors.bgColor} !important;
+    }
+    
+    .modal {
+        background: ${theme.data.colors.bgColor};
+        border: 1px solid ${theme.data.colors.fgColor};    
+    }
+    
+    .btn{
+        background-color: ${theme.data.colors.bgColor};
+        color: ${theme.data.colors.textColor};
+    }
+    
+    button.btn.btn-remove-selected-ressource {
+        background-color: ${theme.data.colors.bgColor};
+        
+    }
+    
+    /*START paypal button style*/
+    /* Light mode \u2014 PayPal navy palette (default) */
+    .paypal-btn.btn[class] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: ${theme.data.colors.paypalBtn.normal?.background};
+        color: ${theme.data.colors.paypalBtn.normal?.color};
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        outline: none;
+        box-shadow: ${theme.data.colors.paypalBtn.normal?.boxShadow};
+        transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+    }
+
+    /* PayPal gold "P" accent */
+    .paypal-btn.btn .fa-paypal {
+        color: ${theme.data.colors.paypalBtn.normal?.icon?.color};
+        font-size: 16px;
+        margin-right: 2px;
+    }
+
+    /* Hover state \u2014 slightly brighter navy */
+    .paypal-btn.btn:hover {
+        background: ${theme.data.colors.paypalBtn.hover?.background};
+        box-shadow: ${theme.data.colors.paypalBtn.hover?.boxShadow};
+    }
+
+    /* Active/pressed state */
+    .paypal-btn.btn:active:not([disabled]) {
+        background: ${theme.data.colors.paypalBtn.active?.background};
+        box-shadow: ${theme.data.colors.paypalBtn.active?.boxShadow};
+    }
+
+    /* Focus ring \u2014 PayPal gold, visible on white */
+    .paypal-btn.btn:focus-visible {
+        outline: ${theme.data.colors.paypalBtn.focus?.outline};
+        outline-offset: ${theme.data.colors.paypalBtn.focus?.outlineOffset};
+    }
+
+    /* Disabled state */
+    .paypal-btn.btn[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+    /*END paypal button style*/
+
+    .header-btns-container .btn,
+    .logo-title-container .btn {
+        
+        background: ${theme.data.colors.bgColor};
+        font-family:Arial, sans-serif;
+    }
+    
+    #code-parts-title-mobile a.active {
+        background-color: ${theme.data.colors.selectionBgColor};
+        
+    }
+
+    .ressources-container > hr{
+      border: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+    
+    .ressources-choices-search{
+      border-bottom: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+    
+    .ressources-choices-container{
+      background-color: ${theme.data.colors.bgColor};
+    }
+    
+    .ressources-choices-item:first-child ~ .ressources-choices-item{
+      border-top:1px solid ${theme.data.colors.fgColor};
+    }
+    
+    .ressources-choices-item:last-child{
+      border-bottom:1px solid ${theme.data.colors.fgColor};
+    }
+    
+    /*.ressources-choices-item:hover {
+      background-color: ${theme.data.colors.highlightBgColor};
+    }*/
+    
+    .ressources-choice.current-choice[class] {
+      background-color: ${theme.data.colors.ressourcesCurrentChoiceBgColor};
+    }
+    
+    .ressources-choice-files:hover {
+      background-color: ${theme.data.colors.highlightBgColor};
+    }
+    
+    .ressources-choice-files-item.selected[class] {
+      background-color: ${theme.data.colors.ressourcesCurrentChoiceBgColor};
+    }
+    
+    .ressources-choice-files-item:first-child ~ .ressources-choice-files-item{
+      border-top:1px solid ${theme.data.colors.tableBorderColor};
+    }
+    
+    .ressources-choice-files:last-child {
+      border-bottom:1px solid ${theme.data.colors.fgColor};
+    }
+    
+    .ressources-choice-files-search{
+      border-bottom:1px solid ${theme.data.colors.textInputBorderColor};
+    }
+  
+    .ressources-choice-files-search-input{
+      border :1px solid ${theme.data.colors.textInputBorderColor};
+    }
+    .ressources-choice-selected-file.placeholder {
+      
+      background-color: ${theme.data.colors.highlightBgColor};
+    }
+    
+    .ressources-choice-selected-files-item.placeholder {
+      background-color: ${theme.data.colors.highlightBgColor};
+      border: 2px dashed ${theme.data.colors.fgColor};
+      border-top: 2px dashed ${theme.data.colors.fgColor};
+      border-bottom: 2px dashed ${theme.data.colors.fgColor};
+    }
+    
+    .ressources-choice-selected-files-item {
+      border-bottom: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+    
+    .resources-tabs-mobile {
+      border-bottom: 1px solid ${theme.data.colors.fgColor};
+    }
+    
+    .resources-tabs-mobile label {
+      border:1px solid ${theme.data.colors.fgColor};
+    }
+    
+    .resources-tabs-mobile label.selected{
+      background-color:${theme.data.colors.selectionBgColor};
+    }
+    
+
+    .modal{
+        background-color: ${theme.data.colors.bgColor};
+        box-shadow: 0 0px 8px 1px ${theme.data.colors.fgColor};
+        border: 1px solid ${theme.data.colors.fgColor};
+    }
+
+    .modal-body {
+      border: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+
+
+    .modal-container.shown{
+        background-color: ${theme.data.colors.modalBgColor};
+    }
+
+    .layouts-list-container {
+        background-color: ${theme.data.colors.bgColor};
+        
+    }
+    
+    .layouts-list-container:active{
+        
+        background-color: ${theme.data.colors.selectionBgColor};
+    }
+    
+    .layouts-list-container:hover{
+        
+        background-color: ${theme.data.colors.highlightBgColor};
+    }
+
+    .code-part-title.half-stretch-mark{
+      box-shadow: 0 0 10000px 10000px ${theme.data.colors.selectionBgColor};
+      z-index: 1;
+      background: ${theme.data.colors.selectionBgColor};
+      position: relative;
+      opacity:0.5;
+    }
+    
+    .code-part-title.marking-half-stretched-code-part{
+        z-index: 1;
+        position: relative;
+        animation-name: animated-marked-code-part;
+        animation-duration:0.5s;
+    }
+
+    .code-part-title-btn .fa-arrows-h-vertical > span:first-child {
+      width: 100%;
+      border-top: 1px solid ${theme.data.colors.fgColor};
+    }
+
+    .code-part-title-btn{
+      background-color: ${theme.data.colors.bgColor};
+      
+    }
+
+    .console-btn.console-on {
+      background-color: ${theme.data.colors.activeBtnBgColor};
+      color: ${theme.data.colors.activeBtnColor};
+    }
+
+    .fiddle-link {
+      border: 1px solid ${theme.data.colors.fgColor};
+      color:  ${theme.data.colors.textColor};
+    }
+
+    .history-container .table-container {
+      border: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+
+    .history-container table thead{
+      box-shadow: 0px 2px 3px 0px ${theme.data.colors.tableBorderColor};
+      background-color: ${theme.data.colors.bgColor};
+    }
+
+    .history-container .pagination button{
+      border: 1px solid ${theme.data.colors.tableBorderColor};
+    }
+
+    input.form-control:focus-visible {
+      box-shadow: 0px 0px 3px 1px ${theme.data.colors.tableBorderColor};
+    }
+
+    .loader-wrapper{
+      background-color: ${theme.data.colors.bgColor}
+    }
+
+    .code-component-container{
+      background-color: ${theme.data.colors.bgColor}
+    }
+
+    .pastebin-languages-select{
+      background-color: ${theme.data.colors.bgColor};
+    }
+
+    @keyframes blink{
+      0%{
+        box-shadow: none;
+      }
+  
+      50%{
+        box-shadow: inset 0px 0px 6px 3px ${theme.data.colors.tableBorderColor};
+      }
+  
+      100%{
+        box-shadow: none;
+      }
+    }
+    
+    @keyframes animated-marked-code-part{
+        
+        0%{
+            background:${theme.data.colors.selectionBgColor};
+            box-shadow: 0 0 10000px 10000px ${theme.data.colors.selectionBgColor};
+            opacity:0.5;
+        }
+      
+        100%{
+            background:${theme.data.colors.bgColor};
+            box-shadow:none;
+            opacity:1;
+        }
+      
+    }
+
+    @keyframes cling{
+      0%{
+          box-shadow: 0 0 0px 0px ${theme.data.colors.fgColor};
+      }
+  
+      50%{
+          box-shadow: 0 0 4px 4px ${theme.data.colors.fgColor};
+      }
+  
+      100%{
+          box-shadow: 0 0 0px 0px ${theme.data.colors.fgColor};
+      }
+  }
+    `;
+    return str;
+  }
+  addThemeStylesheet(theme) {
+    let themeStylesheet = document.querySelector("style#theme-stylesheet");
+    if (themeStylesheet) {
+      themeStylesheet.remove();
+    }
+    themeStylesheet = document.createElement("style");
+    themeStylesheet.id = "theme-stylesheet";
+    document.head.appendChild(themeStylesheet);
+    themeStylesheet.textContent = this.prepareThemeStyleSheet(theme);
+  }
+  resumeFiddleTheme(htmlPartComp, cssPartComp, jsPartComp, pastebinPart) {
+    let savedThemeId = localStorage.getItem("myfiddle-theme");
+    let defaultTheme2 = this.themesList[0];
+    let selectedTheme = defaultTheme2;
+    if (savedThemeId) {
+      selectedTheme = this.themesList.find((el) => {
+        return el.id == savedThemeId;
+      }) || defaultTheme2;
+      this.store.dispatch(selectThemeAction({
+        theme: selectedTheme
+      }));
+    }
+    this.addThemeStylesheet(selectedTheme);
+    if (htmlPartComp) {
+      htmlPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
+    }
+    if (cssPartComp) {
+      cssPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
+    }
+    if (jsPartComp) {
+      jsPartComp.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
+    }
+    if (pastebinPart) {
+      pastebinPart.codeMirrorEditor.setTheme(savedThemeId == "dark-theme" ? "dark" : "light");
+    }
+  }
+  static \u0275fac = function ThemeService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ThemeService)();
+  };
+  static \u0275prov = /* @__PURE__ */ \u0275\u0275defineInjectable({ token: _ThemeService, factory: _ThemeService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(ThemeService, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], null, null);
+})();
+
+// src/app/main/main.component.ts
 var _c010 = ["mainContainer"];
 var _c15 = ["codesPartArea"];
 var _c25 = ["htmlPart"];
@@ -101289,6 +101327,7 @@ var MainComponent = class _MainComponent {
   windowWidth = window.innerWidth;
   store = inject2(Store);
   mainService = inject2(MainService);
+  themeService = inject2(ThemeService);
   notifService = inject2(FiddleNotificationService);
   router = inject2(Router);
   mainContainer;
@@ -101504,9 +101543,9 @@ var MainComponent = class _MainComponent {
           }
         }
       }
-      this.mainService.resumeFiddleTheme(this.htmlPart, this.cssPart, this.jsPart, this.pastebinPart);
+      this.themeService.resumeFiddleTheme(this.htmlPart, this.cssPart, this.jsPart, this.pastebinPart);
     });
-    window.addEventListener("keydown", this.keyDownEventHandler);
+    let self2 = this;
   }
   isConsoleOn() {
     return this.mainService.isConsoleOn;
@@ -101555,7 +101594,7 @@ var MainComponent = class _MainComponent {
       this.store.dispatch(selectThemeAction({
         theme: selectedTheme
       }));
-      this.mainService.addThemeStylesheet(selectedTheme);
+      this.themeService.addThemeStylesheet(selectedTheme);
     }
   }
   getIframeOrHeaderStyleObject(param) {
@@ -101712,13 +101751,13 @@ var MainComponent = class _MainComponent {
       this.cssPart.codeMirrorEditor.setTheme("light");
       this.jsPart.codeMirrorEditor.setTheme("light");
       this.pastebinPart.codeMirrorEditor.setTheme("light");
-      this.selectTheme(this.mainService.themesList[0]);
+      this.selectTheme(this.themeService.themesList[0]);
     } else {
       this.htmlPart.codeMirrorEditor.setTheme("dark");
       this.cssPart.codeMirrorEditor.setTheme("dark");
       this.jsPart.codeMirrorEditor.setTheme("dark");
       this.pastebinPart.codeMirrorEditor.setTheme("dark");
-      this.selectTheme(this.mainService.themesList[1]);
+      this.selectTheme(this.themeService.themesList[1]);
     }
     this.iframePart.setConsoleTheme();
   }
@@ -101965,6 +102004,27 @@ var MainComponent = class _MainComponent {
   }
   onDocumentTouchmove(event) {
     this.onMousemove(event);
+  }
+  keyDownEventHandler(event) {
+    if (this.IsAfterViewInitReached) {
+      if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      let evDate = /* @__PURE__ */ new Date();
+      if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && (event.code == "Enter" || event.code == "NumpadEnter")) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.runCode();
+      } else if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
+        event.preventDefault();
+        console.log("this = ", this);
+        if (this.mainService.codeSavingDate === void 0 || evDate.getTime() - this.mainService.codeSavingDate.getTime() >= 1500) {
+          this.runCode("save");
+          this.mainService.codeSavingDate = evDate;
+        }
+      }
+    }
   }
   onWindowResize(event) {
     let mainContainerEl = this.mainContainer.nativeElement;
@@ -102654,30 +102714,11 @@ var MainComponent = class _MainComponent {
   }
   onRessourcesModalClose() {
   }
-  keyDownEventHandler(event) {
-    if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    let evDate = /* @__PURE__ */ new Date();
-    if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && (event.code == "Enter" || event.code == "NumpadEnter")) {
-      event.preventDefault();
-      event.stopPropagation();
-      this.runCode();
-    } else if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
-      event.preventDefault();
-      if (this.mainService.codeSavingDate === void 0 || evDate.getTime() - this.mainService.codeSavingDate.getTime() >= 1500) {
-        this.runCode("save");
-        this.mainService.codeSavingDate = evDate;
-      }
-    }
-  }
   onHistoryModalClose() {
     this.store.dispatch(closeFiddlesHistoryModal());
   }
   ngOnDestroy() {
     console.log("calling ngOnDestroy !");
-    window.removeEventListener("keydown", this.keyDownEventHandler);
   }
   static \u0275fac = function MainComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _MainComponent)(\u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(ElementRef), \u0275\u0275directiveInject(DestroyRef));
@@ -102716,7 +102757,9 @@ var MainComponent = class _MainComponent {
         return ctx.onDocumentMousemove($event);
       }, \u0275\u0275resolveDocument)("touchmove", function MainComponent_touchmove_HostBindingHandler($event) {
         return ctx.onDocumentTouchmove($event);
-      }, \u0275\u0275resolveDocument)("resize", function MainComponent_resize_HostBindingHandler($event) {
+      }, \u0275\u0275resolveDocument)("keydown", function MainComponent_keydown_HostBindingHandler($event) {
+        return ctx.keyDownEventHandler($event);
+      }, \u0275\u0275resolveWindow)("resize", function MainComponent_resize_HostBindingHandler($event) {
         return ctx.onWindowResize($event);
       }, \u0275\u0275resolveWindow);
     }
@@ -103794,13 +103837,16 @@ var MainComponent = class _MainComponent {
   }], onDocumentTouchmove: [{
     type: HostListener,
     args: ["document:touchmove", ["$event"]]
+  }], keyDownEventHandler: [{
+    type: HostListener,
+    args: ["window:keydown", ["$event"]]
   }], onWindowResize: [{
     type: HostListener,
     args: ["window:resize", ["$event"]]
   }] });
 })();
 (() => {
-  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(MainComponent, { className: "MainComponent", filePath: "src/app/main/main.component.ts", lineNumber: 38 });
+  (typeof ngDevMode === "undefined" || ngDevMode) && \u0275setClassDebugInfo(MainComponent, { className: "MainComponent", filePath: "src/app/main/main.component.ts", lineNumber: 39 });
 })();
 
 // src/app/store/fiddle.reducers.ts
@@ -104594,6 +104640,7 @@ function provideEffects(...effects) {
 var FiddleEffects = class _FiddleEffects {
   actions$ = inject2(Actions);
   mainService = inject2(MainService);
+  codeChangeService = inject2(CodeChangeService);
   notifService = inject2(FiddleNotificationService);
   router = inject2(Router);
   requestFiddleFromApi$ = createEffect(() => {
@@ -104653,25 +104700,14 @@ var FiddleEffects = class _FiddleEffects {
           path = "/playground/pastebin/" + res.result[0].id;
         }
         let text = locationOrigin + (appName ? appName : "") + path;
-        let tempInput = document.createElement("input");
-        tempInput.style.cssText = `
-                            position:fixed;
-                            left:9999px;
-                            top:9999px;
-                            opacity:0px;
-                            `;
-        tempInput.value = text;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        tempInput.remove();
-        this.mainService.removeBeforeUnloadListener();
-        this.mainService.resetCodeSinceSave();
+        this.mainService.copyTextToClipBoard(text);
+        this.codeChangeService.removeBeforeUnloadListener();
+        this.codeChangeService.resetCodeSinceSave();
         this.mainService.redirectAfterSaveMode = true;
         this.mainService.scheduledRunFiddle = true;
         if (res.result[0].appMode == "fiddle") {
           this.router.navigateByUrl("/playground/fiddle/" + res.result[0].id);
-        } else {
+        } else if (res.result[0].appMode == "pastebin") {
           this.router.navigateByUrl("/playground/pastebin/" + res.result[0].id);
         }
       }), map((res) => {
@@ -104722,9 +104758,9 @@ var IMPORT_STATE = "IMPORT_STATE";
 var LOCK_CHANGES = "LOCK_CHANGES";
 var PAUSE_RECORDING = "PAUSE_RECORDING";
 var PerformAction = class {
-  constructor(action, timestamp2) {
+  constructor(action, timestamp) {
     this.action = action;
-    this.timestamp = timestamp2;
+    this.timestamp = timestamp;
     this.type = PERFORM_ACTION;
     if (typeof action.type === "undefined") {
       throw new Error('Actions may not have an undefined "type" property. Have you misspelled a constant?');
@@ -104737,20 +104773,20 @@ var Refresh = class {
   }
 };
 var Reset = class {
-  constructor(timestamp2) {
-    this.timestamp = timestamp2;
+  constructor(timestamp) {
+    this.timestamp = timestamp;
     this.type = RESET;
   }
 };
 var Rollback = class {
-  constructor(timestamp2) {
-    this.timestamp = timestamp2;
+  constructor(timestamp) {
+    this.timestamp = timestamp;
     this.type = ROLLBACK;
   }
 };
 var Commit = class {
-  constructor(timestamp2) {
-    this.timestamp = timestamp2;
+  constructor(timestamp) {
+    this.timestamp = timestamp;
     this.type = COMMIT;
   }
 };
