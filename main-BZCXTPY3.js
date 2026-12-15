@@ -1,4 +1,4 @@
 // src/main.ts
-import("./chunk-6ENLB4AP.js").catch(
+import("./chunk-VWDJGEGG.js").catch(
   (err) => console.error(err)
 );
