@@ -100707,7 +100707,7 @@ var _c422 = (a0) => ({ "console-on": a0 });
 function MainComponent_ng_template_0_Conditional_0_For_9_Template(rf, ctx) {
   if (rf & 1) {
     const _r5 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li", 51);
+    \u0275\u0275elementStart(0, "li", 50);
     \u0275\u0275listener("click", function MainComponent_ng_template_0_Conditional_0_For_9_Template_li_click_0_listener() {
       const item_r6 = \u0275\u0275restoreView(_r5).$implicit;
       const ctx_r3 = \u0275\u0275nextContext(3);
@@ -101164,87 +101164,101 @@ function MainComponent_Conditional_30_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_70_Template(rf, ctx) {
+function MainComponent_Conditional_40_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r22 = \u0275\u0275getCurrentView();
+    \u0275\u0275elementStart(0, "button", 130);
+    \u0275\u0275listener("click", function MainComponent_Conditional_40_Template_button_click_0_listener() {
+      \u0275\u0275restoreView(_r22);
+      const ctx_r3 = \u0275\u0275nextContext();
+      return \u0275\u0275resetView(ctx_r3.prettifyMobileCode());
+    });
+    \u0275\u0275elementStart(1, "span");
+    \u0275\u0275element(2, "i", 57);
+    \u0275\u0275elementEnd()();
+  }
+}
+function MainComponent_Conditional_68_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 61)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_71_Template(rf, ctx) {
+function MainComponent_Conditional_69_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 62)(1, "span");
     \u0275\u0275text(2, "/2");
+    \u0275\u0275elementEnd()();
+  }
+}
+function MainComponent_Conditional_70_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 63);
+    \u0275\u0275element(1, "span");
+    \u0275\u0275elementStart(2, "span");
+    \u0275\u0275text(3, "2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_72_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 63);
-    \u0275\u0275element(1, "span");
-    \u0275\u0275elementStart(2, "span");
-    \u0275\u0275text(3, "2");
-    \u0275\u0275elementEnd()();
-  }
-}
-function MainComponent_Conditional_74_Template(rf, ctx) {
-  if (rf & 1) {
     \u0275\u0275element(0, "i", 61);
   }
 }
-function MainComponent_Conditional_75_Template(rf, ctx) {
+function MainComponent_Conditional_73_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "i", 62);
   }
 }
-function MainComponent_Conditional_94_Template(rf, ctx) {
+function MainComponent_Conditional_92_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 61)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_95_Template(rf, ctx) {
+function MainComponent_Conditional_93_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 62)(1, "span");
     \u0275\u0275text(2, "/2");
+    \u0275\u0275elementEnd()();
+  }
+}
+function MainComponent_Conditional_94_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "span", 63);
+    \u0275\u0275element(1, "span");
+    \u0275\u0275elementStart(2, "span");
+    \u0275\u0275text(3, "2");
     \u0275\u0275elementEnd()();
   }
 }
 function MainComponent_Conditional_96_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 63);
-    \u0275\u0275element(1, "span");
-    \u0275\u0275elementStart(2, "span");
-    \u0275\u0275text(3, "2");
-    \u0275\u0275elementEnd()();
-  }
-}
-function MainComponent_Conditional_98_Template(rf, ctx) {
-  if (rf & 1) {
     \u0275\u0275element(0, "i", 61);
   }
 }
-function MainComponent_Conditional_99_Template(rf, ctx) {
+function MainComponent_Conditional_97_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "i", 62);
   }
 }
-function MainComponent_Conditional_117_Template(rf, ctx) {
+function MainComponent_Conditional_115_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 61)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_118_Template(rf, ctx) {
+function MainComponent_Conditional_116_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "i", 62)(1, "span");
     \u0275\u0275text(2, "/2");
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_119_Template(rf, ctx) {
+function MainComponent_Conditional_117_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275elementStart(0, "span", 63);
     \u0275\u0275element(1, "span");
@@ -101253,25 +101267,25 @@ function MainComponent_Conditional_119_Template(rf, ctx) {
     \u0275\u0275elementEnd()();
   }
 }
-function MainComponent_Conditional_121_Template(rf, ctx) {
+function MainComponent_Conditional_119_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "i", 61);
   }
 }
-function MainComponent_Conditional_122_Template(rf, ctx) {
+function MainComponent_Conditional_120_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "i", 62);
   }
 }
-function MainComponent_Conditional_135_Template(rf, ctx) {
+function MainComponent_Conditional_133_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 82)(1, "span", 130);
+    \u0275\u0275elementStart(0, "div", 82)(1, "span", 131);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(3, "span", 113);
     \u0275\u0275text(4, "x");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "span", 131);
+    \u0275\u0275elementStart(5, "span", 132);
     \u0275\u0275text(6);
     \u0275\u0275elementEnd()();
   }
@@ -101283,7 +101297,7 @@ function MainComponent_Conditional_135_Template(rf, ctx) {
     \u0275\u0275textInterpolate(ctx_r3.iframeHeight());
   }
 }
-function MainComponent_Conditional_141_Template(rf, ctx) {
+function MainComponent_Conditional_139_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275element(0, "div", 86);
   }
@@ -101744,6 +101758,9 @@ var MainComponent = class _MainComponent {
       default:
         return "0px";
     }
+  }
+  canSeePrettifyForMobile() {
+    return this.runtimeLayoutData().mobileLayoutData?.showCssForMobile || this.runtimeLayoutData().mobileLayoutData?.showJsForMobile || this.runtimeLayoutData().mobileLayoutData?.showHtmlForMobile;
   }
   changeTheme() {
     if (this.isFiddleThemeDark()) {
@@ -102763,7 +102780,7 @@ var MainComponent = class _MainComponent {
         return ctx.onWindowResize($event);
       }, \u0275\u0275resolveWindow);
     }
-  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 157, vars: 252, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [1, "prettify-mobile-code", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "isConsoleOnUpdate", "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [3, "ngClass"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-menu-container", 3, "ngClass"], [1, "tools-list"], ["type", "button", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], ["type", "button", 3, "title"], ["aria-hidden", "true", 1, "fa", "fa-server"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "console-btn", "btn", 3, "click", "ngClass"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
+  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 155, vars: 253, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [1, "prettify-mobile-code", "btn"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "isConsoleOnUpdate", "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [3, "ngClass"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-menu-container", 3, "ngClass"], [1, "tools-list"], ["type", "button", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], ["type", "button", 3, "title"], ["aria-hidden", "true", 1, "fa", "fa-server"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "console-btn", "btn", 3, "click", "ngClass"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "prettify-mobile-code", "btn", 3, "click"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275template(0, MainComponent_ng_template_0_Template, 1, 1, "ng-template", null, 0, \u0275\u0275templateRefExtractor)(2, MainComponent_ng_template_2_Template, 3, 6, "ng-template", null, 1, \u0275\u0275templateRefExtractor);
@@ -102816,265 +102833,260 @@ var MainComponent = class _MainComponent {
       \u0275\u0275elementStart(33, "div", 44)(34, "div", 45);
       \u0275\u0275element(35, "app-pastebin", 46, 3);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(37, "div", 47, 4)(39, "div", 48)(40, "button", 49);
-      \u0275\u0275listener("click", function MainComponent_Template_button_click_40_listener() {
-        return ctx.prettifyMobileCode();
-      });
-      \u0275\u0275elementStart(41, "span");
-      \u0275\u0275element(42, "i", 50);
-      \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(43, "a", 51, 5);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_43_listener() {
+      \u0275\u0275elementStart(37, "div", 47, 4)(39, "div", 48);
+      \u0275\u0275conditionalCreate(40, MainComponent_Conditional_40_Template, 3, 0, "button", 49);
+      \u0275\u0275elementStart(41, "a", 50, 5);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_41_listener() {
         return ctx.toggleCodePart("html");
       });
-      \u0275\u0275text(45, "HTML");
+      \u0275\u0275text(43, "HTML");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(46, "a", 51, 6);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_46_listener() {
+      \u0275\u0275elementStart(44, "a", 50, 6);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_44_listener() {
         return ctx.toggleCodePart("css");
       });
-      \u0275\u0275text(48, "CSS");
+      \u0275\u0275text(46, "CSS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(49, "a", 51, 7);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_49_listener() {
+      \u0275\u0275elementStart(47, "a", 50, 7);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_47_listener() {
         return ctx.toggleCodePart("js");
       });
-      \u0275\u0275text(51, "JS");
+      \u0275\u0275text(49, "JS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(52, "a", 51, 8);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_52_listener() {
+      \u0275\u0275elementStart(50, "a", 50, 8);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_50_listener() {
         return ctx.toggleCodePart("result");
       });
-      \u0275\u0275text(54, "Result");
+      \u0275\u0275text(52, "Result");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(55, "div", 52)(56, "div", 53, 9)(58, "div", 54)(59, "div", 55)(60, "span");
-      \u0275\u0275text(61, "HTML");
+      \u0275\u0275elementStart(53, "div", 51)(54, "div", 52, 9)(56, "div", 53)(57, "div", 54)(58, "span");
+      \u0275\u0275text(59, "HTML");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(62, "div", 56)(63, "a", 57);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_63_listener() {
+      \u0275\u0275elementStart(60, "div", 55)(61, "a", 56);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_61_listener() {
         return ctx.prettifyCode("html");
       });
-      \u0275\u0275elementStart(64, "span");
-      \u0275\u0275element(65, "i", 50);
+      \u0275\u0275elementStart(62, "span");
+      \u0275\u0275element(63, "i", 57);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(66, "a", 58);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_66_listener() {
+      \u0275\u0275elementStart(64, "a", 58);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_64_listener() {
         return ctx.resetCodesPartSize();
       });
-      \u0275\u0275elementStart(67, "span");
-      \u0275\u0275element(68, "i", 59);
+      \u0275\u0275elementStart(65, "span");
+      \u0275\u0275element(66, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(69, "a", 60);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_69_listener($event) {
+      \u0275\u0275elementStart(67, "a", 60);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_67_listener($event) {
         return ctx.halfStretchCodePart(0, $event);
       });
-      \u0275\u0275conditionalCreate(70, MainComponent_Conditional_70_Template, 3, 0, "i", 61);
-      \u0275\u0275conditionalCreate(71, MainComponent_Conditional_71_Template, 3, 0, "i", 62);
-      \u0275\u0275conditionalCreate(72, MainComponent_Conditional_72_Template, 4, 0, "span", 63);
+      \u0275\u0275conditionalCreate(68, MainComponent_Conditional_68_Template, 3, 0, "i", 61);
+      \u0275\u0275conditionalCreate(69, MainComponent_Conditional_69_Template, 3, 0, "i", 62);
+      \u0275\u0275conditionalCreate(70, MainComponent_Conditional_70_Template, 4, 0, "span", 63);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(73, "a", 64);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_73_listener() {
+      \u0275\u0275elementStart(71, "a", 64);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_71_listener() {
         return ctx.stretchCodePart("html", 0);
       });
-      \u0275\u0275conditionalCreate(74, MainComponent_Conditional_74_Template, 1, 0, "i", 61);
-      \u0275\u0275conditionalCreate(75, MainComponent_Conditional_75_Template, 1, 0, "i", 62);
+      \u0275\u0275conditionalCreate(72, MainComponent_Conditional_72_Template, 1, 0, "i", 61);
+      \u0275\u0275conditionalCreate(73, MainComponent_Conditional_73_Template, 1, 0, "i", 62);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(76, "a", 65);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_76_listener() {
+      \u0275\u0275elementStart(74, "a", 65);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_74_listener() {
         return ctx.toggleFullScreenMode("html");
       });
-      \u0275\u0275element(77, "i", 66);
+      \u0275\u0275element(75, "i", 66);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(78, "app-html-part", 46, 10);
+      \u0275\u0275element(76, "app-html-part", 46, 10);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(80, "div", 67, 11);
-      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_80_listener($event) {
+      \u0275\u0275elementStart(78, "div", 67, 11);
+      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_78_listener($event) {
         return ctx.onGutterMousedown($event, 1);
-      })("touchstart", function MainComponent_Template_div_touchstart_80_listener($event) {
+      })("touchstart", function MainComponent_Template_div_touchstart_78_listener($event) {
         return ctx.onGutterMousedown($event, 1);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(82, "div", 68)(83, "div", 55)(84, "span");
-      \u0275\u0275text(85, "CSS");
+      \u0275\u0275elementStart(80, "div", 68)(81, "div", 54)(82, "span");
+      \u0275\u0275text(83, "CSS");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(86, "div", 56)(87, "a", 57);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_87_listener() {
+      \u0275\u0275elementStart(84, "div", 55)(85, "a", 56);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_85_listener() {
         return ctx.prettifyCode("css");
       });
-      \u0275\u0275elementStart(88, "span");
-      \u0275\u0275element(89, "i", 50);
+      \u0275\u0275elementStart(86, "span");
+      \u0275\u0275element(87, "i", 57);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(90, "a", 58);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_90_listener() {
+      \u0275\u0275elementStart(88, "a", 58);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_88_listener() {
         return ctx.resetCodesPartSize();
       });
-      \u0275\u0275elementStart(91, "span");
-      \u0275\u0275element(92, "i", 59);
+      \u0275\u0275elementStart(89, "span");
+      \u0275\u0275element(90, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(93, "a", 69);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_93_listener($event) {
+      \u0275\u0275elementStart(91, "a", 69);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_91_listener($event) {
         return ctx.halfStretchCodePart(1, $event);
       });
-      \u0275\u0275conditionalCreate(94, MainComponent_Conditional_94_Template, 3, 0, "i", 61);
-      \u0275\u0275conditionalCreate(95, MainComponent_Conditional_95_Template, 3, 0, "i", 62);
-      \u0275\u0275conditionalCreate(96, MainComponent_Conditional_96_Template, 4, 0, "span", 63);
+      \u0275\u0275conditionalCreate(92, MainComponent_Conditional_92_Template, 3, 0, "i", 61);
+      \u0275\u0275conditionalCreate(93, MainComponent_Conditional_93_Template, 3, 0, "i", 62);
+      \u0275\u0275conditionalCreate(94, MainComponent_Conditional_94_Template, 4, 0, "span", 63);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(97, "a", 70);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_97_listener() {
+      \u0275\u0275elementStart(95, "a", 70);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_95_listener() {
         return ctx.stretchCodePart("css", 1);
       });
-      \u0275\u0275conditionalCreate(98, MainComponent_Conditional_98_Template, 1, 0, "i", 61);
-      \u0275\u0275conditionalCreate(99, MainComponent_Conditional_99_Template, 1, 0, "i", 62);
+      \u0275\u0275conditionalCreate(96, MainComponent_Conditional_96_Template, 1, 0, "i", 61);
+      \u0275\u0275conditionalCreate(97, MainComponent_Conditional_97_Template, 1, 0, "i", 62);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(100, "a", 71);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_100_listener() {
+      \u0275\u0275elementStart(98, "a", 71);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_98_listener() {
         return ctx.toggleFullScreenMode("css");
       });
-      \u0275\u0275element(101, "i", 66);
+      \u0275\u0275element(99, "i", 66);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(102, "app-css-part", 46, 12);
+      \u0275\u0275element(100, "app-css-part", 46, 12);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(104, "div", 67);
-      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_104_listener($event) {
+      \u0275\u0275elementStart(102, "div", 67);
+      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_102_listener($event) {
         return ctx.onGutterMousedown($event, 2);
-      })("touchstart", function MainComponent_Template_div_touchstart_104_listener($event) {
+      })("touchstart", function MainComponent_Template_div_touchstart_102_listener($event) {
         return ctx.onGutterMousedown($event, 2);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(105, "div", 72)(106, "div", 55)(107, "span");
-      \u0275\u0275text(108, "JAVASCRIPT");
+      \u0275\u0275elementStart(103, "div", 72)(104, "div", 54)(105, "span");
+      \u0275\u0275text(106, "JAVASCRIPT");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(109, "div", 56)(110, "a", 57);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_110_listener() {
+      \u0275\u0275elementStart(107, "div", 55)(108, "a", 56);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_108_listener() {
         return ctx.prettifyCode("js");
       });
-      \u0275\u0275elementStart(111, "span");
-      \u0275\u0275element(112, "i", 50);
+      \u0275\u0275elementStart(109, "span");
+      \u0275\u0275element(110, "i", 57);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(113, "a", 58);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_113_listener() {
+      \u0275\u0275elementStart(111, "a", 58);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_111_listener() {
         return ctx.resetCodesPartSize();
       });
-      \u0275\u0275elementStart(114, "span");
-      \u0275\u0275element(115, "i", 59);
+      \u0275\u0275elementStart(112, "span");
+      \u0275\u0275element(113, "i", 59);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(116, "a", 73);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_116_listener($event) {
+      \u0275\u0275elementStart(114, "a", 73);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_114_listener($event) {
         return ctx.halfStretchCodePart(2, $event);
       });
-      \u0275\u0275conditionalCreate(117, MainComponent_Conditional_117_Template, 3, 0, "i", 61);
-      \u0275\u0275conditionalCreate(118, MainComponent_Conditional_118_Template, 3, 0, "i", 62);
-      \u0275\u0275conditionalCreate(119, MainComponent_Conditional_119_Template, 4, 0, "span", 63);
+      \u0275\u0275conditionalCreate(115, MainComponent_Conditional_115_Template, 3, 0, "i", 61);
+      \u0275\u0275conditionalCreate(116, MainComponent_Conditional_116_Template, 3, 0, "i", 62);
+      \u0275\u0275conditionalCreate(117, MainComponent_Conditional_117_Template, 4, 0, "span", 63);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(120, "a", 74);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_120_listener() {
+      \u0275\u0275elementStart(118, "a", 74);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_118_listener() {
         return ctx.stretchCodePart("js", 2);
       });
-      \u0275\u0275conditionalCreate(121, MainComponent_Conditional_121_Template, 1, 0, "i", 61);
-      \u0275\u0275conditionalCreate(122, MainComponent_Conditional_122_Template, 1, 0, "i", 62);
+      \u0275\u0275conditionalCreate(119, MainComponent_Conditional_119_Template, 1, 0, "i", 61);
+      \u0275\u0275conditionalCreate(120, MainComponent_Conditional_120_Template, 1, 0, "i", 62);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(123, "a", 75);
-      \u0275\u0275listener("click", function MainComponent_Template_a_click_123_listener() {
+      \u0275\u0275elementStart(121, "a", 75);
+      \u0275\u0275listener("click", function MainComponent_Template_a_click_121_listener() {
         return ctx.toggleFullScreenMode("js");
       });
-      \u0275\u0275element(124, "i", 66);
+      \u0275\u0275element(122, "i", 66);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275element(125, "app-js-part", 46, 13);
+      \u0275\u0275element(123, "app-js-part", 46, 13);
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(127, "div", 76);
-      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_127_listener($event) {
+      \u0275\u0275elementStart(125, "div", 76);
+      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_125_listener($event) {
         return ctx.onGutterMousedown($event, 3);
-      })("touchstart", function MainComponent_Template_div_touchstart_127_listener($event) {
+      })("touchstart", function MainComponent_Template_div_touchstart_125_listener($event) {
         return ctx.onGutterMousedown($event, 3);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(128, "div", 77);
-      \u0275\u0275element(129, "div", 78, 14);
-      \u0275\u0275elementStart(131, "div", 79, 15);
-      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_131_listener($event) {
+      \u0275\u0275elementStart(126, "div", 77);
+      \u0275\u0275element(127, "div", 78, 14);
+      \u0275\u0275elementStart(129, "div", 79, 15);
+      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_129_listener($event) {
         return ctx.onGutterMousedown($event, 4);
-      })("touchstart", function MainComponent_Template_div_touchstart_131_listener($event) {
+      })("touchstart", function MainComponent_Template_div_touchstart_129_listener($event) {
         return ctx.onGutterMousedown($event, 4);
       });
-      \u0275\u0275element(133, "div", 80);
+      \u0275\u0275element(131, "div", 80);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(134, "div", 81);
-      \u0275\u0275conditionalCreate(135, MainComponent_Conditional_135_Template, 7, 2, "div", 82);
+      \u0275\u0275elementStart(132, "div", 81);
+      \u0275\u0275conditionalCreate(133, MainComponent_Conditional_133_Template, 7, 2, "div", 82);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(136, "div", 83)(137, "button", 84);
-      \u0275\u0275listener("click", function MainComponent_Template_button_click_137_listener() {
+      \u0275\u0275elementStart(134, "div", 83)(135, "button", 84);
+      \u0275\u0275listener("click", function MainComponent_Template_button_click_135_listener() {
         return ctx.toggleIframeFullscreen();
       });
-      \u0275\u0275elementStart(138, "span");
-      \u0275\u0275element(139, "i", 66);
+      \u0275\u0275elementStart(136, "span");
+      \u0275\u0275element(137, "i", 66);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(140, "div", 85);
-      \u0275\u0275conditionalCreate(141, MainComponent_Conditional_141_Template, 1, 3, "div", 86);
-      \u0275\u0275elementStart(142, "app-iframe-part", 87, 16);
-      \u0275\u0275listener("isConsoleOnUpdate", function MainComponent_Template_app_iframe_part_isConsoleOnUpdate_142_listener($event) {
+      \u0275\u0275elementStart(138, "div", 85);
+      \u0275\u0275conditionalCreate(139, MainComponent_Conditional_139_Template, 1, 3, "div", 86);
+      \u0275\u0275elementStart(140, "app-iframe-part", 87, 16);
+      \u0275\u0275listener("isConsoleOnUpdate", function MainComponent_Template_app_iframe_part_isConsoleOnUpdate_140_listener($event) {
         return ctx.isConsoleOnUpdate($event);
       });
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(144, "div", 79, 17);
-      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_144_listener($event) {
+      \u0275\u0275elementStart(142, "div", 79, 17);
+      \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_142_listener($event) {
         return ctx.onGutterMousedown($event, 5);
-      })("touchstart", function MainComponent_Template_div_touchstart_144_listener($event) {
+      })("touchstart", function MainComponent_Template_div_touchstart_142_listener($event) {
         return ctx.onGutterMousedown($event, 5);
       });
-      \u0275\u0275element(146, "div", 80);
+      \u0275\u0275element(144, "div", 80);
       \u0275\u0275elementEnd();
-      \u0275\u0275element(147, "div", 88, 18);
+      \u0275\u0275element(145, "div", 88, 18);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(149, "app-modal", 89, 19);
-      \u0275\u0275listener("validateEvent", function MainComponent_Template_app_modal_validateEvent_149_listener() {
+      \u0275\u0275elementStart(147, "app-modal", 89, 19);
+      \u0275\u0275listener("validateEvent", function MainComponent_Template_app_modal_validateEvent_147_listener() {
         return ctx.validateFiddleRessources();
-      })("closeModal", function MainComponent_Template_app_modal_closeModal_149_listener() {
+      })("closeModal", function MainComponent_Template_app_modal_closeModal_147_listener() {
         return ctx.onRessourcesModalClose();
       });
-      \u0275\u0275element(151, "app-ressources", null, 20);
+      \u0275\u0275element(149, "app-ressources", null, 20);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(153, "app-modal", 90, 21);
-      \u0275\u0275listener("closeModal", function MainComponent_Template_app_modal_closeModal_153_listener() {
+      \u0275\u0275elementStart(151, "app-modal", 90, 21);
+      \u0275\u0275listener("closeModal", function MainComponent_Template_app_modal_closeModal_151_listener() {
         return ctx.onHistoryModalClose();
       });
-      \u0275\u0275elementStart(155, "app-fiddles-history", 91, 22);
-      \u0275\u0275listener("hideModal", function MainComponent_Template_app_fiddles_history_hideModal_155_listener() {
+      \u0275\u0275elementStart(153, "app-fiddles-history", 91, 22);
+      \u0275\u0275listener("hideModal", function MainComponent_Template_app_fiddles_history_hideModal_153_listener() {
         \u0275\u0275restoreView(_r1);
-        const modalHistory_r22 = \u0275\u0275reference(154);
-        return \u0275\u0275resetView(modalHistory_r22.hide());
+        const modalHistory_r23 = \u0275\u0275reference(152);
+        return \u0275\u0275resetView(modalHistory_r23.hide());
       });
       \u0275\u0275elementEnd()();
     }
     if (rf & 2) {
-      let tmp_49_0;
       let tmp_50_0;
       let tmp_51_0;
       let tmp_52_0;
       let tmp_53_0;
-      let tmp_56_0;
-      let tmp_58_0;
-      let tmp_79_0;
-      let tmp_100_0;
-      let tmp_120_0;
-      let tmp_130_0;
-      const pasteBinSyntaxTemplate_r23 = \u0275\u0275reference(1);
-      const toolsListTemplate_r24 = \u0275\u0275reference(3);
+      let tmp_54_0;
+      let tmp_57_0;
+      let tmp_59_0;
+      let tmp_80_0;
+      let tmp_101_0;
+      let tmp_121_0;
+      let tmp_131_0;
+      const pasteBinSyntaxTemplate_r24 = \u0275\u0275reference(1);
+      const toolsListTemplate_r25 = \u0275\u0275reference(3);
       \u0275\u0275advance(4);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction2(115, _c17, ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction2(116, _c17, ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
       \u0275\u0275advance(2);
       \u0275\u0275property("href", ctx.getHomeUrl(), \u0275\u0275sanitizeUrl);
       \u0275\u0275advance();
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(118, _c18, ctx.isFiddleThemeDark() ? "invert(1) brightness(0.8)" : ""))("src", "assets/logo.png", \u0275\u0275sanitizeUrl);
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(119, _c18, ctx.isFiddleThemeDark() ? "invert(1) brightness(0.8)" : ""))("src", "assets/logo.png", \u0275\u0275sanitizeUrl);
       \u0275\u0275advance(2);
       \u0275\u0275twoWayProperty("ngModel", ctx.fiddleTitle);
       \u0275\u0275advance();
       \u0275\u0275conditional(ctx.fiddleData().appMode == "fiddle" ? 10 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngTemplateOutlet", pasteBinSyntaxTemplate_r23)("ngTemplateOutletContext", \u0275\u0275pureFunction0(120, _c19));
+      \u0275\u0275property("ngTemplateOutlet", pasteBinSyntaxTemplate_r24)("ngTemplateOutletContext", \u0275\u0275pureFunction0(121, _c19));
       \u0275\u0275advance();
       \u0275\u0275property("isLoaderShow", ctx.isDataLoading());
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngTemplateOutlet", toolsListTemplate_r24)("ngTemplateOutletContext", \u0275\u0275pureFunction0(121, _c20));
+      \u0275\u0275property("ngTemplateOutlet", toolsListTemplate_r25)("ngTemplateOutletContext", \u0275\u0275pureFunction0(122, _c20));
       \u0275\u0275advance(8);
       \u0275\u0275conditional(ctx.fiddleData().appMode == "fiddle" && ctx.fiddleData().id ? 22 : -1);
       \u0275\u0275advance();
@@ -103088,125 +103100,127 @@ var MainComponent = class _MainComponent {
       \u0275\u0275advance(4);
       \u0275\u0275conditional(ctx.fiddleData().appMode == "fiddle" ? 30 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngTemplateOutlet", toolsListTemplate_r24)("ngTemplateOutletContext", \u0275\u0275pureFunction0(122, _c19));
+      \u0275\u0275property("ngTemplateOutlet", toolsListTemplate_r25)("ngTemplateOutletContext", \u0275\u0275pureFunction0(123, _c19));
       \u0275\u0275advance();
-      \u0275\u0275property("ngTemplateOutlet", pasteBinSyntaxTemplate_r23)("ngTemplateOutletContext", \u0275\u0275pureFunction0(123, _c20));
+      \u0275\u0275property("ngTemplateOutlet", pasteBinSyntaxTemplate_r24)("ngTemplateOutletContext", \u0275\u0275pureFunction0(124, _c20));
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction4(124, _c21, ctx.fiddleData().appMode == "fiddle", ctx.isFiddleThemeDark(), ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction4(125, _c21, ctx.fiddleData().appMode == "fiddle", ctx.isFiddleThemeDark(), ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(129, _c222, ctx.isApiDataLoading()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(130, _c222, ctx.isApiDataLoading()));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction4(131, _c232, ctx.isIframeFullScreen, ctx.isPortfolioMode(), ctx.fiddleData().appMode == "pastebin", ctx.isFullPreviewMode()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction4(132, _c232, ctx.isIframeFullScreen, ctx.isPortfolioMode(), ctx.fiddleData().appMode == "pastebin", ctx.isFullPreviewMode()));
       \u0275\u0275attribute("data-layout", ctx.fiddleData().layout);
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction2(136, _c17, ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
-      \u0275\u0275advance(4);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(139, _c242, (tmp_49_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_49_0.showHtmlForMobile));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction2(137, _c17, ctx.isPortfolioMode(), ctx.isFullPreviewMode()));
+      \u0275\u0275advance();
+      \u0275\u0275conditional(ctx.canSeePrettifyForMobile() ? 40 : -1);
+      \u0275\u0275advance();
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(140, _c242, (tmp_50_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_50_0.showHtmlForMobile));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(141, _c242, (tmp_50_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_50_0.showCssForMobile));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(142, _c242, (tmp_51_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_51_0.showCssForMobile));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(143, _c242, (tmp_51_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_51_0.showJsForMobile));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(144, _c242, (tmp_52_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_52_0.showJsForMobile));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(145, _c242, (tmp_52_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_52_0.showResultForMobile));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(146, _c242, (tmp_53_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_53_0.showResultForMobile));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction5(147, _c252, ctx.isFullPreviewMode(), ctx.isPortfolioMode(), !((tmp_53_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_53_0.showResultForMobile), !((tmp_53_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_53_0.showHtmlForMobile) && !((tmp_53_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_53_0.showCssForMobile) && !((tmp_53_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_53_0.showJsForMobile), ctx.isFiddleThemeDark()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction5(148, _c252, ctx.isFullPreviewMode(), ctx.isPortfolioMode(), !((tmp_54_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_54_0.showResultForMobile), !((tmp_54_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_54_0.showHtmlForMobile) && !((tmp_54_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_54_0.showCssForMobile) && !((tmp_54_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_54_0.showJsForMobile), ctx.isFiddleThemeDark()));
       \u0275\u0275attribute("data-layout", ctx.fiddleData().layout);
       \u0275\u0275advance();
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(153, _c26, ctx.getLayoutInfos("codesPart")))("ngClass", \u0275\u0275pureFunction1(155, _c27, !((tmp_56_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_56_0.showHtmlForMobile) && !((tmp_56_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_56_0.showCssForMobile) && !((tmp_56_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_56_0.showJsForMobile)));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(154, _c26, ctx.getLayoutInfos("codesPart")))("ngClass", \u0275\u0275pureFunction1(156, _c27, !((tmp_57_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_57_0.showHtmlForMobile) && !((tmp_57_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_57_0.showCssForMobile) && !((tmp_57_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_57_0.showJsForMobile)));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(157, _c26, ctx.getLayoutInfos("htmlPart")))("ngClass", \u0275\u0275pureFunction3(159, _c28, !((tmp_58_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_58_0.showHtmlForMobile), ctx.isHtmlFullScreen, ctx.getVerticalModeState("html")));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(158, _c26, ctx.getLayoutInfos("htmlPart")))("ngClass", \u0275\u0275pureFunction3(160, _c28, !((tmp_59_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_59_0.showHtmlForMobile), ctx.isHtmlFullScreen, ctx.getVerticalModeState("html")));
       \u0275\u0275advance(5);
       \u0275\u0275property("title", "Prettify HTML code");
       \u0275\u0275advance(3);
-      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(163, _c29, ctx.isHtmlFullScreen ? "none" : ""));
+      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(164, _c29, ctx.isHtmlFullScreen ? "none" : ""));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(165, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(166, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch HTML to half")("ngStyle", \u0275\u0275pureFunction1(167, _c29, ctx.isHtmlFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(169, _c31, ctx.getVerticalModeState("html")));
+      \u0275\u0275property("title", "Stretch HTML to half")("ngStyle", \u0275\u0275pureFunction1(168, _c29, ctx.isHtmlFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(170, _c31, ctx.getVerticalModeState("html")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 70 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 68 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("html") ? 71 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("html") ? 69 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("html") ? 72 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("html") ? 70 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch HTML")("ngStyle", \u0275\u0275pureFunction1(171, _c29, ctx.isHtmlFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(173, _c31, ctx.getVerticalModeState("html")));
+      \u0275\u0275property("title", "Stretch HTML")("ngStyle", \u0275\u0275pureFunction1(172, _c29, ctx.isHtmlFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(174, _c31, ctx.getVerticalModeState("html")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 74 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 72 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 75 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 73 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(175, _c322, ctx.isHtmlFullScreen))("title", "Full screen HTML");
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(176, _c322, ctx.isHtmlFullScreen))("title", "Full screen HTML");
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(177, _c222, ctx.isApiDataLoading()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(178, _c222, ctx.isApiDataLoading()));
       \u0275\u0275advance(2);
       \u0275\u0275property("ngStyle", ctx.getCodePartGutterStyle("html-css"));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(179, _c26, ctx.getLayoutInfos("cssPart")))("ngClass", \u0275\u0275pureFunction3(181, _c28, !((tmp_79_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_79_0.showCssForMobile), ctx.isCssFullScreen, ctx.getVerticalModeState("css")));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(180, _c26, ctx.getLayoutInfos("cssPart")))("ngClass", \u0275\u0275pureFunction3(182, _c28, !((tmp_80_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_80_0.showCssForMobile), ctx.isCssFullScreen, ctx.getVerticalModeState("css")));
       \u0275\u0275advance(5);
       \u0275\u0275property("title", "Prettify CSS code");
       \u0275\u0275advance(3);
-      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(185, _c29, ctx.isCssFullScreen ? "none" : ""));
+      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(186, _c29, ctx.isCssFullScreen ? "none" : ""));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(187, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(188, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch CSS to half")("ngStyle", \u0275\u0275pureFunction1(189, _c29, ctx.isCssFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(191, _c31, ctx.getVerticalModeState("css")));
+      \u0275\u0275property("title", "Stretch CSS to half")("ngStyle", \u0275\u0275pureFunction1(190, _c29, ctx.isCssFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(192, _c31, ctx.getVerticalModeState("css")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 94 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 92 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("css") ? 95 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("css") ? 93 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("css") ? 96 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("css") ? 94 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch CSS")("ngStyle", \u0275\u0275pureFunction1(193, _c29, ctx.isCssFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(195, _c31, ctx.getVerticalModeState("css")));
+      \u0275\u0275property("title", "Stretch CSS")("ngStyle", \u0275\u0275pureFunction1(194, _c29, ctx.isCssFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(196, _c31, ctx.getVerticalModeState("css")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 98 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 96 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 99 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 97 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(197, _c322, ctx.isCssFullScreen))("title", "Full screen CSS");
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(198, _c322, ctx.isCssFullScreen))("title", "Full screen CSS");
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(199, _c222, ctx.isApiDataLoading()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(200, _c222, ctx.isApiDataLoading()));
       \u0275\u0275advance(2);
       \u0275\u0275property("ngStyle", ctx.getCodePartGutterStyle("css-js"));
       \u0275\u0275advance();
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(201, _c26, ctx.getLayoutInfos("jsPart")))("ngClass", \u0275\u0275pureFunction3(203, _c28, !((tmp_100_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_100_0.showJsForMobile), ctx.isJsFullScreen, ctx.getVerticalModeState("js")));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction1(202, _c26, ctx.getLayoutInfos("jsPart")))("ngClass", \u0275\u0275pureFunction3(204, _c28, !((tmp_101_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_101_0.showJsForMobile), ctx.isJsFullScreen, ctx.getVerticalModeState("js")));
       \u0275\u0275advance(5);
       \u0275\u0275property("title", "Prettify JavaScript code");
       \u0275\u0275advance(3);
-      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(207, _c29, ctx.isJsFullScreen ? "none" : ""));
+      \u0275\u0275property("title", "Reset sizes")("ngStyle", \u0275\u0275pureFunction1(208, _c29, ctx.isJsFullScreen ? "none" : ""));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(209, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(210, _c30, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch JS to half")("ngStyle", \u0275\u0275pureFunction1(211, _c29, ctx.isJsFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(213, _c31, ctx.getVerticalModeState("js")));
+      \u0275\u0275property("title", "Stretch JS to half")("ngStyle", \u0275\u0275pureFunction1(212, _c29, ctx.isJsFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(214, _c31, ctx.getVerticalModeState("js")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 117 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 115 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("js") ? 118 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && !ctx.getVerticalModeState("js") ? 116 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("js") ? 119 : -1);
+      \u0275\u0275conditional((ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4) && ctx.getVerticalModeState("js") ? 117 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("title", "Stretch JAVASCRIPT")("ngStyle", \u0275\u0275pureFunction1(215, _c29, ctx.isJsFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(217, _c31, ctx.getVerticalModeState("js")));
+      \u0275\u0275property("title", "Stretch JAVASCRIPT")("ngStyle", \u0275\u0275pureFunction1(216, _c29, ctx.isJsFullScreen ? "none" : ""))("ngClass", \u0275\u0275pureFunction1(218, _c31, ctx.getVerticalModeState("js")));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 121 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3 ? 119 : -1);
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 122 : -1);
+      \u0275\u0275conditional(ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4 ? 120 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(219, _c322, ctx.isJsFullScreen))("title", "Full screen JS");
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(220, _c322, ctx.isJsFullScreen))("title", "Full screen JS");
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(221, _c222, ctx.isApiDataLoading()));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(222, _c222, ctx.isApiDataLoading()));
       \u0275\u0275advance(2);
       \u0275\u0275property("ngStyle", ctx.getCodePartGutterStyle("main-container"));
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(223, _c332, !((tmp_120_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_120_0.showResultForMobile), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(224, _c332, !((tmp_121_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_121_0.showResultForMobile), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(227, _c34, ctx.isFiddleThemeDark()))("ngStyle", \u0275\u0275pureFunction1(229, _c35, "0 0 " + ctx.getEmptyAreaSize(1)));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(228, _c34, ctx.isFiddleThemeDark()))("ngStyle", \u0275\u0275pureFunction1(230, _c35, "0 0 " + ctx.getEmptyAreaSize(1)));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(231, _c36, ctx.isFiddleThemeDark(), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(232, _c36, ctx.isFiddleThemeDark(), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction2(235, _c37, ctx.isIframeOverlayVisible() ? "" : "none", ctx.showIframeOverlayWithSizes() ? 1 : 0));
+      \u0275\u0275property("ngStyle", \u0275\u0275pureFunction2(236, _c37, ctx.isIframeOverlayVisible() ? "" : "none", ctx.showIframeOverlayWithSizes() ? 1 : 0));
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.showIframeOverlayWithSizes() ? 135 : -1);
+      \u0275\u0275conditional(ctx.showIframeOverlayWithSizes() ? 133 : -1);
       \u0275\u0275advance();
       \u0275\u0275property("ngStyle", ctx.getIframeOrHeaderStyleObject("header"));
       \u0275\u0275advance();
@@ -103214,13 +103228,13 @@ var MainComponent = class _MainComponent {
       \u0275\u0275advance(3);
       \u0275\u0275property("ngStyle", ctx.getIframeOrHeaderStyleObject("iframe"));
       \u0275\u0275advance();
-      \u0275\u0275conditional(!ctx.isPortfolioMode() ? 141 : -1);
+      \u0275\u0275conditional(!ctx.isPortfolioMode() ? 139 : -1);
       \u0275\u0275advance();
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction5(238, _c38, !((tmp_130_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_130_0.showResultForMobile), ctx.fiddleData().layout == 1, ctx.fiddleData().layout == 2, ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction5(239, _c38, !((tmp_131_0 = ctx.runtimeLayoutData().mobileLayoutData) == null ? null : tmp_131_0.showResultForMobile), ctx.fiddleData().layout == 1, ctx.fiddleData().layout == 2, ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 4));
       \u0275\u0275advance(2);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(244, _c36, ctx.isFiddleThemeDark(), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction3(245, _c36, ctx.isFiddleThemeDark(), ctx.fiddleData().layout == 1 || ctx.fiddleData().layout == 3, ctx.fiddleData().layout == 2 || ctx.fiddleData().layout == 4));
       \u0275\u0275advance(3);
-      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(248, _c34, ctx.isFiddleThemeDark()))("ngStyle", \u0275\u0275pureFunction1(250, _c35, "0 0 " + ctx.getEmptyAreaSize(2)));
+      \u0275\u0275property("ngClass", \u0275\u0275pureFunction1(249, _c34, ctx.isFiddleThemeDark()))("ngStyle", \u0275\u0275pureFunction1(251, _c35, "0 0 " + ctx.getEmptyAreaSize(2)));
       \u0275\u0275advance(2);
       \u0275\u0275property("hasValidationBtn", ctx.ressourcesComponent && ctx.ressourcesComponent.selectedRessourceAssets.length > 0)("title", "Fiddle ressources");
       \u0275\u0275advance(4);
@@ -103478,9 +103492,12 @@ var MainComponent = class _MainComponent {
 
   <div id="code-parts-title-mobile"
     [ngClass]="{'portfolio-mode': isPortfolioMode(), 'full-preview-mode': isFullPreviewMode()}">
+    @if (canSeePrettifyForMobile()) {
     <button class="prettify-mobile-code btn" (click)="prettifyMobileCode()">
       <span><i class="fa fa-indent" aria-hidden="true"></i></span>
     </button>
+    }
+    
     <a #htmlMobileToggle (click)="toggleCodePart('html')"
       [ngClass]="{ active: this.runtimeLayoutData().mobileLayoutData?.showHtmlForMobile }">HTML</a>
     <a #cssMobileToggle (click)="toggleCodePart('css')"
