@@ -87389,7 +87389,6 @@ var MainService = class _MainService {
     if (environment.apiMode == "firebase") {
       let res = from(getAllFromFirebase());
       return res.pipe(map((items) => {
-        console.log("getFiddlesList items = ", items);
         if (items) {
           return {
             message: "ok",
@@ -87798,7 +87797,7 @@ var IframePartComponent = class _IframePartComponent {
           if (this.mainService.scheduledRunFiddle) {
             this.mainService.scheduledRunFiddle = false;
             if (this.mainService.arbitraryHtmlIds.includes(this.mainService.currentRouterArbitraryUrlData())) {
-              this.runFiddle(JSON.stringify({ arbitraryHtmlFromUrl: this.mainService.currentRouterArbitraryUrlData() }));
+              this.runFiddle(JSON.stringify({ arbitraryHtmlId: this.mainService.currentRouterArbitraryUrlData() }));
             } else {
               this.runFiddle();
             }
@@ -87898,10 +87897,11 @@ var IframePartComponent = class _IframePartComponent {
   postMessageToIframe(messageType, data) {
     if (this.isIframeReady()) {
       let iframeElement = this.iframeElement.nativeElement;
-      iframeElement.contentWindow?.postMessage({
+      let messageObj = {
         type: messageType,
         data: JSON.stringify(data)
-      }, environment.serverIframeOrigin);
+      };
+      iframeElement.contentWindow?.postMessage(messageObj, environment.serverIframeOrigin);
     }
   }
   ngOnDestroy() {
@@ -101456,7 +101456,6 @@ var MainComponent = class _MainComponent {
     []
   ));
   onTitleInput(ev) {
-    console.log("onTitleInput ev = ", ev);
   }
   getMaxFiddleHeight() {
     if ([1, 3].includes(this.fiddleData().layout)) {
@@ -101540,7 +101539,6 @@ var MainComponent = class _MainComponent {
         appMode: this.activatedRoute.snapshot.data["appMode"]
       }));
       let currentFiddleId = params.get("id");
-      console.log("currentFiddleId = ", currentFiddleId);
       if (currentFiddleId) {
         this.mainService.currentFiddleId.set(currentFiddleId);
         if (this.mainService.redirectAfterSaveMode) {
@@ -101563,9 +101561,8 @@ var MainComponent = class _MainComponent {
           }));
           this.isPortfolioMode.set(currentRouterArbitraryUrlData === "hassane-ghanmi");
           this.mainService.scheduledRunFiddle = true;
-          this.mainService.requestRunCode.next(JSON.stringify({ arbitraryHtmlFromUrl: currentRouterArbitraryUrlData }));
+          this.mainService.requestRunCode.next(JSON.stringify({ arbitraryHtmlId: currentRouterArbitraryUrlData }));
         } else {
-          console.log("new fiddle !");
           this.store.dispatch(updateFiddleLoadingStatusAction({
             loading: false
           }));
@@ -102054,7 +102051,6 @@ var MainComponent = class _MainComponent {
         this.runCode();
       } else if ((window.navigator.platform.match("Mac") ? event.metaKey : event.ctrlKey) && event.code == "KeyS") {
         event.preventDefault();
-        console.log("this = ", this);
         if (this.mainService.codeSavingDate === void 0 || evDate.getTime() - this.mainService.codeSavingDate.getTime() >= 1500) {
           this.runCode("save");
           this.mainService.codeSavingDate = evDate;
@@ -102758,7 +102754,6 @@ var MainComponent = class _MainComponent {
     this.store.dispatch(closeFiddlesHistoryModal());
   }
   ngOnDestroy() {
-    console.log("calling ngOnDestroy !");
   }
   static \u0275fac = function MainComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _MainComponent)(\u0275\u0275directiveInject(ActivatedRoute), \u0275\u0275directiveInject(ElementRef), \u0275\u0275directiveInject(DestroyRef));
