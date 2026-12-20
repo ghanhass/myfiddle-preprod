@@ -87476,7 +87476,6 @@ var MainService = class _MainService {
     if (environment.apiMode == "firebase") {
       let res = from(getByIdFromFirebase(fiddleId));
       return res.pipe(map((value) => {
-        console.log("getByIdFromFirebase value = ", value);
         if (value) {
           return {
             message: "ok",
