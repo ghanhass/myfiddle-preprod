@@ -2635,7 +2635,7 @@ var require_output = __commonJS({
       }
       this.__cache.push(result);
     };
-    function Output4(options, baseIndentString) {
+    function Output5(options, baseIndentString) {
       this.__indent_cache = new IndentStringCache(options, baseIndentString);
       this.raw = false;
       this._end_with_newline = options.end_with_newline;
@@ -2651,24 +2651,24 @@ var require_output = __commonJS({
       this.previous_token_wrapped = false;
       this.__add_outputline();
     }
-    Output4.prototype.__add_outputline = function() {
+    Output5.prototype.__add_outputline = function() {
       this.previous_line = this.current_line;
       this.current_line = this.next_line.clone_empty();
       this.__lines.push(this.current_line);
     };
-    Output4.prototype.get_line_number = function() {
+    Output5.prototype.get_line_number = function() {
       return this.__lines.length;
     };
-    Output4.prototype.get_indent_string = function(indent, column) {
+    Output5.prototype.get_indent_string = function(indent, column) {
       return this.__indent_cache.get_indent_string(indent, column);
     };
-    Output4.prototype.get_indent_size = function(indent, column) {
+    Output5.prototype.get_indent_size = function(indent, column) {
       return this.__indent_cache.get_indent_size(indent, column);
     };
-    Output4.prototype.is_empty = function() {
+    Output5.prototype.is_empty = function() {
       return !this.previous_line && this.current_line.is_empty();
     };
-    Output4.prototype.add_new_line = function(force_newline) {
+    Output5.prototype.add_new_line = function(force_newline) {
       if (this.is_empty() || !force_newline && this.just_added_newline()) {
         return false;
       }
@@ -2677,7 +2677,7 @@ var require_output = __commonJS({
       }
       return true;
     };
-    Output4.prototype.get_code = function(eol) {
+    Output5.prototype.get_code = function(eol) {
       this.trim(true);
       var last_item = this.current_line.pop();
       if (last_item) {
@@ -2695,10 +2695,10 @@ var require_output = __commonJS({
       }
       return sweet_code;
     };
-    Output4.prototype.set_wrap_point = function() {
+    Output5.prototype.set_wrap_point = function() {
       this.current_line._set_wrap_point();
     };
-    Output4.prototype.set_indent = function(indent, alignment) {
+    Output5.prototype.set_indent = function(indent, alignment) {
       indent = indent || 0;
       alignment = alignment || 0;
       this.next_line.set_indent(indent, alignment);
@@ -2709,7 +2709,7 @@ var require_output = __commonJS({
       this.current_line.set_indent();
       return false;
     };
-    Output4.prototype.add_raw_token = function(token) {
+    Output5.prototype.add_raw_token = function(token) {
       for (var x2 = 0; x2 < token.newlines; x2++) {
         this.__add_outputline();
       }
@@ -2720,14 +2720,14 @@ var require_output = __commonJS({
       this.non_breaking_space = false;
       this.previous_token_wrapped = false;
     };
-    Output4.prototype.add_token = function(printable_token) {
+    Output5.prototype.add_token = function(printable_token) {
       this.__add_space_before_token();
       this.current_line.push(printable_token);
       this.space_before_token = false;
       this.non_breaking_space = false;
       this.previous_token_wrapped = this.current_line._allow_wrap();
     };
-    Output4.prototype.__add_space_before_token = function() {
+    Output5.prototype.__add_space_before_token = function() {
       if (this.space_before_token && !this.just_added_newline()) {
         if (!this.non_breaking_space) {
           this.set_wrap_point();
@@ -2735,7 +2735,7 @@ var require_output = __commonJS({
         this.current_line.push(" ");
       }
     };
-    Output4.prototype.remove_indent = function(index) {
+    Output5.prototype.remove_indent = function(index) {
       var output_length = this.__lines.length;
       while (index < output_length) {
         this.__lines[index]._remove_indent();
@@ -2743,7 +2743,7 @@ var require_output = __commonJS({
       }
       this.current_line._remove_wrap_indent();
     };
-    Output4.prototype.trim = function(eat_newlines) {
+    Output5.prototype.trim = function(eat_newlines) {
       eat_newlines = eat_newlines === void 0 ? false : eat_newlines;
       this.current_line.trim();
       while (eat_newlines && this.__lines.length > 1 && this.current_line.is_empty()) {
@@ -2753,13 +2753,13 @@ var require_output = __commonJS({
       }
       this.previous_line = this.__lines.length > 1 ? this.__lines[this.__lines.length - 2] : null;
     };
-    Output4.prototype.just_added_newline = function() {
+    Output5.prototype.just_added_newline = function() {
       return this.current_line.is_empty();
     };
-    Output4.prototype.just_added_blankline = function() {
+    Output5.prototype.just_added_blankline = function() {
       return this.is_empty() || this.current_line.is_empty() && this.previous_line.is_empty();
     };
-    Output4.prototype.ensure_empty_line_above = function(starts_with, ends_with) {
+    Output5.prototype.ensure_empty_line_above = function(starts_with, ends_with) {
       var index = this.__lines.length - 2;
       while (index >= 0) {
         var potentialEmptyLine = this.__lines[index];
@@ -2773,7 +2773,7 @@ var require_output = __commonJS({
         index--;
       }
     };
-    module.exports.Output = Output4;
+    module.exports.Output = Output5;
   }
 });
 
@@ -4028,7 +4028,7 @@ var require_tokenizer2 = __commonJS({
 var require_beautifier = __commonJS({
   "node_modules/js-beautify/js/src/javascript/beautifier.js"(exports, module) {
     "use strict";
-    var Output4 = require_output().Output;
+    var Output5 = require_output().Output;
     var Token = require_token().Token;
     var acorn = require_acorn();
     var Options = require_options2().Options;
@@ -4177,7 +4177,7 @@ var require_beautifier = __commonJS({
     Beautifier.prototype._reset = function(source_text) {
       var baseIndentString = source_text.match(/^[\t ]*/)[0];
       this._last_last_text = "";
-      this._output = new Output4(this._options, baseIndentString);
+      this._output = new Output5(this._options, baseIndentString);
       this._output.raw = this._options.test_output_raw;
       this._flag_store = [];
       this.set_mode(MODE.BlockStatement);
@@ -5148,7 +5148,7 @@ var require_beautifier2 = __commonJS({
   "node_modules/js-beautify/js/src/css/beautifier.js"(exports, module) {
     "use strict";
     var Options = require_options3().Options;
-    var Output4 = require_output().Output;
+    var Output5 = require_output().Output;
     var InputScanner = require_inputscanner().InputScanner;
     var Directives = require_directives().Directives;
     var directives_core = new Directives(/\/\*/, /\*\//);
@@ -5264,7 +5264,7 @@ var require_beautifier2 = __commonJS({
       }
       source_text = source_text.replace(allLineBreaks, "\n");
       var baseIndentString = source_text.match(/^[\t ]*/)[0];
-      this._output = new Output4(this._options, baseIndentString);
+      this._output = new Output5(this._options, baseIndentString);
       this._input = new InputScanner(source_text);
       this._indentLevel = 0;
       this._nestedLevel = 0;
@@ -5993,7 +5993,7 @@ var require_beautifier3 = __commonJS({
   "node_modules/js-beautify/js/src/html/beautifier.js"(exports, module) {
     "use strict";
     var Options = require_options4().Options;
-    var Output4 = require_output().Output;
+    var Output5 = require_output().Output;
     var Tokenizer = require_tokenizer3().Tokenizer;
     var TOKEN = require_tokenizer3().TOKEN;
     var lineBreak = /\r\n|[\r\n]/;
@@ -6003,7 +6003,7 @@ var require_beautifier3 = __commonJS({
       this.alignment_size = 0;
       this.max_preserve_newlines = options.max_preserve_newlines;
       this.preserve_newlines = options.preserve_newlines;
-      this._output = new Output4(options, base_indent_string);
+      this._output = new Output5(options, base_indent_string);
     };
     Printer.prototype.current_line_has_match = function(pattern) {
       return this._output.current_line.has_match(pattern);
@@ -87803,7 +87803,6 @@ var IframePartComponent = class _IframePartComponent {
   form;
   copyInput;
   iframeElement;
-  isConsoleOnUpdate = new EventEmitter();
   mainService = inject2(MainService);
   destroyRef = inject2(DestroyRef);
   iframeOrigin = environment.serverIframeOrigin;
@@ -87847,6 +87846,11 @@ var IframePartComponent = class _IframePartComponent {
             consoleBtn.classList.remove("error-mode");
           }, 5e3);
         }
+      } else if (event.data.type == "sub-console-panel-iframe-loaded") {
+        this.setConsoleTheme();
+        if (this.mainService.isConsoleOn) {
+          this.showConsole();
+        }
       }
     }
   };
@@ -87864,7 +87868,6 @@ var IframePartComponent = class _IframePartComponent {
           js: fiddleData.js,
           css: fiddleData.css,
           html: fiddleData.html
-          //isConsoleOn: this.mainService.isConsoleOn
         };
         let obj = {
           html: data.html,
@@ -87891,8 +87894,7 @@ var IframePartComponent = class _IframePartComponent {
   onIframeLoad(event) {
   }
   showConsole() {
-    let iframeElement = this.iframeElement.nativeElement;
-    if (iframeElement.contentWindow) {
+    if (this.isIframeReady()) {
       let obj = {
         currentTheme: this.runtimeLayoutData().fiddleTheme
       };
@@ -87900,18 +87902,16 @@ var IframePartComponent = class _IframePartComponent {
     }
   }
   switchConsoleMobileMode() {
-    let iframeElement = this.iframeElement.nativeElement;
-    if (iframeElement.contentWindow) {
+    if (this.isIframeReady()) {
       let obj = {
         type: "console-mobile-update",
         isFiddleMobileMode: this.mainService.isCurrentlyMobileMode()
       };
-      iframeElement.contentWindow.postMessage(JSON.stringify(obj), this.iframeOrigin);
+      this.postMessageToIframe("console-mobile-update", obj);
     }
   }
   setConsoleTheme() {
-    let iframeElement = this.iframeElement.nativeElement;
-    if (iframeElement.contentWindow) {
+    if (this.isIframeReady()) {
       let obj = {
         currentTheme: this.runtimeLayoutData().fiddleTheme
       };
@@ -87919,8 +87919,7 @@ var IframePartComponent = class _IframePartComponent {
     }
   }
   hideConsole() {
-    let iframeElement = this.iframeElement.nativeElement;
-    if (iframeElement.contentWindow) {
+    if (this.isIframeReady()) {
       let obj = {
         type: "console-hide"
       };
@@ -87953,7 +87952,7 @@ var IframePartComponent = class _IframePartComponent {
       \u0275\u0275queryRefresh(_t2 = \u0275\u0275loadQuery()) && (ctx.copyInput = _t2.first);
       \u0275\u0275queryRefresh(_t2 = \u0275\u0275loadQuery()) && (ctx.iframeElement = _t2.first);
     }
-  }, outputs: { isConsoleOnUpdate: "isConsoleOnUpdate" }, decls: 4, vars: 1, consts: [["copyInput", ""], ["iframe", ""], ["type", "text", 1, "copy-input"], ["sandbox", "allow-downloads allow-forms allow-modals allow-pointer-lock allow-popups allow-presentation allow-same-origin allow-scripts", "allow", "accelerometer; bluetooth; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; geolocation; gyroscope; language-detector; language-model; local-network-access; microphone; midi; rewriter; serial; summarizer; translator; web-share; writer; xr-spatial-tracking", 3, "load", "src"]], template: function IframePartComponent_Template(rf, ctx) {
+  }, decls: 4, vars: 1, consts: [["copyInput", ""], ["iframe", ""], ["type", "text", 1, "copy-input"], ["sandbox", "allow-downloads allow-forms allow-modals allow-pointer-lock allow-popups allow-presentation allow-same-origin allow-scripts", "allow", "accelerometer; bluetooth; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; geolocation; gyroscope; language-detector; language-model; local-network-access; microphone; midi; rewriter; serial; summarizer; translator; web-share; writer; xr-spatial-tracking", 3, "load", "src"]], template: function IframePartComponent_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275domElement(0, "input", 2, 0);
       \u0275\u0275domElementStart(2, "iframe", 3, 1);
@@ -87981,8 +87980,6 @@ var IframePartComponent = class _IframePartComponent {
   }], iframeElement: [{
     type: ViewChild,
     args: ["iframe"]
-  }], isConsoleOnUpdate: [{
-    type: Output
   }] });
 })();
 (() => {
@@ -100778,7 +100775,7 @@ function MainComponent_ng_template_0_Conditional_0_For_9_Template(rf, ctx) {
 }
 function MainComponent_ng_template_0_Conditional_0_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "span", 98);
+    \u0275\u0275elementStart(0, "span", 97);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -100809,9 +100806,9 @@ function MainComponent_ng_template_0_Conditional_0_Template(rf, ctx) {
     });
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(7, "ul", 96);
-    \u0275\u0275repeaterCreate(8, MainComponent_ng_template_0_Conditional_0_For_9_Template, 2, 4, "li", 97, \u0275\u0275repeaterTrackByIndex);
+    \u0275\u0275repeaterCreate(8, MainComponent_ng_template_0_Conditional_0_For_9_Template, 2, 4, "li", 87, \u0275\u0275repeaterTrackByIndex);
     \u0275\u0275elementEnd()();
-    \u0275\u0275conditionalCreate(10, MainComponent_ng_template_0_Conditional_0_Conditional_10_Template, 2, 1, "span", 98);
+    \u0275\u0275conditionalCreate(10, MainComponent_ng_template_0_Conditional_0_Conditional_10_Template, 2, 1, "span", 97);
     \u0275\u0275elementEnd();
   }
   if (rf & 2) {
@@ -100841,13 +100838,13 @@ function MainComponent_ng_template_0_Template(rf, ctx) {
 function MainComponent_ng_template_2_Conditional_2_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r10 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li")(1, "button", 103);
+    \u0275\u0275elementStart(0, "li")(1, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_2_Template_button_click_1_listener() {
       \u0275\u0275restoreView(_r10);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.ressouresBtnClick());
     });
-    \u0275\u0275element(2, "i", 106);
+    \u0275\u0275element(2, "i", 105);
     \u0275\u0275text(3, "Ressources");
     \u0275\u0275elementEnd()();
   }
@@ -100859,13 +100856,13 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_2_Template(rf, ct
 function MainComponent_ng_template_2_Conditional_2_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
     const _r11 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "li")(1, "button", 103);
+    \u0275\u0275elementStart(0, "li")(1, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_7_Template_button_click_1_listener() {
       \u0275\u0275restoreView(_r11);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.printFiddle());
     });
-    \u0275\u0275element(2, "i", 107);
+    \u0275\u0275element(2, "i", 106);
     \u0275\u0275text(3, "Print Fiddle ");
     \u0275\u0275elementEnd()();
   }
@@ -100877,13 +100874,13 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_7_Template(rf, ct
 function MainComponent_ng_template_2_Conditional_2_Conditional_9_Template(rf, ctx) {
   if (rf & 1) {
     const _r12 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 103);
+    \u0275\u0275elementStart(0, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_9_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r12);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.downloadFiddle());
     });
-    \u0275\u0275element(1, "i", 108);
+    \u0275\u0275element(1, "i", 107);
     \u0275\u0275text(2, "Download Fiddle (zip) ");
     \u0275\u0275elementEnd();
   }
@@ -100894,13 +100891,13 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_9_Template(rf, ct
 function MainComponent_ng_template_2_Conditional_2_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
     const _r13 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 103);
+    \u0275\u0275elementStart(0, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_10_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r13);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.downloadFiddle());
     });
-    \u0275\u0275element(1, "i", 108);
+    \u0275\u0275element(1, "i", 107);
     \u0275\u0275text(2, "Download Pastebin ");
     \u0275\u0275elementEnd();
   }
@@ -100911,13 +100908,13 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_10_Template(rf, c
 function MainComponent_ng_template_2_Conditional_2_Conditional_12_Template(rf, ctx) {
   if (rf & 1) {
     const _r14 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 103);
+    \u0275\u0275elementStart(0, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_12_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r14);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.onAppModeClick());
     });
-    \u0275\u0275element(1, "i", 109);
+    \u0275\u0275element(1, "i", 108);
     \u0275\u0275text(2, "Pastebin mode ");
     \u0275\u0275elementEnd();
   }
@@ -100928,13 +100925,13 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_12_Template(rf, c
 function MainComponent_ng_template_2_Conditional_2_Conditional_13_Template(rf, ctx) {
   if (rf & 1) {
     const _r15 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 103);
+    \u0275\u0275elementStart(0, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Conditional_13_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r15);
       const ctx_r3 = \u0275\u0275nextContext(3);
       return \u0275\u0275resetView(ctx_r3.onAppModeClick());
     });
-    \u0275\u0275element(1, "i", 110);
+    \u0275\u0275element(1, "i", 109);
     \u0275\u0275text(2, "Fiddle mode ");
     \u0275\u0275elementEnd();
   }
@@ -100945,24 +100942,24 @@ function MainComponent_ng_template_2_Conditional_2_Conditional_13_Template(rf, c
 function MainComponent_ng_template_2_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r9 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 101)(1, "ul", 102);
+    \u0275\u0275elementStart(0, "div", 100)(1, "ul", 101);
     \u0275\u0275conditionalCreate(2, MainComponent_ng_template_2_Conditional_2_Conditional_2_Template, 4, 1, "li");
-    \u0275\u0275elementStart(3, "li")(4, "button", 103);
+    \u0275\u0275elementStart(3, "li")(4, "button", 102);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Conditional_2_Template_button_click_4_listener() {
       \u0275\u0275restoreView(_r9);
       const ctx_r3 = \u0275\u0275nextContext(2);
       return \u0275\u0275resetView(ctx_r3.showHistoryModal());
     });
-    \u0275\u0275element(5, "i", 104);
+    \u0275\u0275element(5, "i", 103);
     \u0275\u0275text(6, "History");
     \u0275\u0275elementEnd()();
     \u0275\u0275conditionalCreate(7, MainComponent_ng_template_2_Conditional_2_Conditional_7_Template, 4, 1, "li");
     \u0275\u0275elementStart(8, "li");
-    \u0275\u0275conditionalCreate(9, MainComponent_ng_template_2_Conditional_2_Conditional_9_Template, 3, 1, "button", 105)(10, MainComponent_ng_template_2_Conditional_2_Conditional_10_Template, 3, 1, "button", 105);
+    \u0275\u0275conditionalCreate(9, MainComponent_ng_template_2_Conditional_2_Conditional_9_Template, 3, 1, "button", 104)(10, MainComponent_ng_template_2_Conditional_2_Conditional_10_Template, 3, 1, "button", 104);
     \u0275\u0275elementEnd();
     \u0275\u0275elementStart(11, "li");
-    \u0275\u0275conditionalCreate(12, MainComponent_ng_template_2_Conditional_2_Conditional_12_Template, 3, 1, "button", 105);
-    \u0275\u0275conditionalCreate(13, MainComponent_ng_template_2_Conditional_2_Conditional_13_Template, 3, 1, "button", 105);
+    \u0275\u0275conditionalCreate(12, MainComponent_ng_template_2_Conditional_2_Conditional_12_Template, 3, 1, "button", 104);
+    \u0275\u0275conditionalCreate(13, MainComponent_ng_template_2_Conditional_2_Conditional_13_Template, 3, 1, "button", 104);
     \u0275\u0275elementEnd()()();
   }
   if (rf & 2) {
@@ -100986,15 +100983,15 @@ function MainComponent_ng_template_2_Conditional_2_Template(rf, ctx) {
 function MainComponent_ng_template_2_Template(rf, ctx) {
   if (rf & 1) {
     const _r8 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 99);
+    \u0275\u0275elementStart(0, "button", 98);
     \u0275\u0275listener("click", function MainComponent_ng_template_2_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r8);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.toggleToolsList());
     });
-    \u0275\u0275element(1, "i", 100);
+    \u0275\u0275element(1, "i", 99);
     \u0275\u0275elementEnd();
-    \u0275\u0275conditionalCreate(2, MainComponent_ng_template_2_Conditional_2_Template, 14, 10, "div", 101);
+    \u0275\u0275conditionalCreate(2, MainComponent_ng_template_2_Conditional_2_Template, 14, 10, "div", 100);
   }
   if (rf & 2) {
     const isMobileView_r16 = ctx.isMobileView;
@@ -101007,7 +101004,7 @@ function MainComponent_ng_template_2_Template(rf, ctx) {
 function MainComponent_Conditional_10_Template(rf, ctx) {
   if (rf & 1) {
     const _r17 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "div", 111)(1, "input", 112);
+    \u0275\u0275elementStart(0, "div", 110)(1, "input", 111);
     \u0275\u0275listener("ngModelChange", function MainComponent_Conditional_10_Template_input_ngModelChange_1_listener($event) {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101020,10 +101017,10 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(2, "span", 113);
+    \u0275\u0275elementStart(2, "span", 112);
     \u0275\u0275text(3, "x");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(4, "input", 114);
+    \u0275\u0275elementStart(4, "input", 113);
     \u0275\u0275listener("ngModelChange", function MainComponent_Conditional_10_Template_input_ngModelChange_4_listener($event) {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101036,7 +101033,7 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
       return \u0275\u0275resetView($event);
     });
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(5, "button", 115);
+    \u0275\u0275elementStart(5, "button", 114);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_5_listener() {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101045,7 +101042,7 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
     \u0275\u0275elementStart(6, "span");
     \u0275\u0275element(7, "i", 66);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(8, "button", 116);
+    \u0275\u0275elementStart(8, "button", 115);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_8_listener() {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101054,7 +101051,7 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
     \u0275\u0275elementStart(9, "span");
     \u0275\u0275element(10, "i", 61);
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(11, "button", 117);
+    \u0275\u0275elementStart(11, "button", 116);
     \u0275\u0275listener("click", function MainComponent_Conditional_10_Template_button_click_11_listener() {
       \u0275\u0275restoreView(_r17);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101085,13 +101082,13 @@ function MainComponent_Conditional_10_Template(rf, ctx) {
 function MainComponent_Conditional_22_Template(rf, ctx) {
   if (rf & 1) {
     const _r18 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 118);
+    \u0275\u0275elementStart(0, "button", 117);
     \u0275\u0275listener("click", function MainComponent_Conditional_22_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r18);
       const ctx_r3 = \u0275\u0275nextContext();
       return \u0275\u0275resetView(ctx_r3.openFullPreviewPage());
     });
-    \u0275\u0275element(1, "i", 119);
+    \u0275\u0275element(1, "i", 118);
     \u0275\u0275elementEnd();
   }
 }
@@ -101108,8 +101105,8 @@ function MainComponent_Conditional_25_Template(rf, ctx) {
 function MainComponent_Conditional_26_Conditional_7_Template(rf, ctx) {
   if (rf & 1) {
     const _r20 = \u0275\u0275getCurrentView();
-    \u0275\u0275element(0, "i", 124);
-    \u0275\u0275elementStart(1, "ul", 125)(2, "li", 126);
+    \u0275\u0275element(0, "i", 123);
+    \u0275\u0275elementStart(1, "ul", 124)(2, "li", 125);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Conditional_7_Template_li_click_2_listener($event) {
       \u0275\u0275restoreView(_r20);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -101120,7 +101117,7 @@ function MainComponent_Conditional_26_Conditional_7_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275element(7, "div");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(8, "li", 127);
+    \u0275\u0275elementStart(8, "li", 126);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Conditional_7_Template_li_click_8_listener($event) {
       \u0275\u0275restoreView(_r20);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -101131,7 +101128,7 @@ function MainComponent_Conditional_26_Conditional_7_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275element(13, "div");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(14, "li", 128);
+    \u0275\u0275elementStart(14, "li", 127);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Conditional_7_Template_li_click_14_listener($event) {
       \u0275\u0275restoreView(_r20);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -101142,7 +101139,7 @@ function MainComponent_Conditional_26_Conditional_7_Template(rf, ctx) {
     \u0275\u0275elementEnd();
     \u0275\u0275element(19, "div");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(20, "li", 129);
+    \u0275\u0275elementStart(20, "li", 128);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Conditional_7_Template_li_click_20_listener($event) {
       \u0275\u0275restoreView(_r20);
       const ctx_r3 = \u0275\u0275nextContext(2);
@@ -101168,13 +101165,13 @@ function MainComponent_Conditional_26_Conditional_7_Template(rf, ctx) {
 }
 function MainComponent_Conditional_26_Conditional_8_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275element(0, "i", 123);
+    \u0275\u0275element(0, "i", 122);
   }
 }
 function MainComponent_Conditional_26_Template(rf, ctx) {
   if (rf & 1) {
     const _r19 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 120);
+    \u0275\u0275elementStart(0, "button", 119);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Template_button_click_0_listener($event) {
       \u0275\u0275restoreView(_r19);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101183,7 +101180,7 @@ function MainComponent_Conditional_26_Template(rf, ctx) {
     \u0275\u0275elementStart(1, "span");
     \u0275\u0275text(2, "Console");
     \u0275\u0275elementEnd()();
-    \u0275\u0275elementStart(3, "div", 121)(4, "button", 122);
+    \u0275\u0275elementStart(3, "div", 120)(4, "button", 121);
     \u0275\u0275listener("click", function MainComponent_Conditional_26_Template_button_click_4_listener() {
       \u0275\u0275restoreView(_r19);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101192,7 +101189,7 @@ function MainComponent_Conditional_26_Template(rf, ctx) {
     \u0275\u0275elementStart(5, "span");
     \u0275\u0275text(6, "Layouts");
     \u0275\u0275elementEnd();
-    \u0275\u0275conditionalCreate(7, MainComponent_Conditional_26_Conditional_7_Template, 26, 12)(8, MainComponent_Conditional_26_Conditional_8_Template, 1, 0, "i", 123);
+    \u0275\u0275conditionalCreate(7, MainComponent_Conditional_26_Conditional_7_Template, 26, 12)(8, MainComponent_Conditional_26_Conditional_8_Template, 1, 0, "i", 122);
     \u0275\u0275elementEnd()();
   }
   if (rf & 2) {
@@ -101219,7 +101216,7 @@ function MainComponent_Conditional_30_Template(rf, ctx) {
 function MainComponent_Conditional_40_Template(rf, ctx) {
   if (rf & 1) {
     const _r22 = \u0275\u0275getCurrentView();
-    \u0275\u0275elementStart(0, "button", 130);
+    \u0275\u0275elementStart(0, "button", 129);
     \u0275\u0275listener("click", function MainComponent_Conditional_40_Template_button_click_0_listener() {
       \u0275\u0275restoreView(_r22);
       const ctx_r3 = \u0275\u0275nextContext();
@@ -101331,13 +101328,13 @@ function MainComponent_Conditional_120_Template(rf, ctx) {
 }
 function MainComponent_Conditional_133_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "div", 82)(1, "span", 131);
+    \u0275\u0275elementStart(0, "div", 82)(1, "span", 130);
     \u0275\u0275text(2);
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(3, "span", 113);
+    \u0275\u0275elementStart(3, "span", 112);
     \u0275\u0275text(4, "x");
     \u0275\u0275elementEnd();
-    \u0275\u0275elementStart(5, "span", 132);
+    \u0275\u0275elementStart(5, "span", 131);
     \u0275\u0275text(6);
     \u0275\u0275elementEnd()();
   }
@@ -101608,9 +101605,6 @@ var MainComponent = class _MainComponent {
   }
   isConsoleOn() {
     return this.mainService.isConsoleOn;
-  }
-  isConsoleOnUpdate(newValue) {
-    this.mainService.isConsoleOn = newValue;
   }
   /**
    * Checks if the current theme is dark
@@ -102098,7 +102092,6 @@ var MainComponent = class _MainComponent {
       this.store.dispatch(updateFiddleDataAction({
         isMobileMode: isCurrentlyMobileMode
       }));
-      this.iframePart.switchConsoleMobileMode();
     }
     if (this.fiddleData().appMode == "fiddle" && mainContainerEl && (newWindowHeight !== this.windowHeight || newWindowWidth !== this.windowWidth)) {
       this.windowWidth = newWindowWidth;
@@ -102829,7 +102822,7 @@ var MainComponent = class _MainComponent {
         return ctx.onWindowResize($event);
       }, \u0275\u0275resolveWindow);
     }
-  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 155, vars: 253, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [1, "prettify-mobile-code", "btn"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "isConsoleOnUpdate", "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [3, "ngClass"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-menu-container", 3, "ngClass"], [1, "tools-list"], ["type", "button", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], ["type", "button", 3, "title"], ["aria-hidden", "true", 1, "fa", "fa-server"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "console-btn", "btn", 3, "click", "ngClass"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "prettify-mobile-code", "btn", 3, "click"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
+  }, inputs: { iframeWidth: [1, "iframeWidth"], iframeHeight: [1, "iframeHeight"] }, outputs: { iframeWidth: "iframeWidthChange", iframeHeight: "iframeHeightChange" }, decls: 155, vars: 253, consts: [["pasteBinSyntaxTemplate", ""], ["toolsListTemplate", ""], ["loader", ""], ["pastebinPart", ""], ["mainContainer", ""], ["htmlMobileToggle", ""], ["cssMobileToggle", ""], ["jsMobileToggle", ""], ["resultMobileToggle", ""], ["codesPartArea", ""], ["htmlPart", ""], ["htmlCssGutter", ""], ["cssPart", ""], ["jsPart", ""], ["emptyArea1", ""], ["iframeGutter1", ""], ["iframePart", ""], ["iframeGutter2", ""], ["emptyArea2", ""], ["modalRessources", ""], ["ressources", ""], ["modalHistory", ""], ["appFiddlesHistory", ""], ["pastebinLanguagesContainer", ""], ["filterInput", ""], ["id", "main-header", 3, "ngClass"], [1, "logo-title-container"], ["title", "My Fiddle", 1, "fiddle-logo", 3, "href"], [3, "ngStyle", "src"], [1, "fiddle-title"], ["type", "text", "placeholder", "Title", 1, "form-control", "fiddle-input", 3, "input", "ngModelChange", "ngModel"], [3, "ngTemplateOutlet", "ngTemplateOutletContext"], [1, "app-loader", 3, "isLoaderShow"], [1, "header-btns-container"], [1, "paypal-btn", "btn"], ["id", "donate-button-container"], ["id", "donate-button"], ["aria-hidden", "true", 1, "fa", "fa-paypal"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn"], [1, "themes-btn", "btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-sun-o"], ["aria-hidden", "true", 1, "fa", "fa-moon-o"], [1, "share-code-btn", "btn", 3, "click"], [1, "share-code-btn", "btn"], [1, "main-container", "main-container-pastebin", 3, "ngClass"], [1, "pastebin-component-container"], [1, "code-component", 3, "ngClass"], [1, "main-container", "main-container-fiddle", 3, "ngClass"], ["id", "code-parts-title-mobile", 3, "ngClass"], [1, "prettify-mobile-code", "btn"], [3, "click", "ngClass"], [1, "codespart-iframe-container", 3, "ngClass"], [1, "codespart-container", 3, "ngStyle", "ngClass"], [1, "code-component-container", "code-component-container-html", 3, "ngStyle", "ngClass"], [1, "code-part-title"], [1, "code-part-title-btns-container"], [1, "btn", "code-part-title-btn", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-indent"], [1, "btn", "code-part-title-btn", 3, "click", "title", "ngStyle"], ["aria-hidden", "true", 1, "fa", "fa-bars", 3, "ngClass"], [1, "html-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-arrows-v"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h"], ["aria-hidden", "true", 1, "fa", "fa-arrows-h", "fa-arrows-h-vertical"], [1, "html-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "html-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], ["aria-hidden", "true", 1, "fa", "fa-arrows-alt"], [1, "code-part-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "code-component-container", "code-component-container-css", 3, "ngStyle", "ngClass"], [1, "css-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "css-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "code-component-container", "code-component-container-js", 3, "ngStyle", "ngClass"], [1, "js-half-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-stretch-btn", "btn", "code-part-title-btn", 3, "click", "title", "ngStyle", "ngClass"], [1, "js-fullscreen-btn", "btn", "code-part-title-btn", 3, "click", "ngClass", "title"], [1, "main-container-gutter", "gutter", 3, "mousedown", "touchstart", "ngStyle"], [1, "iframe-area-container", 2, "position", "relative", 3, "ngClass"], [1, "empty-area", "empty-area-1", 3, "ngClass", "ngStyle"], [1, "iframe-gutter", "gutter", 3, "mousedown", "touchstart", "ngClass"], [1, "as-split-gutter-icon-custom"], [1, "iframe-overlay", 3, "ngStyle"], [1, "fiddle-size", "fiddle-size-overlay"], [1, "fullscreen-iframe-header", 3, "ngStyle"], [1, "fullscreen-iframe-btn", "btn", "fullscreen-iframe-btn-secondary", 3, "click", "title"], [1, "iframe-area", 3, "ngStyle"], [1, "iframe-overlay-for-drop", 3, "ngStyle"], [3, "ngClass"], [1, "empty-area", "empty-area-2", 3, "ngClass", "ngStyle"], [3, "validateEvent", "closeModal", "hasValidationBtn", "title"], [3, "closeModal", "hasValidationBtn", "title"], [3, "hideModal"], [1, "pastebin-languages-container", 3, "ngClass"], ["type", "button", 1, "btn", "pastebin-languages-toggle-btn", 3, "click"], [1, "pastebin-languages-wrapper", 3, "ngClass"], ["type", "text", "autofocus", "true", 1, "form-control", 3, "ngModelChange", "ngModel", "placeholder"], [1, "pastebin-languages-select"], [2, "flex-grow", "1", "font-size", "14px", "white-space", "pre"], [1, "tools-btn", "btn", 3, "click", "title", "ngClass"], ["aria-hidden", "true", 1, "fa", "fa-bars"], [1, "tools-menu-container", 3, "ngClass"], [1, "tools-list"], ["type", "button", 3, "click", "title"], ["aria-hidden", "true", 1, "fa", "fa-history"], ["type", "button", 3, "title"], ["aria-hidden", "true", 1, "fa", "fa-server"], ["aria-hidden", "true", 1, "fa", "fa-file-pdf-o"], ["aria-hidden", "true", 1, "fa", "fa-download"], ["aria-hidden", "true", 1, "fa", "fa-file-text-o"], ["aria-hidden", "true", 1, "fa", "fa-file-code-o"], [1, "fiddle-size"], ["type", "number", 1, "width", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "x"], ["type", "number", 1, "height", "form-control", 3, "ngModelChange", "min", "ngModel", "disabled", "max"], [1, "fullscreen-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-v-iframe-btn", "btn", 3, "click", "title"], [1, "stretch-h-iframe-btn", "btn", 3, "click", "title"], ["type", "button", "title", "Open Fiddle preview in new tab", 1, "btn", "full-preview-btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-external-link"], [1, "console-btn", "btn", 3, "click", "ngClass"], [1, "layouts-list-container", 2, "padding", "0px"], [1, "layouts-btn", "btn", 3, "click"], ["aria-hidden", "true", 1, "fa", "fa-sort-desc"], ["aria-hidden", "true", 1, "fa", "fa-sort-asc"], [1, "layouts-list"], [1, "layout-1", "layout", 3, "click", "ngClass"], [1, "layout-2", "layout", 3, "click", "ngClass"], [1, "layout-3", "layout", 3, "click", "ngClass"], [1, "layout-4", "layout", 3, "click", "ngClass"], [1, "prettify-mobile-code", "btn", 3, "click"], [1, "width"], [1, "height"]], template: function MainComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275template(0, MainComponent_ng_template_0_Template, 1, 1, "ng-template", null, 0, \u0275\u0275templateRefExtractor)(2, MainComponent_ng_template_2_Template, 3, 6, "ng-template", null, 1, \u0275\u0275templateRefExtractor);
@@ -103071,11 +103064,8 @@ var MainComponent = class _MainComponent {
       \u0275\u0275elementEnd()()();
       \u0275\u0275elementStart(138, "div", 85);
       \u0275\u0275conditionalCreate(139, MainComponent_Conditional_139_Template, 1, 3, "div", 86);
-      \u0275\u0275elementStart(140, "app-iframe-part", 87, 16);
-      \u0275\u0275listener("isConsoleOnUpdate", function MainComponent_Template_app_iframe_part_isConsoleOnUpdate_140_listener($event) {
-        return ctx.isConsoleOnUpdate($event);
-      });
-      \u0275\u0275elementEnd()();
+      \u0275\u0275element(140, "app-iframe-part", 87, 16);
+      \u0275\u0275elementEnd();
       \u0275\u0275elementStart(142, "div", 79, 17);
       \u0275\u0275listener("mousedown", function MainComponent_Template_div_mousedown_142_listener($event) {
         return ctx.onGutterMousedown($event, 5);
@@ -103813,7 +103803,7 @@ var MainComponent = class _MainComponent {
             'layout-type-2': fiddleData().layout == 2,
             'layout-type-3': fiddleData().layout == 3,
             'layout-type-4': fiddleData().layout == 4
-          }" (isConsoleOnUpdate)="isConsoleOnUpdate($event)"></app-iframe-part>
+          }"></app-iframe-part>
       </div>
 
       <div class="iframe-gutter gutter" [ngClass]="{
