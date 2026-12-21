@@ -87365,8 +87365,6 @@ var MainService = class _MainService {
   getFiddlesList(pageParam) {
     let fireBaseFirstVisible = this.fiddlesHistoryFireBaseFirstVisible();
     let fireBaseLastVisible = this.fiddlesHistoryFireBaseLastVisible();
-    console.log("fireBaseFirstVisible = ", fireBaseFirstVisible);
-    console.log("fireBaseLastVisible = ", fireBaseLastVisible);
     let getAllFromFirebase = () => __async(this, null, function* () {
       try {
         let baseQuery = query2(collection3(this.fireStore, "fiddles"));
@@ -87559,14 +87557,12 @@ var MainService = class _MainService {
     this.store.dispatch(updateFiddleLoadingStatusAction({ loading: true }));
     if (environment.apiMode == "firebase") {
       return from(addDoc2(this.fiddlesCollection, fiddleData)).pipe(map((documentReference) => {
-        console.log("cloud fireStore documentReference = ", documentReference);
         return {
           result: [__spreadProps(__spreadValues({}, fiddleData), { id: documentReference.id })],
           message: "",
           success: true
         };
       }), catchError((error) => {
-        console.error("cloud fireStore addDoc error = ", error);
         return of({
           result: [],
           message: error,
@@ -87635,7 +87631,6 @@ var MainService = class _MainService {
       try {
         yield navigator.clipboard.writeText(text);
       } catch (error) {
-        console.error(error.message);
       }
     });
   }
